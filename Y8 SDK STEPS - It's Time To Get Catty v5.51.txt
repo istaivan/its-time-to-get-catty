@@ -1,0 +1,58 @@
+Y8 SDK STEPS
+It's Time To Get Catty! v5.51
+Douglas P. Stoothoff — 2026-11-01
+
+This is the local v5.51 release package. Nothing has been uploaded to Y8 by
+this session. Use your existing game entry on Y8 Developer Studio.
+
+1. Open the portal and confirm SDK IDs
+   Sign in at https://developer.y8.com/ and open the existing
+   It's Time To Get Catty! project. In SDK Initialization, confirm the issued
+   IDs match live/catty-y8-ids.js:
+     appId: 6ae41e8d10ebf5837d800a2f
+     gameId: 290301
+   Keep live/catty-y8-ids.js in every build.
+
+2. Upload the NP ZIP (the only build with Y8 ads)
+   Upload catblaster-v5_51-NP-itch.zip (index.html at archive root).
+   Do not upload catblaster-v5_51-itch.zip, FULL.zip, or ARCHIVE_FULL.zip to Y8.
+   The NP zip is the only one that carries Y8 advertising:
+     - catty-y8-ads.js (ad breaks), loaded before catty-y8.js
+     - the SDK script https://cdn.y8.com/minimal-sdk/2-0/y8.min.js in <head>
+   The itch zip and the Windows EXE carry neither.
+
+3. Ad placements in this build (single-player rules)
+   - start  "press-play"   : the player presses Enter / taps Play on the title.
+                             The run starts when the break is over.
+   - next   "sector-clear" : the player presses NEXT SECTOR after a boss.
+                             The button arms after 0.65 s and needs a press that
+                             begins on it. The wave advances when the break is over.
+   - reward "extra-life"   : optional button on the game-over card,
+                             "WATCH AD: +1 LIFE". The life is given only after a full
+                             view. "NO AD RIGHT NOW" when nothing is available.
+                             Not offered on Boss Attack TIME UP.
+   No preroll request (Y8 runs preroll itself). No banners. No pause ad.
+   Play still works with the SDK blocked or an ad blocker on (5 s watchdog).
+
+4. Monetization in Developer Studio
+   This build is the monetized build: submit it for review so the ads version
+   goes live. Choose Y8 Managed Partnership (YMP) unless AdSense for Platforms
+   (AFP) has been approved for the studio. In draft/review the portal shows
+   house or test ads automatically (no test flag in the code).
+
+5. Leaderboards and 22 Achievements
+   Leaderboard table names:
+     - arcade       (higher score wins)
+     - boss-attack  (higher score wins)
+   Achievements are configured on the portal; all 22 keys are in the build.
+   Do not invent new keys. Portal title "Arsenal Conoisseur" maps to our
+   arsenalShift / "Arsenal Connoisseur".
+
+6. Media
+   Upload Catty_Gameplay v5.51 - Y8 1280 x 720.mp4 (<50 MB) and the
+   Catty_v5.51_* screenshots/promos. New continuous take for v5.51 (gameplay
+   changed: harder formations, doubled minibosses, 4X bullet velocity curve,
+   invulnerability fixes, and escalated bosses).
+
+7. Publish
+   Save, submit for review, keep prior builds on the portal as history.

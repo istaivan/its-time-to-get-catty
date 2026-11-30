@@ -1,0 +1,54 @@
+{
+  "name": "its-time-to-get-catty",
+  "version": "5.55.0",
+  "description": "It's Time To Get Catty! - vertical shooter (Electron wrap of live/)",
+  "author": "Douglas P. Stoothoff",
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "electron .",
+    "probe": "set CATTY_PROBE=1&& electron .",
+    "offline": "python tools/vendor_offline.py --check",
+    "zip": "python tools/package_catblaster_zips.py",
+    "dist": "electron-builder --win portable dir"
+  },
+  "devDependencies": {
+    "electron": "^43.2.0",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "com.stoothoff.itstimetogetcatty",
+    "productName": "It's Time To Get Catty!",
+    "executableName": "ItsTimeToGetCatty",
+    "copyright": "Copyright \u00a9 2025, 2026 Douglas P. Stoothoff",
+    "electronVersion": "43.8.4",
+    "files": [
+      "desktop/**",
+      "live/**",
+      "!live/catty-y8-ads.js",
+      "!live/assets/music/**/*.mp3",
+      "!live/assets/music/**/*.ogg",
+      "!live/assets/music/**/*.wav",
+      "!live/assets/sfx/**/*.mp3",
+      "!live/assets/sfx/**/*.ogg",
+      "!live/assets/sfx/**/*.wav"
+    ],
+    "directories": {
+      "output": "dist-desktop"
+    },
+    "win": {
+      "target": [
+        "portable",
+        "dir"
+      ],
+      "icon": "desktop/icon.ico",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "portable": {
+      "artifactName": "ItsTimeToGetCatty-v${version}-win64.exe"
+    },
+    "asarUnpack": [
+      "**/*.opus"
+    ],
+    "electronDist": "node_modules/electron/dist"
+  }
+}

@@ -1,0 +1,37 @@
+Y8 SDK STEPS
+It's Time To Get Catty! v5.30
+Douglas P. Stoothoff — 2026-11-01
+
+This is the local v5.30 release package. Nothing has been uploaded to Y8 by
+this session. Use your existing game entry on Y8 Developer Studio.
+
+1. Open the portal and confirm SDK IDs
+   Sign in at https://developer.y8.com/ and open the existing
+   It's Time To Get Catty! project. In SDK Initialization, confirm the issued
+   IDs match live/catty-y8-ids.js:
+     appId: 6ae41e8d10ebf5837d800a2f
+     gameId: 290301
+   Keep live/catty-y8-ids.js in every build.
+
+2. Upload the NP ZIP
+   Upload catblaster-v5_30-NP-itch.zip (index.html at archive root).
+   Do not upload catblaster-v5_30-itch.zip, FULL.zip, or ARCHIVE_FULL.zip to Y8.
+   This build includes all 22 portal-issued achievementKey values in
+   live/catty-y8-ids.js (keys-only change vs v5.29).
+
+3. Leaderboards and 22 Achievements
+   Leaderboard table names:
+     - arcade       (higher score wins)
+     - boss-attack  (higher score wins)
+
+   Achievements are already configured on the portal; keys are pasted in the
+   local build. Do not invent new keys. Portal title "Arsenal Conoisseur"
+   maps to our arsenalShift / "Arsenal Connoisseur".
+
+4. Media
+   Upload Catty_Gameplay v5.30 - Y8 1280 x 720.mp4 (<50 MB) and the Catty_v5.30_*
+   screenshots/promos. Content is the v5.29 boss-forward showcase take,
+   renamed via fast-balance (no new capture).
+
+5. Publish
+   Save, submit for review, keep prior builds on the portal as history.

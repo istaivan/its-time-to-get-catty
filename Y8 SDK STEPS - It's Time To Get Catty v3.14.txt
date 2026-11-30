@@ -1,0 +1,85 @@
+SUPERSEDED. Use Y8 SDK STEPS - It's Time To Get Catty v3.15.txt. Do not upload the v3.14 zips.
+Y8 SDK STEPS
+It's Time To Get Catty! v3.14
+Douglas P. Stoothoff
+Follow these in order. The rules live in _playbooks/Y8_COMPLIANCE_PLAYBOOK.md.
+Pages used: docs.y8.com studio overview, create a studio, create a game, SDK initialization, game requirements, advertising, ad placement guidelines, authentication, leaderboards, achievements, cloud storage, localization, protection, best practices, media.
+
+1. Portal account
+   Open https://developer.y8.com/ and sign in.
+   If you have no studio, create one. You do not need a company.
+   Logo 175 x 175, PNG JPG or GIF, up to 2 MB.
+   Studio name 4 to 32 characters. It cannot be changed once the studio is published.
+   About is optional. Website and social links are optional and live on the studio, not in the game.
+   Tick the terms. Wait until the studio is no longer "Waiting for Approval" if the portal asks you to.
+
+2. Create the game
+   My Games, create a game.
+   Game name: It's Time To Get Catty!
+   Open the new game. If App ID says "Not yet available", reload until it is issued.
+   The SDK Initialization tab already issued the ids. They are stored in live/catty-y8-ids.js
+   and the packager refuses a zip that does not still contain them:
+     appId: '6ae41e8d10ebf5837d800a2f'
+     gameId: '290301'
+   Do not clear those two strings. Leave achievementKey values empty until step 4 gives you keys.
+   Development Origins on that same tab: add any phone or tunnel address you will test from. Each one expires after 30 days. You do not need one to upload.
+
+3. Leaderboards
+   This version submits one score when a signed-in player finishes a run.
+   On the Leaderboard tab create two tables, higher score first:
+     arcade
+     boss-attack
+   Those names are already in live/catty-y8-ids.js under leaderboards. If the portal forces different ids, change the two strings in that file to match, then rebuild the NP zip.
+
+4. Achievements
+   On the Achievements tab create these three. Copy each key into live/catty-y8-ids.js. An empty key is never sent.
+     First Clear     — clear the dog-ship ending. Key into achievements.firstClear.achievementKey
+     Catty Mastery   — three mastery stars on a finished run. Key into achievements.mastery.achievementKey
+     Eighth Sector   — reach wave 8. Key into achievements.wave8.achievementKey
+   New achievements can take up to two hours to be awardable. Until then the game ignores a 503.
+
+5. Build the zip you upload
+   From the repo root: python tools/package_catblaster_zips.py
+   Upload only: catblaster-v3_14-NP-itch.zip
+   That zip hides the music URL buttons, turns off the test keys, and adds the Y8 script in the head.
+   Do not upload catblaster-v3_14-itch.zip to Y8. That one is the itch.io build. It keeps the Copy URL buttons and does not load the Y8 script.
+   itch.io still gets catblaster-v3_14-itch.zip, same as before.
+
+6. What this version asks the SDK to do
+   Guests play with no sign-in. On Y8 the attract shows "Sign in to keep your score on Y8". That click calls login() first, nothing else before it.
+   A signed-in nickname replaces that line. There is no login wall.
+   Play (the attract button, Enter, or a tap) requests an interstitial, placement start, name press-play. The game pauses inside beforeAd and resumes inside afterAd.
+   After a boss, Y8 shows NEXT SECTOR. That click requests placement next, name sector-clear, then the next sector starts. Itch does not show this button. The next sector starts on its own.
+   Game over can show WATCH AD: +1 LIFE. That is placement reward, name extra-life. The life is granted only in adViewed. Closing the ad early grants nothing. The run can be finished without ever pressing it.
+   Nothing calls preroll. Nothing shows a banner. Do not request banner approval for this version.
+   When a signed-in run ends, the game sends one leaderboard score, one cloud save under the key catty-run, and any achievement whose key you pasted. If that save fails, the next attract says so. The score is still kept on the machine.
+   Once at startup the NP build asks isBlacklisted(). A bad copy gets a line of text and no link.
+   Once at startup it reads the site locale and keeps the English text. This version has no other language.
+
+7. Basic Info
+   Instructions, in English:
+     Arrows or drag to move. Space or hold to shoot. X or a second finger for homing missiles.
+     Enter or tap to play. Left and right change ARCADE or BOSS ATTACK 3:00.
+     Question mark opens the command list. There is no account required.
+   Devices: desktop and mobile. The stage is 800 by 600 and scales to the window.
+   Age and category: action, shooter. Not casino. Not gambling.
+
+8. Media
+   Gameplay only. No title card, no URL, no store badge, no music-service button.
+   Shoot the NP build so the Copy URL buttons are absent.
+   The v2.84 files stay. v3.14 did not recut the video. The v3.12 zips stay on disk and are not the upload. Upload the v2.99 organic take:
+     Catty_Gameplay v2.99 - Y8 1280 x 720.mp4
+   and the 4:3 twin:
+     Catty_Gameplay v2.99 - Y8 960 x 720.mp4
+   At least 1280 x 720, at least 15 seconds, MP4 or MOV, under 50 MB. Gameplay on frame one.
+   Screenshots from that same kind of play, sizes in PLATFORM_PRESENTATION_PLAYBOOK.
+   Each image slot needs at least one image, and the video is required, before review.
+
+9. Builds tab
+   Upload catblaster-v3_14-NP-itch.zip.
+   Width and height: the game scales. If the form wants a number, use 800 by 600.
+   Play it once on the production link signed out. Press Play, clear a sector, press NEXT SECTOR, lose a run, and confirm the game is not stuck paused when an ad is skipped.
+   Then request review.
+
+10. If they send it back
+    Fix the named item, rebuild the NP zip from this same version or a higher one, and send the new production link. Do not create a second game with the same name. The Ken Cobra thread: a duplicate name is rejected; the updated file replaces the current game.

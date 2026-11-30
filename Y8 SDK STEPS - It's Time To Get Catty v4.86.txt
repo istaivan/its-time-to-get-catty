@@ -1,0 +1,148 @@
+Y8 SDK STEPS
+It's Time To Get Catty! v4.86
+Douglas P. Stoothoff — 2026-10-31
+
+This is the local v4.86 release package. Nothing has been uploaded to Y8 by
+this session. Use your existing game entry on Y8 Developer Studio.
+
+1. Open the portal and confirm SDK IDs
+   Sign in at https://developer.y8.com/ and open the existing
+   It's Time To Get Catty! project. In SDK Initialization, confirm the issued
+   IDs match live/catty-y8-ids.js:
+     appId: 6ae41e8d10ebf5837d800a2f
+     gameId: 290301
+   Keep live/catty-y8-ids.js in every build.
+
+2. Upload the NP ZIP
+   Upload catblaster-v4_86-NP-itch.zip (index.html at archive root).
+   Do not upload catblaster-v4_86-itch.zip, FULL.zip, or ARCHIVE_FULL.zip to Y8.
+   NP sets noPromo:true and noTestControls:true in catty-build.js and loads:
+     https://cdn.y8.com/minimal-sdk/2-0/y8.min.js
+   NP hides and disables the Spotify, SoundCloud, Apple and Tidal URL buttons
+   and disables all author test keys (W/S/H/F/B/L/R/I/F7/F9/F10).
+   Runtime layout: index.html, main.js, catty-*.js (including catty-weapons.js,
+   catty-bosses.js, catty-achievements.js), CatTheater.js,
+   vendor/rosebud/phaser.min.js, vendor/fonts/, assets/.
+
+3. Leaderboards and 15 Achievements (5X expanded roster)
+   Leaderboard table names:
+     - arcade       (higher score wins)
+     - boss-attack  (higher score wins)
+   Zero scores are never submitted; guests play cleanly without an account or
+   CDN access.
+
+   Configure all 15 achievements in the Y8 Achievements tab using the 256 x 256
+   PNGs in the root "Achievement Icons/" folder (exact title, difficulty,
+   description, internal id in live/catty-y8-ids.js, and 256 x 256 icon file):
+
+   01. First Clear         [id: firstClear]   (Hard)
+       Description: Defeat the final dog-ship and clear Arcade.
+       Icon (256x256): Achievement Icons/First Clear.png
+
+   02. Catty Mastery       [id: mastery]      (Medium)
+       Description: Finish a run with three Catty Mastery stars.
+       Icon (256x256): Achievement Icons/Catty Mastery.png
+
+   03. Eighth Sector       [id: wave8]        (Hard)
+       Description: Reach wave 8 in either mode.
+       Icon (256x256): Achievement Icons/Eighth Sector.png
+
+   04. First Sortie        [id: firstAir]     (Easy)
+       Description: Shoot down your first aircraft.
+       Icon (256x256): Achievement Icons/First Sortie.png
+
+   05. Ground Crew         [id: groundTen]    (Medium)
+       Description: Destroy 10 ground or sea targets in one run.
+       Icon (256x256): Achievement Icons/Ground Crew.png
+
+   06. Bell Ringer         [id: firstBell]    (Easy)
+       Description: Collect your first bell.
+       Icon (256x256): Achievement Icons/Bell Ringer.png
+
+   07. Field Medic         [id: hullMend]     (Easy)
+       Description: Repair damaged hull with a milk pickup.
+       Icon (256x256): Achievement Icons/Field Medic.png
+
+   08. Cloud Companion     [id: strayCat]     (Medium)
+       Description: Collect a hidden cloud stray.
+       Icon (256x256): Achievement Icons/Cloud Companion.png
+
+   09. Golden Chime        [id: bellChain7]   (Hard)
+       Description: Reach bell rank 7 without dropping a bell.
+       Icon (256x256): Achievement Icons/Golden Chime.png
+
+   10. Milk Convoy         [id: milkRun5]     (Hard)
+       Description: Destroy 5 milk haulers in a row without letting one escape.
+       Icon (256x256): Achievement Icons/Milk Convoy.png
+
+   11. Overclocked         [id: maxSystem]    (Hard)
+       Description: Raise any one of W, H, S or F to tier 8.
+       Icon (256x256): Achievement Icons/Overclocked.png
+
+   12. Four of a Kind      [id: fullRack]     (Super hard)
+       Description: Hold W8, H8, S8 and F8 together.
+       Icon (256x256): Achievement Icons/Four of a Kind.png
+
+   13. Three-Minute Menace [id: attackFive]   (Hard)
+       Description: Defeat 5 bosses during one Boss Attack run.
+       Icon (256x256): Achievement Icons/Three-Minute Menace.png
+
+   14. Pristine Passage    [id: cleanEight]   (Super hard)
+       Description: Reach Sector 9 in Arcade without taking hull damage; shields may absorb hits.
+       Icon (256x256): Achievement Icons/Pristine Passage.png
+
+   15. Nine Lives Intact   [id: noLifeClear]  (Super hard)
+       Description: Clear Arcade without losing a life; hull damage and repairs are allowed.
+       Icon (256x256): Achievement Icons/Nine Lives Intact.png
+
+   Note on achievementKey values:
+   In live/catty-y8-ids.js, each achievement's achievementKey is intentionally
+   blank ('') until Y8 issues its portal key string. Local unlocks and the [A]
+   Achievements gallery work immediately offline and as guest. Once Y8 assigns
+   achievementKey strings in the dashboard, paste them into live/catty-y8-ids.js
+   and package a new incremented version before re-uploading.
+
+4. Advertising behavior
+   Interstitial requests fire only from player-initiated Play or Next Sector
+   breaks (never automatic timers, prerolls, or death triggers). Gameplay and
+   both audio layers pause strictly inside beforeAd and resume cleanly on
+   afterAd or settled fallback. Optional extra-life reward ads grant the extra
+   life strictly inside adViewed.
+
+5. Description and controls
+   Suggested description:
+   Fly a cat fighter over fields, meandering rivers, canyon roads and strange
+   high-altitude sectors. Collect cycling Shot and Missile style capsules to
+   wield sixteen distinct weapons—from laser lances, phase ripples, plasma
+   ribbons and harp looms to cold-launch torpedoes, sonar mortars, arc MIRVs
+   and laser-net drones—with rock-paper-scissors target matchups, destructible
+   enemy warheads, fifteen achievements, Arcade campaign and 3:00 Boss Attack,
+   set to original music by Douglas P. Stoothoff.
+
+   Suggested instructions:
+   Arrows move. Space fires your active Shot weapon. X launches your active
+   Missile weapon at air, boss, ground and naval targets. Shift gives precision
+   flight and reveals your 10 px core. Collect W/H/S/F tier power-ups plus
+   cycling Shot and Missile glyph capsules, bells and hull-repair milk tins.
+   Shoot down incoming enemy missiles for chain bonuses! P pauses; V mutes;
+   M changes music; A opens Achievements on the title screen; ? opens help;
+   Esc closes dialogs or ends a run. Touch: drag to steer, hold to fire, second
+   finger for missiles. Canvas: 800 x 600 FIT, 60 Hz logic.
+
+6. Fresh media (v4.86)
+   Gameplay video (upload to Y8): Catty_Gameplay v4.86 - Y8 1280 x 720.mp4
+   4:3 companion archive video:   Catty_Gameplay v4.86 - Y8 960 x 720.mp4
+   Continuous 2:42 (162 s) organic gameplay take from frame 1, H.264 High + AAC
+   (-16 LUFS), under 50 MB, recorded from the NP build with all new weapon,
+   missile and explosion SFX mixed into the soundtrack.
+   Screenshots & Promo cards: upload the fresh Catty_v4.86_Play* (760 x 570 and
+   1280 x 720) and Catty_v4.86_Promo* (1920 x 1080, 1080 x 1920, 760 x 570)
+   files verified in docs/RELEASE_v4.86.json.
+
+7. Pre-submission verification checklist on Y8 draft preview
+   - Test guest play (and SDK-blocked mode) plus signed-in Y8 account play.
+   - Open [A] Achievements on the title screen and close via the red X button,
+     Close (Esc), and [A].
+   - Confirm streaming URL buttons are hidden and debug keys are inert.
+   - Verify tab-blur pause/mute and clean return, P pause, V mute, and ? help.
+   - Test Play and Next Sector interstitial breaks and leaderboard submission.

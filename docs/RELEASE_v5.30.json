@@ -1,0 +1,3689 @@
+{
+  "version": "5.30",
+  "desktopVersion": "5.30.0",
+  "state": "verified",
+  "checks": {
+    "test_catty_logic.mjs": "pass",
+    "test_release.mjs": "pass",
+    "offline": "pass",
+    "syntax-catty-kernel": "pass",
+    "syntax-CatTheater": "pass",
+    "syntax-catty-arcade": "pass",
+    "syntax-catty-y8": "pass",
+    "syntax-catty-field": "pass",
+    "syntax-catty-music": "pass",
+    "syntax-catty-achievements": "pass",
+    "syntax-catty-terrain": "pass",
+    "syntax-catty-folk": "pass",
+    "syntax-ChatManager": "pass",
+    "syntax-ImageGenerator": "pass",
+    "syntax-catty-marches": "pass",
+    "syntax-main": "pass",
+    "syntax-catty-bosses": "pass",
+    "syntax-catty-weapons": "pass",
+    "syntax-catty-options": "pass",
+    "syntax-catty-build": "pass",
+    "syntax-catty-touch": "pass",
+    "syntax-catty-y8-ids": "pass",
+    "syntax-preload": "pass",
+    "ffprobe-1280-720": "pass",
+    "decode-1280-720": "pass",
+    "ffprobe-960-720": "pass",
+    "decode-960-720": "pass",
+    "smoke-source-wave6-retry": "pass",
+    "source-wave6": {
+      "serve": "D:\\DPS Phaser Projects\\Rosebud Cat Blaster 2025-06-27\\live",
+      "wave": 6,
+      "checks": {
+        "boot": true,
+        "titleVersions": {
+          "title": "It's Time To Get Catty! v5.30",
+          "theater": "5.30",
+          "marches": "5.30",
+          "terrain": "5.30",
+          "achievements": "5.30",
+          "bosses": "5.30",
+          "weapons": "5.30",
+          "options": "5.30",
+          "arcade": "5.30",
+          "music": "5.30",
+          "build": {
+            "noPromo": false,
+            "noTestControls": false
+          },
+          "terrainErr": [],
+          "theaterErr": [],
+          "arcadeErr": [],
+          "achievementsErr": [],
+          "bossesErr": [],
+          "weaponsErr": [],
+          "optionsErr": [],
+          "fieldErr": [],
+          "folkErr": [],
+          "y8Err": [],
+          "kernelErr": []
+        },
+        "achievementsModal": true,
+        "inGame": true,
+        "debugKeysInert": true,
+        "playerPause": true,
+        "playerResume": true,
+        "playerMute": true,
+        "playerUnmute": true,
+        "pauseSurvivesFocus": true,
+        "hudSeparation": true,
+        "indicatorsRotate": true,
+        "kills": {
+          "air": 10,
+          "ground": 3,
+          "score": 4470
+        },
+        "scoredKills": true,
+        "atlas": {
+          "w": 800,
+          "h": 2048,
+          "playerDepth": 4,
+          "cloudDepths": [
+            38,
+            48,
+            58
+          ]
+        },
+        "moved": true,
+        "boatOrConvoy": true,
+        "folkWalking": true,
+        "cloudsOverCraft": true,
+        "atlasSize": true,
+        "arcadeEffects": {
+          "core": true,
+          "seam": 0,
+          "hud": true,
+          "noPromo": true,
+          "noDebug": true,
+          "projectiles": true
+        },
+        "combatPresentation": true,
+        "portalNaturalBreak": true,
+        "portalShownResume": true,
+        "y8AchievementKeys": true,
+        "y8AwardSendsKeys": true,
+        "v486Probe": {
+          "hasAssets": true,
+          "firedShots": 8,
+          "firedMissiles": 8,
+          "splitsOk": true,
+          "canHit": true,
+          "scoreDelta": 400,
+          "intercepts": 1,
+          "hullOk": true,
+          "miceOk": true
+        },
+        "dualArsenalAndOrdnance": true,
+        "optionsProbe": {
+          "hasArt": true,
+          "before": 0,
+          "after": 2,
+          "kids": 2,
+          "secrets": 3,
+          "formation": 1,
+          "indicators": 6,
+          "armorLevel": 1,
+          "hull0": 32,
+          "hull1": 38,
+          "kidMax": 38,
+          "letter": "D"
+        },
+        "wingcatOptions": true
+      },
+      "watch": [
+        {
+          "score": 0,
+          "wave": 6,
+          "enemies": 12,
+          "grounds": 30,
+          "movers": [
+            {
+              "job": "convoy",
+              "motion": "road",
+              "s": 260,
+              "x": 385,
+              "y": 477
+            },
+            {
+              "job": "convoy",
+              "motion": "road",
+              "s": 109,
+              "x": 477,
+              "y": 624
+            },
+            {
+              "job": "crawler",
+              "motion": "roadPatrol",
+              "s": 148,
+              "x": 514,
+              "y": 613
+            },
+            {
+              "job": "crawler",
+              "motion": "roadPatrol",
+              "s": 124,
+              "x": 491,
+              "y": 618
+            },
+            {
+              "job": "tractor",
+              "motion": "roadPatrol",
+              "s": 49,
+              "x": 397,
+              "y": 269
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 2051,
+              "x": 375,
+              "y": 109
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 19,
+              "x": 386,
+              "y": 242
+            },
+            {
+              "job": "crawler",
+              "motion": "roadPatrol",
+              "s": 307,
+              "x": 237,
+              "y": 515
+            },
+            {
+              "job": "crawler",
+              "motion": "roadPatrol",
+              "s": 457,
+              "x": 300,
+              "y": 650
+            },
+            {
+              "job": "crawler",
+              "motion": "roadPatrol",
+              "s": 72,
+              "x": 283,
+              "y": 294
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 1958,
+              "x": 362,
+              "y": 82
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "sit",
+              "dest": true,
+              "x": 232,
+              "y": 119
+            },
+            {
+              "move": "sit",
+              "dest": true,
+              "x": 232,
+              "y": 119
+            },
+            {
+              "move": "roll",
+              "dest": true,
+              "x": 307,
+              "y": 12
+            }
+          ],
+          "player": {
+            "x": 400,
+            "y": 472
+          },
+          "bg": {
+            "key": "march-atlas-006",
+            "tileY": -223
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -269,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -329,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -418,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 3,
+            "roads": 3,
+            "bridges": 5,
+            "places": 183
+          }
+        },
+        {
+          "score": 50,
+          "wave": 6,
+          "enemies": 7,
+          "grounds": 19,
+          "movers": [
+            {
+              "job": "convoy",
+              "motion": "road",
+              "s": 189,
+              "x": 379,
+              "y": 568
+            },
+            {
+              "job": "tractor",
+              "motion": "roadPatrol",
+              "s": 2101,
+              "x": 413,
+              "y": 373
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 1988,
+              "x": 411,
+              "y": 218
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 58,
+              "x": 399,
+              "y": 439
+            },
+            {
+              "job": "crawler",
+              "motion": "roadPatrol",
+              "s": 6,
+              "x": 293,
+              "y": 390
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 1911,
+              "x": 356,
+              "y": 198
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "sit",
+              "dest": true,
+              "x": 241,
+              "y": 256
+            },
+            {
+              "move": "sit",
+              "dest": true,
+              "x": 242,
+              "y": 256
+            },
+            {
+              "move": "roll",
+              "dest": true,
+              "x": 321,
+              "y": 73
+            }
+          ],
+          "player": {
+            "x": 403,
+            "y": 496
+          },
+          "bg": {
+            "key": "march-atlas-006",
+            "tileY": -384
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -459,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -556,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -702,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 3,
+            "roads": 3,
+            "bridges": 5,
+            "places": 183
+          }
+        },
+        {
+          "score": 140,
+          "wave": 6,
+          "enemies": 18,
+          "grounds": 12,
+          "movers": [
+            {
+              "job": "tractor",
+              "motion": "roadPatrol",
+              "s": 2107,
+              "x": 413,
+              "y": 557
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 1918,
+              "x": 454,
+              "y": 343
+            },
+            {
+              "job": "crawler",
+              "motion": "roadPatrol",
+              "s": 2367,
+              "x": 298,
+              "y": 495
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 1858,
+              "x": 336,
+              "y": 327
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "sit",
+              "dest": true,
+              "x": 252,
+              "y": 408
+            },
+            {
+              "move": "sit",
+              "dest": true,
+              "x": 253,
+              "y": 407
+            },
+            {
+              "move": "roll",
+              "dest": true,
+              "x": 337,
+              "y": 143
+            }
+          ],
+          "player": {
+            "x": 427,
+            "y": 502
+          },
+          "bg": {
+            "key": "march-atlas-006",
+            "tileY": -563
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -674,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -818,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -1033,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 3,
+            "roads": 3,
+            "bridges": 5,
+            "places": 183
+          }
+        },
+        {
+          "score": 484,
+          "wave": 6,
+          "enemies": 17,
+          "grounds": 7,
+          "movers": [
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 1850,
+              "x": 482,
+              "y": 456
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 1807,
+              "x": 317,
+              "y": 454
+            },
+            {
+              "job": "cutter",
+              "motion": "river",
+              "s": 1398,
+              "x": 301,
+              "y": 50
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "sit",
+              "dest": true,
+              "x": 262,
+              "y": 558
+            },
+            {
+              "move": "sit",
+              "dest": true,
+              "x": 263,
+              "y": 556
+            },
+            {
+              "move": "roll",
+              "dest": true,
+              "x": 353,
+              "y": 212
+            }
+          ],
+          "player": {
+            "x": 586,
+            "y": 518
+          },
+          "bg": {
+            "key": "march-atlas-006",
+            "tileY": -738
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -882,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -1069,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -1350,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 3,
+            "roads": 3,
+            "bridges": 5,
+            "places": 183
+          }
+        },
+        {
+          "score": 584,
+          "wave": 6,
+          "enemies": 20,
+          "grounds": 4,
+          "movers": [
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 1788,
+              "x": 482,
+              "y": 554
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 1760,
+              "x": 303,
+              "y": 566
+            },
+            {
+              "job": "cutter",
+              "motion": "river",
+              "s": 1345,
+              "x": 309,
+              "y": 154
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "roll",
+              "dest": false,
+              "x": 365,
+              "y": 291
+            },
+            {
+              "move": "walk",
+              "dest": true,
+              "x": 319,
+              "y": 583
+            },
+            {
+              "move": "walk",
+              "dest": true,
+              "x": 350,
+              "y": 563
+            }
+          ],
+          "player": {
+            "x": 511,
+            "y": 522
+          },
+          "bg": {
+            "key": "march-atlas-006",
+            "tileY": -895
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -1071,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -1300,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -1642,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 3,
+            "roads": 3,
+            "bridges": 5,
+            "places": 183
+          }
+        },
+        {
+          "score": 4470,
+          "wave": 6,
+          "enemies": 17,
+          "grounds": 2,
+          "movers": [
+            {
+              "job": "cutter",
+              "motion": "river",
+              "s": 1292,
+              "x": 323,
+              "y": 263
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "roll",
+              "dest": false,
+              "x": 365,
+              "y": 449
+            },
+            {
+              "move": "walk",
+              "dest": true,
+              "x": 432,
+              "y": 255
+            },
+            {
+              "move": "walk",
+              "dest": false,
+              "x": 447,
+              "y": 257
+            }
+          ],
+          "player": {
+            "x": 619,
+            "y": 524
+          },
+          "bg": {
+            "key": "march-atlas-006",
+            "tileY": -1053
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -1262,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -1532,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -1937,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 3,
+            "roads": 3,
+            "bridges": 5,
+            "places": 183
+          }
+        }
+      ],
+      "errors": [],
+      "selfCheckErrors": [],
+      "pass": true
+    },
+    "smoke-source-wave40": "pass",
+    "source-wave40": {
+      "serve": "D:\\DPS Phaser Projects\\Rosebud Cat Blaster 2025-06-27\\live",
+      "wave": 40,
+      "checks": {
+        "boot": true,
+        "titleVersions": {
+          "title": "It's Time To Get Catty! v5.30",
+          "theater": "5.30",
+          "marches": "5.30",
+          "terrain": "5.30",
+          "achievements": "5.30",
+          "bosses": "5.30",
+          "weapons": "5.30",
+          "options": "5.30",
+          "arcade": "5.30",
+          "music": "5.30",
+          "build": {
+            "noPromo": false,
+            "noTestControls": false
+          },
+          "terrainErr": [],
+          "theaterErr": [],
+          "arcadeErr": [],
+          "achievementsErr": [],
+          "bossesErr": [],
+          "weaponsErr": [],
+          "optionsErr": [],
+          "fieldErr": [],
+          "folkErr": [],
+          "y8Err": [],
+          "kernelErr": []
+        },
+        "achievementsModal": true,
+        "inGame": true,
+        "debugKeysInert": true,
+        "playerPause": true,
+        "playerResume": true,
+        "playerMute": true,
+        "playerUnmute": true,
+        "pauseSurvivesFocus": true,
+        "hudSeparation": true,
+        "indicatorsRotate": true,
+        "kills": {
+          "air": 3,
+          "ground": 1,
+          "score": 27120
+        },
+        "scoredKills": true,
+        "atlas": {
+          "w": 800,
+          "h": 2048,
+          "playerDepth": 4,
+          "cloudDepths": [
+            38,
+            48,
+            58
+          ]
+        },
+        "moved": true,
+        "boatOrConvoy": true,
+        "folkWalking": true,
+        "cloudsOverCraft": true,
+        "atlasSize": true,
+        "arcadeEffects": {
+          "core": true,
+          "seam": 0,
+          "hud": true,
+          "noPromo": true,
+          "noDebug": true,
+          "projectiles": true
+        },
+        "combatPresentation": true,
+        "portalNaturalBreak": true,
+        "portalShownResume": true,
+        "y8AchievementKeys": true,
+        "y8AwardSendsKeys": true,
+        "v486Probe": {
+          "hasAssets": true,
+          "firedShots": 8,
+          "firedMissiles": 8,
+          "splitsOk": true,
+          "canHit": true,
+          "scoreDelta": 400,
+          "intercepts": 1,
+          "hullOk": true,
+          "miceOk": true
+        },
+        "dualArsenalAndOrdnance": true,
+        "optionsProbe": {
+          "hasArt": true,
+          "before": 0,
+          "after": 2,
+          "kids": 2,
+          "secrets": 4,
+          "formation": 1,
+          "indicators": 6,
+          "armorLevel": 1,
+          "hull0": 32,
+          "hull1": 38,
+          "kidMax": 38,
+          "letter": "D"
+        },
+        "wingcatOptions": true
+      },
+      "watch": [
+        {
+          "score": 210,
+          "wave": 40,
+          "enemies": 14,
+          "grounds": 24,
+          "movers": [
+            {
+              "job": "crawler",
+              "motion": "roadPatrol",
+              "s": 145,
+              "x": 511,
+              "y": 608
+            },
+            {
+              "job": "sloop",
+              "motion": "river",
+              "s": 2059,
+              "x": 371,
+              "y": 111
+            },
+            {
+              "job": "tankette",
+              "motion": "crossPause",
+              "s": 60,
+              "x": 439,
+              "y": 586
+            },
+            {
+              "job": "tankette",
+              "motion": "crossPause",
+              "s": 1978,
+              "x": 543,
+              "y": 109
+            },
+            {
+              "job": "crawler",
+              "motion": "roadPatrol",
+              "s": 169,
+              "x": 423,
+              "y": 382
+            },
+            {
+              "job": "sloop",
+              "motion": "river",
+              "s": 1966,
+              "x": 354,
+              "y": 47
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 332,
+              "y": 59
+            },
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 331,
+              "y": 142
+            },
+            {
+              "move": "walk",
+              "dest": true,
+              "x": 481,
+              "y": 106
+            }
+          ],
+          "player": {
+            "x": 400,
+            "y": 471
+          },
+          "bg": {
+            "key": "march-atlas-040",
+            "tileY": -218
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -263,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -322,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -409,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 4,
+            "roads": 3,
+            "bridges": 1,
+            "places": 180
+          }
+        },
+        {
+          "score": 840,
+          "wave": 40,
+          "enemies": 15,
+          "grounds": 13,
+          "movers": [
+            {
+              "job": "sloop",
+              "motion": "river",
+              "s": 1997,
+              "x": 405,
+              "y": 229
+            },
+            {
+              "job": "tankette",
+              "motion": "crossPause",
+              "s": 1978,
+              "x": 580,
+              "y": 292
+            },
+            {
+              "job": "crawler",
+              "motion": "roadPatrol",
+              "s": 98,
+              "x": 438,
+              "y": 483
+            },
+            {
+              "job": "sloop",
+              "motion": "river",
+              "s": 1915,
+              "x": 355,
+              "y": 168
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 331,
+              "y": 156
+            },
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 317,
+              "y": 379
+            },
+            {
+              "move": "walk",
+              "dest": false,
+              "x": 486,
+              "y": 232
+            }
+          ],
+          "player": {
+            "x": 400,
+            "y": 534
+          },
+          "bg": {
+            "key": "march-atlas-040",
+            "tileY": -388
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -455,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -544,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -680,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 4,
+            "roads": 3,
+            "bridges": 1,
+            "places": 180
+          }
+        },
+        {
+          "score": 840,
+          "wave": 40,
+          "enemies": 11,
+          "grounds": 13,
+          "movers": [
+            {
+              "job": "sloop",
+              "motion": "river",
+              "s": 1929,
+              "x": 447,
+              "y": 366
+            },
+            {
+              "job": "tankette",
+              "motion": "crossPause",
+              "s": 1978,
+              "x": 616,
+              "y": 485
+            },
+            {
+              "job": "crawler",
+              "motion": "roadPatrol",
+              "s": 20,
+              "x": 459,
+              "y": 596
+            },
+            {
+              "job": "sloop",
+              "motion": "river",
+              "s": 1858,
+              "x": 347,
+              "y": 299
+            },
+            {
+              "job": "crawler",
+              "motion": "roadPatrol",
+              "s": 1503,
+              "x": 447,
+              "y": -2
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 1560,
+              "x": 399,
+              "y": 19
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 330,
+              "y": 265
+            },
+            {
+              "move": "walk",
+              "dest": true,
+              "x": 481,
+              "y": 466
+            },
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 312,
+              "y": 542
+            }
+          ],
+          "player": {
+            "x": 580,
+            "y": 567
+          },
+          "bg": {
+            "key": "march-atlas-040",
+            "tileY": -577
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -677,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -807,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -1009,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 4,
+            "roads": 3,
+            "bridges": 1,
+            "places": 180
+          }
+        },
+        {
+          "score": 1120,
+          "wave": 40,
+          "enemies": 21,
+          "grounds": 6,
+          "movers": [
+            {
+              "job": "sloop",
+              "motion": "river",
+              "s": 1870,
+              "x": 478,
+              "y": 477
+            },
+            {
+              "job": "sloop",
+              "motion": "river",
+              "s": 1810,
+              "x": 338,
+              "y": 414
+            },
+            {
+              "job": "crawler",
+              "motion": "roadPatrol",
+              "s": 1436,
+              "x": 434,
+              "y": 95
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 1606,
+              "x": 382,
+              "y": 225
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "boat",
+              "dest": false,
+              "x": 330,
+              "y": 391
+            },
+            {
+              "move": "roll",
+              "dest": false,
+              "x": 513,
+              "y": 296
+            },
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 377,
+              "y": 321
+            }
+          ],
+          "player": {
+            "x": 510,
+            "y": 570
+          },
+          "bg": {
+            "key": "march-atlas-040",
+            "tileY": -740
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -873,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -1047,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -1313,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 4,
+            "roads": 3,
+            "bridges": 1,
+            "places": 180
+          }
+        },
+        {
+          "score": 27120,
+          "wave": 40,
+          "enemies": 17,
+          "grounds": 6,
+          "movers": [
+            {
+              "job": "sloop",
+              "motion": "river",
+              "s": 1810,
+              "x": 484,
+              "y": 585
+            },
+            {
+              "job": "sloop",
+              "motion": "river",
+              "s": 1760,
+              "x": 326,
+              "y": 532
+            },
+            {
+              "job": "crawler",
+              "motion": "roadPatrol",
+              "s": 1367,
+              "x": 444,
+              "y": 193
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 1653,
+              "x": 362,
+              "y": 434
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 333,
+              "y": 545
+            },
+            {
+              "move": "roll",
+              "dest": true,
+              "x": 479,
+              "y": 379
+            },
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 404,
+              "y": 413
+            }
+          ],
+          "player": {
+            "x": 474,
+            "y": 570
+          },
+          "bg": {
+            "key": "march-atlas-040",
+            "tileY": -905
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -1073,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -1291,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -1623,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 4,
+            "roads": 3,
+            "bridges": 1,
+            "places": 180
+          }
+        },
+        {
+          "score": 27120,
+          "wave": 40,
+          "enemies": 0,
+          "grounds": 6,
+          "movers": [
+            {
+              "job": "sloop",
+              "motion": "river",
+              "s": 1809,
+              "x": 484,
+              "y": 587
+            },
+            {
+              "job": "sloop",
+              "motion": "river",
+              "s": 1759,
+              "x": 326,
+              "y": 536
+            },
+            {
+              "job": "crawler",
+              "motion": "roadPatrol",
+              "s": 1366,
+              "x": 444,
+              "y": 195
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 1654,
+              "x": 362,
+              "y": 438
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 333,
+              "y": 547
+            },
+            {
+              "move": "roll",
+              "dest": true,
+              "x": 478,
+              "y": 380
+            },
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 404,
+              "y": 414
+            }
+          ],
+          "player": {
+            "x": 494,
+            "y": 573
+          },
+          "bg": {
+            "key": "march-atlas-040",
+            "tileY": -1068
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -1078,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -1297,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -1631,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 4,
+            "roads": 3,
+            "bridges": 1,
+            "places": 180
+          }
+        }
+      ],
+      "errors": [],
+      "selfCheckErrors": [],
+      "pass": true
+    },
+    "code-inventory": "pass",
+    "package": "pass",
+    "smoke-normal-exact": "pass",
+    "normal-exact": {
+      "serve": "D:\\DPS Phaser Projects\\Rosebud Cat Blaster 2025-06-27\\tools\\_release_normal_v530",
+      "wave": 1,
+      "checks": {
+        "boot": true,
+        "titleVersions": {
+          "title": "It's Time To Get Catty! v5.30",
+          "theater": "5.30",
+          "marches": "5.30",
+          "terrain": "5.30",
+          "achievements": "5.30",
+          "bosses": "5.30",
+          "weapons": "5.30",
+          "options": "5.30",
+          "arcade": "5.30",
+          "music": "5.30",
+          "build": {
+            "noPromo": false,
+            "noTestControls": false
+          },
+          "terrainErr": [],
+          "theaterErr": [],
+          "arcadeErr": [],
+          "achievementsErr": [],
+          "bossesErr": [],
+          "weaponsErr": [],
+          "optionsErr": [],
+          "fieldErr": [],
+          "folkErr": [],
+          "y8Err": [],
+          "kernelErr": []
+        },
+        "achievementsModal": true,
+        "inGame": true,
+        "debugKeysInert": true,
+        "playerPause": true,
+        "playerResume": true,
+        "playerMute": true,
+        "playerUnmute": true,
+        "pauseSurvivesFocus": true,
+        "hudSeparation": true,
+        "indicatorsRotate": true,
+        "kills": {
+          "air": 4,
+          "ground": 0,
+          "score": 1560
+        },
+        "scoredKills": true,
+        "atlas": {
+          "w": 800,
+          "h": 2048,
+          "playerDepth": 4,
+          "cloudDepths": [
+            38,
+            48,
+            58
+          ]
+        },
+        "moved": true,
+        "boatOrConvoy": true,
+        "folkWalking": true,
+        "cloudsOverCraft": true,
+        "atlasSize": true,
+        "arcadeEffects": {
+          "core": true,
+          "seam": 0,
+          "hud": true,
+          "noPromo": true,
+          "noDebug": true,
+          "projectiles": true
+        },
+        "combatPresentation": true,
+        "portalNaturalBreak": true,
+        "portalShownResume": true,
+        "y8AchievementKeys": true,
+        "y8AwardSendsKeys": true,
+        "v486Probe": {
+          "hasAssets": true,
+          "firedShots": 8,
+          "firedMissiles": 8,
+          "splitsOk": true,
+          "canHit": true,
+          "scoreDelta": 400,
+          "intercepts": 1,
+          "hullOk": true,
+          "miceOk": true
+        },
+        "dualArsenalAndOrdnance": true,
+        "optionsProbe": {
+          "hasArt": true,
+          "before": 0,
+          "after": 2,
+          "kids": 2,
+          "secrets": 1,
+          "formation": 1,
+          "indicators": 6,
+          "armorLevel": 1,
+          "hull0": 32,
+          "hull1": 38,
+          "kidMax": 38,
+          "letter": "D"
+        },
+        "wingcatOptions": true
+      },
+      "watch": [
+        {
+          "score": 0,
+          "wave": 1,
+          "enemies": 4,
+          "grounds": 15,
+          "movers": [
+            {
+              "job": "tractor",
+              "motion": "roadPatrol",
+              "s": 145,
+              "x": 511,
+              "y": 579
+            },
+            {
+              "job": "tankette",
+              "motion": "crossPause",
+              "s": 34,
+              "x": 419,
+              "y": 240
+            },
+            {
+              "job": "tankette",
+              "motion": "crossPause",
+              "s": 326,
+              "x": 361,
+              "y": 528
+            },
+            {
+              "job": "convoy",
+              "motion": "road",
+              "s": 2042,
+              "x": 403,
+              "y": 119
+            },
+            {
+              "job": "convoy",
+              "motion": "road",
+              "s": 1998,
+              "x": 390,
+              "y": 77
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 2090,
+              "x": 358,
+              "y": 109
+            },
+            {
+              "job": "punt",
+              "motion": "riverPatrol",
+              "s": 2072,
+              "x": 365,
+              "y": 93
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 388,
+              "y": 213
+            },
+            {
+              "move": "walk",
+              "dest": true,
+              "x": 404,
+              "y": 209
+            },
+            {
+              "move": "roll",
+              "dest": true,
+              "x": 458,
+              "y": 358
+            }
+          ],
+          "player": {
+            "x": 485,
+            "y": 470
+          },
+          "bg": {
+            "key": "march-atlas-001",
+            "tileY": -189
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -229,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -280,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -355,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 5,
+            "roads": 4,
+            "bridges": 5,
+            "places": 202
+          }
+        },
+        {
+          "score": 15,
+          "wave": 1,
+          "enemies": 2,
+          "grounds": 8,
+          "movers": [
+            {
+              "job": "tankette",
+              "motion": "crossPause",
+              "s": 34,
+              "x": 437,
+              "y": 421
+            },
+            {
+              "job": "convoy",
+              "motion": "road",
+              "s": 13,
+              "x": 410,
+              "y": 364
+            },
+            {
+              "job": "convoy",
+              "motion": "road",
+              "s": 2081,
+              "x": 411,
+              "y": 321
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 2034,
+              "x": 383,
+              "y": 224
+            },
+            {
+              "job": "punt",
+              "motion": "riverPatrol",
+              "s": 2015,
+              "x": 393,
+              "y": 208
+            },
+            {
+              "job": "tankette",
+              "motion": "crossPause",
+              "s": 1707,
+              "x": 345,
+              "y": -30
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "boat",
+              "dest": false,
+              "x": 401,
+              "y": 412
+            },
+            {
+              "move": "walk",
+              "dest": false,
+              "x": 403,
+              "y": 380
+            },
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 436,
+              "y": 201
+            }
+          ],
+          "player": {
+            "x": 395,
+            "y": 470
+          },
+          "bg": {
+            "key": "march-atlas-001",
+            "tileY": -352
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -426,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -521,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -662,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 5,
+            "roads": 4,
+            "bridges": 5,
+            "places": 202
+          }
+        },
+        {
+          "score": 30,
+          "wave": 1,
+          "enemies": 3,
+          "grounds": 8,
+          "movers": [
+            {
+              "job": "tankette",
+              "motion": "crossPause",
+              "s": 34,
+              "x": 445,
+              "y": 604
+            },
+            {
+              "job": "convoy",
+              "motion": "road",
+              "s": 102,
+              "x": 383,
+              "y": 623
+            },
+            {
+              "job": "convoy",
+              "motion": "road",
+              "s": 58,
+              "x": 394,
+              "y": 581
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 1974,
+              "x": 421,
+              "y": 350
+            },
+            {
+              "job": "punt",
+              "motion": "riverPatrol",
+              "s": 2018,
+              "x": 391,
+              "y": 382
+            },
+            {
+              "job": "tankette",
+              "motion": "crossPause",
+              "s": 1707,
+              "x": 398,
+              "y": 161
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 406,
+              "y": 565
+            },
+            {
+              "move": "walk",
+              "dest": true,
+              "x": 376,
+              "y": 596
+            },
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 465,
+              "y": 297
+            }
+          ],
+          "player": {
+            "x": 410,
+            "y": 470
+          },
+          "bg": {
+            "key": "march-atlas-001",
+            "tileY": -526
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -636,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -778,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -989,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 5,
+            "roads": 4,
+            "bridges": 5,
+            "places": 202
+          }
+        },
+        {
+          "score": 30,
+          "wave": 1,
+          "enemies": 2,
+          "grounds": 6,
+          "movers": [
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 1917,
+              "x": 454,
+              "y": 469
+            },
+            {
+              "job": "punt",
+              "motion": "riverPatrol",
+              "s": 2075,
+              "x": 364,
+              "y": 597
+            },
+            {
+              "job": "tankette",
+              "motion": "crossPause",
+              "s": 1707,
+              "x": 454,
+              "y": 344
+            },
+            {
+              "job": "sloop",
+              "motion": "river",
+              "s": 1454,
+              "x": 520,
+              "y": 26
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "boat",
+              "dest": false,
+              "x": 475,
+              "y": 439
+            },
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 490,
+              "y": 150
+            },
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 460,
+              "y": 359
+            }
+          ],
+          "player": {
+            "x": 521,
+            "y": 477
+          },
+          "bg": {
+            "key": "march-atlas-001",
+            "tileY": -691
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -835,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -1019,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -1294,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 5,
+            "roads": 4,
+            "bridges": 5,
+            "places": 202
+          }
+        },
+        {
+          "score": 45,
+          "wave": 1,
+          "enemies": 3,
+          "grounds": 4,
+          "movers": [
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 1860,
+              "x": 481,
+              "y": 582
+            },
+            {
+              "job": "tankette",
+              "motion": "crossPause",
+              "s": 1707,
+              "x": 476,
+              "y": 514
+            },
+            {
+              "job": "sloop",
+              "motion": "river",
+              "s": 1411,
+              "x": 523,
+              "y": 147
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 483,
+              "y": 523
+            },
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 500,
+              "y": 239
+            },
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 458,
+              "y": 589
+            }
+          ],
+          "player": {
+            "x": 537,
+            "y": 477
+          },
+          "bg": {
+            "key": "march-atlas-001",
+            "tileY": -854
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -1032,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -1261,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -1600,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 5,
+            "roads": 4,
+            "bridges": 5,
+            "places": 202
+          }
+        },
+        {
+          "score": 1560,
+          "wave": 1,
+          "enemies": 3,
+          "grounds": 2,
+          "movers": [
+            {
+              "job": "sloop",
+              "motion": "river",
+              "s": 1366,
+              "x": 528,
+              "y": 271
+            },
+            {
+              "job": "tankette",
+              "motion": "crossPause",
+              "s": 136,
+              "x": 492,
+              "y": -68
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 491,
+              "y": 614
+            },
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 511,
+              "y": 333
+            },
+            {
+              "move": "walk",
+              "dest": true,
+              "x": 361,
+              "y": 357
+            }
+          ],
+          "player": {
+            "x": 587,
+            "y": 477
+          },
+          "bg": {
+            "key": "march-atlas-001",
+            "tileY": -1026
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -1240,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -1515,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -1924,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 5,
+            "roads": 4,
+            "bridges": 5,
+            "places": 202
+          }
+        }
+      ],
+      "errors": [],
+      "selfCheckErrors": [],
+      "pass": true
+    },
+    "smoke-np-exact": "pass",
+    "np-exact": {
+      "serve": "D:\\DPS Phaser Projects\\Rosebud Cat Blaster 2025-06-27\\tools\\_release_np_v530",
+      "wave": 1,
+      "checks": {
+        "boot": true,
+        "titleVersions": {
+          "title": "It's Time To Get Catty! v5.30",
+          "theater": "5.30",
+          "marches": "5.30",
+          "terrain": "5.30",
+          "achievements": "5.30",
+          "bosses": "5.30",
+          "weapons": "5.30",
+          "options": "5.30",
+          "arcade": "5.30",
+          "music": "5.30",
+          "build": {
+            "noPromo": true,
+            "noTestControls": true
+          },
+          "terrainErr": [],
+          "theaterErr": [],
+          "arcadeErr": [],
+          "achievementsErr": [],
+          "bossesErr": [],
+          "weaponsErr": [],
+          "optionsErr": [],
+          "fieldErr": [],
+          "folkErr": [],
+          "y8Err": [],
+          "kernelErr": []
+        },
+        "achievementsModal": true,
+        "inGame": true,
+        "debugKeysInert": true,
+        "playerPause": true,
+        "playerResume": true,
+        "playerMute": true,
+        "playerUnmute": true,
+        "pauseSurvivesFocus": true,
+        "hudSeparation": true,
+        "indicatorsRotate": true,
+        "kills": {
+          "air": 2,
+          "ground": 1,
+          "score": 6580
+        },
+        "scoredKills": true,
+        "atlas": {
+          "w": 800,
+          "h": 2048,
+          "playerDepth": 4,
+          "cloudDepths": [
+            38,
+            48,
+            58
+          ]
+        },
+        "moved": true,
+        "boatOrConvoy": true,
+        "folkWalking": true,
+        "cloudsOverCraft": true,
+        "atlasSize": true,
+        "arcadeEffects": {
+          "core": true,
+          "seam": 0,
+          "hud": true,
+          "noPromo": true,
+          "noDebug": true,
+          "projectiles": true
+        },
+        "combatPresentation": true,
+        "portalNaturalBreak": true,
+        "portalShownResume": true,
+        "y8AchievementKeys": true,
+        "y8AwardSendsKeys": true,
+        "v486Probe": {
+          "hasAssets": true,
+          "firedShots": 8,
+          "firedMissiles": 8,
+          "splitsOk": true,
+          "canHit": true,
+          "scoreDelta": 400,
+          "intercepts": 1,
+          "hullOk": true,
+          "miceOk": true
+        },
+        "dualArsenalAndOrdnance": true,
+        "optionsProbe": {
+          "hasArt": true,
+          "before": 0,
+          "after": 2,
+          "kids": 2,
+          "secrets": 1,
+          "formation": 1,
+          "indicators": 6,
+          "armorLevel": 1,
+          "hull0": 32,
+          "hull1": 38,
+          "kidMax": 38,
+          "letter": "D"
+        },
+        "wingcatOptions": true
+      },
+      "watch": [
+        {
+          "score": 0,
+          "wave": 1,
+          "enemies": 4,
+          "grounds": 9,
+          "movers": [
+            {
+              "job": "crawler",
+              "motion": "roadPatrol",
+              "s": 1933,
+              "x": 360,
+              "y": 66
+            },
+            {
+              "job": "crawler",
+              "motion": "roadPatrol",
+              "s": 307,
+              "x": 390,
+              "y": 536
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 426,
+              "x": 480,
+              "y": -4
+            },
+            {
+              "job": "sloop",
+              "motion": "river",
+              "s": 3,
+              "x": 380,
+              "y": 238
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 411,
+              "y": 94
+            },
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 396,
+              "y": 348
+            },
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 452,
+              "y": 306
+            }
+          ],
+          "player": {
+            "x": 400,
+            "y": 475
+          },
+          "bg": {
+            "key": "march-atlas-001",
+            "tileY": -235
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -283,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -345,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -438,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 5,
+            "roads": 4,
+            "bridges": 5,
+            "places": 202
+          }
+        },
+        {
+          "score": 0,
+          "wave": 1,
+          "enemies": 4,
+          "grounds": 10,
+          "movers": [
+            {
+              "job": "crawler",
+              "motion": "roadPatrol",
+              "s": 1878,
+              "x": 336,
+              "y": 176
+            },
+            {
+              "job": "crawler",
+              "motion": "roadPatrol",
+              "s": 250,
+              "x": 383,
+              "y": 639
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 380,
+              "x": 479,
+              "y": 109
+            },
+            {
+              "job": "sloop",
+              "motion": "river",
+              "s": 52,
+              "x": 396,
+              "y": 443
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "boat",
+              "dest": false,
+              "x": 432,
+              "y": 207
+            },
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 408,
+              "y": 588
+            },
+            {
+              "move": "boat",
+              "dest": false,
+              "x": 456,
+              "y": 479
+            }
+          ],
+          "player": {
+            "x": 400,
+            "y": 484
+          },
+          "bg": {
+            "key": "march-atlas-001",
+            "tileY": -395
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -475,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -579,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -733,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 5,
+            "roads": 4,
+            "bridges": 5,
+            "places": 202
+          }
+        },
+        {
+          "score": 0,
+          "wave": 1,
+          "enemies": 3,
+          "grounds": 6,
+          "movers": [
+            {
+              "job": "crawler",
+              "motion": "roadPatrol",
+              "s": 1817,
+              "x": 319,
+              "y": 294
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 328,
+              "x": 469,
+              "y": 232
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 422,
+              "y": 437
+            },
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 525,
+              "y": 605
+            },
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 459,
+              "y": 349
+            }
+          ],
+          "player": {
+            "x": 475,
+            "y": 488
+          },
+          "bg": {
+            "key": "march-atlas-001",
+            "tileY": -571
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -687,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -836,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -1059,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 5,
+            "roads": 4,
+            "bridges": 5,
+            "places": 202
+          }
+        },
+        {
+          "score": 5000,
+          "wave": 1,
+          "enemies": 3,
+          "grounds": 6,
+          "movers": [
+            {
+              "job": "crawler",
+              "motion": "roadPatrol",
+              "s": 1761,
+              "x": 318,
+              "y": 398
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 281,
+              "x": 458,
+              "y": 347
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 482,
+              "y": 446
+            },
+            {
+              "move": "roll",
+              "dest": true,
+              "x": 348,
+              "y": 335
+            },
+            {
+              "move": "walk",
+              "dest": true,
+              "x": 378,
+              "y": 457
+            }
+          ],
+          "player": {
+            "x": 396,
+            "y": 491
+          },
+          "bg": {
+            "key": "march-atlas-001",
+            "tileY": -731
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -880,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -1072,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -1358,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 5,
+            "roads": 4,
+            "bridges": 5,
+            "places": 202
+          }
+        },
+        {
+          "score": 5050,
+          "wave": 1,
+          "enemies": 3,
+          "grounds": 4,
+          "movers": [
+            {
+              "job": "crawler",
+              "motion": "roadPatrol",
+              "s": 1787,
+              "x": 318,
+              "y": 585
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 234,
+              "x": 449,
+              "y": 463
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 482,
+              "y": 603
+            },
+            {
+              "move": "roll",
+              "dest": true,
+              "x": 347,
+              "y": 381
+            },
+            {
+              "move": "walk",
+              "dest": true,
+              "x": 373,
+              "y": 572
+            }
+          ],
+          "player": {
+            "x": 274,
+            "y": 493
+          },
+          "bg": {
+            "key": "march-atlas-001",
+            "tileY": -892
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -1074,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -1309,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -1659,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 5,
+            "roads": 4,
+            "bridges": 5,
+            "places": 202
+          }
+        },
+        {
+          "score": 6580,
+          "wave": 1,
+          "enemies": 1,
+          "grounds": 1,
+          "movers": [
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 187,
+              "x": 449,
+              "y": 577
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "roll",
+              "dest": true,
+              "x": 347,
+              "y": 424
+            },
+            {
+              "move": "walk",
+              "dest": true,
+              "x": 388,
+              "y": 443
+            },
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 525,
+              "y": 456
+            }
+          ],
+          "player": {
+            "x": 449,
+            "y": 493
+          },
+          "bg": {
+            "key": "march-atlas-001",
+            "tileY": -1052
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -1268,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -1546,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -1960,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 5,
+            "roads": 4,
+            "bridges": 5,
+            "places": 202
+          }
+        }
+      ],
+      "errors": [],
+      "selfCheckErrors": [],
+      "pass": true
+    },
+    "smoke-np-sdk-fixture": "pass",
+    "np-sdk-fixture": {
+      "serve": "D:\\DPS Phaser Projects\\Rosebud Cat Blaster 2025-06-27\\tools\\_release_np_v530",
+      "wave": 1,
+      "checks": {
+        "boot": true,
+        "titleVersions": {
+          "title": "It's Time To Get Catty! v5.30",
+          "theater": "5.30",
+          "marches": "5.30",
+          "terrain": "5.30",
+          "achievements": "5.30",
+          "bosses": "5.30",
+          "weapons": "5.30",
+          "options": "5.30",
+          "arcade": "5.30",
+          "music": "5.30",
+          "build": {
+            "noPromo": true,
+            "noTestControls": true
+          },
+          "terrainErr": [],
+          "theaterErr": [],
+          "arcadeErr": [],
+          "achievementsErr": [],
+          "bossesErr": [],
+          "weaponsErr": [],
+          "optionsErr": [],
+          "fieldErr": [],
+          "folkErr": [],
+          "y8Err": [],
+          "kernelErr": []
+        },
+        "achievementsModal": true,
+        "inGame": true,
+        "debugKeysInert": true,
+        "playerPause": true,
+        "playerResume": true,
+        "playerMute": true,
+        "playerUnmute": true,
+        "pauseSurvivesFocus": true,
+        "hudSeparation": true,
+        "indicatorsRotate": true,
+        "kills": {
+          "air": 2,
+          "ground": 3,
+          "score": 460
+        },
+        "scoredKills": true,
+        "atlas": {
+          "w": 800,
+          "h": 2048,
+          "playerDepth": 4,
+          "cloudDepths": [
+            38,
+            48,
+            58
+          ]
+        },
+        "moved": true,
+        "boatOrConvoy": true,
+        "folkWalking": true,
+        "cloudsOverCraft": true,
+        "atlasSize": true,
+        "arcadeEffects": {
+          "core": true,
+          "seam": 0,
+          "hud": true,
+          "noPromo": true,
+          "noDebug": true,
+          "projectiles": true
+        },
+        "combatPresentation": true,
+        "portalNaturalBreak": true,
+        "portalShownResume": true,
+        "y8AchievementKeys": true,
+        "y8AwardSendsKeys": true,
+        "v486Probe": {
+          "hasAssets": true,
+          "firedShots": 8,
+          "firedMissiles": 8,
+          "splitsOk": true,
+          "canHit": true,
+          "scoreDelta": 400,
+          "intercepts": 1,
+          "hullOk": true,
+          "miceOk": true
+        },
+        "dualArsenalAndOrdnance": true,
+        "optionsProbe": {
+          "hasArt": true,
+          "before": 0,
+          "after": 2,
+          "kids": 2,
+          "secrets": 6,
+          "formation": 1,
+          "indicators": 6,
+          "armorLevel": 2,
+          "hull0": 32,
+          "hull1": 44,
+          "kidMax": 44,
+          "letter": "D"
+        },
+        "wingcatOptions": true
+      },
+      "watch": [
+        {
+          "score": 0,
+          "wave": 1,
+          "enemies": 4,
+          "grounds": 13,
+          "movers": [
+            {
+              "job": "tankette",
+              "motion": "crossPause",
+              "s": 229,
+              "x": 349,
+              "y": 491
+            },
+            {
+              "job": "tankette",
+              "motion": "crossPause",
+              "s": 1944,
+              "x": 416,
+              "y": 107
+            },
+            {
+              "job": "crawler",
+              "motion": "roadPatrol",
+              "s": 2079,
+              "x": 411,
+              "y": 214
+            },
+            {
+              "job": "tractor",
+              "motion": "roadPatrol",
+              "s": 1999,
+              "x": 390,
+              "y": 136
+            },
+            {
+              "job": "tankette",
+              "motion": "crossPause",
+              "s": 2015,
+              "x": 391,
+              "y": 171
+            },
+            {
+              "job": "tender",
+              "motion": "anchor",
+              "s": 518,
+              "x": 448,
+              "y": 91
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 2035,
+              "x": 382,
+              "y": 119
+            },
+            {
+              "job": "sloop",
+              "motion": "river",
+              "s": 2057,
+              "x": 372,
+              "y": 139
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "walk",
+              "dest": true,
+              "x": 437,
+              "y": 309
+            },
+            {
+              "move": "walk",
+              "dest": true,
+              "x": 433,
+              "y": 323
+            },
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 416,
+              "y": 94
+            }
+          ],
+          "player": {
+            "x": 400,
+            "y": 473
+          },
+          "bg": {
+            "key": "march-atlas-001",
+            "tileY": -247
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -298,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -364,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -462,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 5,
+            "roads": 4,
+            "bridges": 5,
+            "places": 202
+          }
+        },
+        {
+          "score": 15,
+          "wave": 1,
+          "enemies": 3,
+          "grounds": 12,
+          "movers": [
+            {
+              "job": "tankette",
+              "motion": "crossPause",
+              "s": 1944,
+              "x": 467,
+              "y": 283
+            },
+            {
+              "job": "crawler",
+              "motion": "roadPatrol",
+              "s": 30,
+              "x": 404,
+              "y": 433
+            },
+            {
+              "job": "tractor",
+              "motion": "roadPatrol",
+              "s": 1926,
+              "x": 357,
+              "y": 230
+            },
+            {
+              "job": "tankette",
+              "motion": "crossPause",
+              "s": 2015,
+              "x": 386,
+              "y": 347
+            },
+            {
+              "job": "tender",
+              "motion": "anchor",
+              "s": 531,
+              "x": 442,
+              "y": 260
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 1990,
+              "x": 410,
+              "y": 241
+            },
+            {
+              "job": "sloop",
+              "motion": "river",
+              "s": 2109,
+              "x": 357,
+              "y": 345
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "walk",
+              "dest": true,
+              "x": 452,
+              "y": 507
+            },
+            {
+              "move": "walk",
+              "dest": true,
+              "x": 447,
+              "y": 530
+            },
+            {
+              "move": "boat",
+              "dest": false,
+              "x": 432,
+              "y": 217
+            }
+          ],
+          "player": {
+            "x": 400,
+            "y": 499
+          },
+          "bg": {
+            "key": "march-atlas-001",
+            "tileY": -405
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -484,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -586,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -740,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 5,
+            "roads": 4,
+            "bridges": 5,
+            "places": 202
+          }
+        },
+        {
+          "score": 15,
+          "wave": 1,
+          "enemies": 4,
+          "grounds": 14,
+          "movers": [
+            {
+              "job": "tankette",
+              "motion": "crossPause",
+              "s": 1944,
+              "x": 514,
+              "y": 475
+            },
+            {
+              "job": "tractor",
+              "motion": "roadPatrol",
+              "s": 1846,
+              "x": 326,
+              "y": 331
+            },
+            {
+              "job": "tankette",
+              "motion": "crossPause",
+              "s": 2015,
+              "x": 381,
+              "y": 539
+            },
+            {
+              "job": "tender",
+              "motion": "anchor",
+              "s": 555,
+              "x": 430,
+              "y": 458
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 1940,
+              "x": 441,
+              "y": 379
+            },
+            {
+              "job": "sloop",
+              "motion": "river",
+              "s": 2166,
+              "x": 376,
+              "y": 573
+            },
+            {
+              "job": "convoy",
+              "motion": "road",
+              "s": 1582,
+              "x": 358,
+              "y": 73
+            },
+            {
+              "job": "convoy",
+              "motion": "road",
+              "s": 1538,
+              "x": 363,
+              "y": 29
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 427,
+              "y": 475
+            },
+            {
+              "move": "walk",
+              "dest": true,
+              "x": 390,
+              "y": 349
+            },
+            {
+              "move": "roll",
+              "dest": true,
+              "x": 354,
+              "y": 109
+            }
+          ],
+          "player": {
+            "x": 560,
+            "y": 523
+          },
+          "bg": {
+            "key": "march-atlas-001",
+            "tileY": -580
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -690,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -833,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -1049,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 5,
+            "roads": 4,
+            "bridges": 5,
+            "places": 202
+          }
+        },
+        {
+          "score": 330,
+          "wave": 1,
+          "enemies": 3,
+          "grounds": 11,
+          "movers": [
+            {
+              "job": "tankette",
+              "motion": "crossPause",
+              "s": 1944,
+              "x": 533,
+              "y": 644
+            },
+            {
+              "job": "tractor",
+              "motion": "roadPatrol",
+              "s": 1771,
+              "x": 318,
+              "y": 420
+            },
+            {
+              "job": "tender",
+              "motion": "anchor",
+              "s": 555,
+              "x": 430,
+              "y": 622
+            },
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 1894,
+              "x": 467,
+              "y": 502
+            },
+            {
+              "job": "convoy",
+              "motion": "road",
+              "s": 1649,
+              "x": 342,
+              "y": 301
+            },
+            {
+              "job": "convoy",
+              "motion": "road",
+              "s": 1605,
+              "x": 353,
+              "y": 258
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "walk",
+              "dest": true,
+              "x": 386,
+              "y": 459
+            },
+            {
+              "move": "roll",
+              "dest": false,
+              "x": 353,
+              "y": 267
+            },
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 469,
+              "y": 324
+            }
+          ],
+          "player": {
+            "x": 370,
+            "y": 523
+          },
+          "bg": {
+            "key": "march-atlas-001",
+            "tileY": -743
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -887,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -1074,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -1355,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 5,
+            "roads": 4,
+            "bridges": 5,
+            "places": 202
+          }
+        },
+        {
+          "score": 460,
+          "wave": 1,
+          "enemies": 4,
+          "grounds": 5,
+          "movers": [
+            {
+              "job": "skiff",
+              "motion": "river",
+              "s": 1846,
+              "x": 483,
+              "y": 627
+            },
+            {
+              "job": "convoy",
+              "motion": "road",
+              "s": 1718,
+              "x": 306,
+              "y": 556
+            },
+            {
+              "job": "convoy",
+              "motion": "road",
+              "s": 1674,
+              "x": 339,
+              "y": 495
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "walk",
+              "dest": true,
+              "x": 381,
+              "y": 576
+            },
+            {
+              "move": "roll",
+              "dest": true,
+              "x": 343,
+              "y": 576
+            },
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 481,
+              "y": 417
+            }
+          ],
+          "player": {
+            "x": 366,
+            "y": 531
+          },
+          "bg": {
+            "key": "march-atlas-001",
+            "tileY": -912
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -1090,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -1321,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -1667,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 5,
+            "roads": 4,
+            "bridges": 5,
+            "places": 202
+          }
+        },
+        {
+          "score": 460,
+          "wave": 1,
+          "enemies": 4,
+          "grounds": 2,
+          "movers": [
+            {
+              "job": "dredge",
+              "motion": "anchor",
+              "s": 1049,
+              "x": 604,
+              "y": 17
+            }
+          ],
+          "folk": 10,
+          "folkDest": true,
+          "folkSample": [
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 492,
+              "y": 505
+            },
+            {
+              "move": "walk",
+              "dest": false,
+              "x": 752,
+              "y": 542
+            },
+            {
+              "move": "boat",
+              "dest": true,
+              "x": 521,
+              "y": 330
+            }
+          ],
+          "player": {
+            "x": 366,
+            "y": 536
+          },
+          "bg": {
+            "key": "march-atlas-001",
+            "tileY": -1072
+          },
+          "clouds": [
+            {
+              "depth": 38,
+              "tileY": -1283,
+              "alpha": 0.16
+            },
+            {
+              "depth": 48,
+              "tileY": -1555,
+              "alpha": 0.14
+            },
+            {
+              "depth": 58,
+              "tileY": -1964,
+              "alpha": 0.11
+            }
+          ],
+          "shadow": true,
+          "spec": {
+            "rivers": 5,
+            "roads": 4,
+            "bridges": 5,
+            "places": 202
+          }
+        }
+      ],
+      "y8KeyProbe": {
+        "allFilled": true,
+        "unique": true,
+        "keyCount": 22,
+        "awarded": 6,
+        "sentAll": true,
+        "gotKeys": [
+          "39b6412643856e98efe4",
+          "73784ce4de906df0c7c2",
+          "0a4caefb16f6aa6c25bb",
+          "53bdfb7db101d550ae71",
+          "eff0e60d6008eb9f58d3",
+          "530bdfcc5765403dd9fd"
+        ],
+        "expectedKeys": [
+          "0a4caefb16f6aa6c25bb",
+          "73784ce4de906df0c7c2",
+          "39b6412643856e98efe4",
+          "53bdfb7db101d550ae71",
+          "eff0e60d6008eb9f58d3",
+          "530bdfcc5765403dd9fd"
+        ]
+      },
+      "errors": [],
+      "selfCheckErrors": [],
+      "pass": true
+    },
+    "desktop-build": "pass",
+    "desktop-unpacked": {
+      "title": "It's Time To Get Catty! v5.30",
+      "phaser": "4.2.1",
+      "theater": "5.30",
+      "kernel": "5.30",
+      "music": "5.30",
+      "origin": "catty://app",
+      "desk": true,
+      "sfx": "decoded",
+      "fonts": true,
+      "bootOverlayGone": true,
+      "ms": 937,
+      "musicOpus": {
+        "src": "blob:catty://app/4e96f5ed-0e89-4472-a3e7-26a33dcb49cb",
+        "t": 2.46,
+        "err": null
+      },
+      "version": "5.30.0",
+      "packaged": true,
+      "online": 0
+    },
+    "desktop-unpacked-receipt": "pass",
+    "desktop-portable": {
+      "title": "It's Time To Get Catty! v5.30",
+      "phaser": "4.2.1",
+      "theater": "5.30",
+      "kernel": "5.30",
+      "music": "5.30",
+      "origin": "catty://app",
+      "desk": true,
+      "sfx": "decoded",
+      "fonts": true,
+      "bootOverlayGone": true,
+      "ms": 1169,
+      "musicOpus": {
+        "src": "blob:catty://app/677eaf0b-a3c5-4445-aa9b-bf203b170472",
+        "t": 2.28,
+        "err": null
+      },
+      "version": "5.30.0",
+      "packaged": true,
+      "online": 0
+    },
+    "desktop-portable-receipt": "pass"
+  },
+  "artifacts": [
+    {
+      "file": "Catty_Gameplay v5.30 - Y8 1280 x 720.mp4",
+      "bytes": 45420627,
+      "sha256": "5c526bcccaa066cb4bd5e3ef50525e95391e70ee6eb1803c413cfd6f56cf29aa",
+      "duration": 162,
+      "width": 1280,
+      "height": 720,
+      "video": "h264",
+      "audio": "aac"
+    },
+    {
+      "file": "Catty_Gameplay v5.30 - Y8 960 x 720.mp4",
+      "bytes": 39347534,
+      "sha256": "7313313cc4c0c651f7decc14966fa1a894bf27424a95957f0b9d4034ffcdf161",
+      "duration": 162,
+      "width": 960,
+      "height": 720,
+      "video": "h264",
+      "audio": "aac"
+    },
+    {
+      "file": "Catty_v5.30_Play01 - Y8 760 x 570.jpg",
+      "bytes": 138742,
+      "sha256": "adaac9b4abf7d8f50ba72e3d589a6dc6b9817a43be4ecae143af8f26bffc47d8",
+      "width": 760,
+      "height": 570
+    },
+    {
+      "file": "Catty_v5.30_Play01 - Y8 1280 x 720.jpg",
+      "bytes": 191820,
+      "sha256": "83f8c7e058b33b9628353f3c660a9073d1bc3a982d11b85d808bb74e43265e14",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "Catty_v5.30_Play02 - Y8 760 x 570.jpg",
+      "bytes": 114348,
+      "sha256": "5714dd9dc2b7b9ba459d9b1647187daf3abff06132cd0e66b3086359c8224d5a",
+      "width": 760,
+      "height": 570
+    },
+    {
+      "file": "Catty_v5.30_Play02 - Y8 1280 x 720.jpg",
+      "bytes": 161035,
+      "sha256": "17c01b71016e4379faba2ece343d8f60f7fff1f00042b087610395984985fb0b",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "Catty_v5.30_Play03 - Y8 760 x 570.jpg",
+      "bytes": 102254,
+      "sha256": "8e6875d300f500a7d0de1918af864481fe7eaedaacf9e26d7d7d20c5fd4e6c6b",
+      "width": 760,
+      "height": 570
+    },
+    {
+      "file": "Catty_v5.30_Play03 - Y8 1280 x 720.jpg",
+      "bytes": 143347,
+      "sha256": "fd827565adce35e6b06342e8651e656644b6db37f79458e4ee2b899847324d74",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "Catty_v5.30_Play04 - Y8 760 x 570.jpg",
+      "bytes": 115250,
+      "sha256": "eb764a5d58c35e271b137a00fe3ccfa8cc1d20b86ac8ed74f06e2e151312de4e",
+      "width": 760,
+      "height": 570
+    },
+    {
+      "file": "Catty_v5.30_Play04 - Y8 1280 x 720.jpg",
+      "bytes": 160817,
+      "sha256": "f5705924354bc57a4e39e9278ee9b1fa2a7a6c824704adad6b11876b1fd42d70",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "Catty_v5.30_Play05 - Y8 760 x 570.jpg",
+      "bytes": 132194,
+      "sha256": "83509929f585955432309a38b10b027bcf9d863c08f530681224ccd669f1e74c",
+      "width": 760,
+      "height": 570
+    },
+    {
+      "file": "Catty_v5.30_Play05 - Y8 1280 x 720.jpg",
+      "bytes": 183168,
+      "sha256": "42158c1df92ffbbdeed0ff487e5e8d68a4297b19a95e0fd7ae5612624c8a105d",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "Catty_v5.30_Play06 - Y8 760 x 570.jpg",
+      "bytes": 115712,
+      "sha256": "e59b53892c8bb624ca5acaf8b4b60d53c28f75d109cdcf8c88fe968ce34b9f1f",
+      "width": 760,
+      "height": 570
+    },
+    {
+      "file": "Catty_v5.30_Play06 - Y8 1280 x 720.jpg",
+      "bytes": 162146,
+      "sha256": "8be109268fad806017321eddb5f62df04fdae4b5230990156e7a6e8d4553ea4f",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "Catty_v5.30_PromoLandscape - Y8 1920 x 1080.jpg",
+      "bytes": 231507,
+      "sha256": "adb5068f48c2d165dc28624ed740bbce8d55307ede82254f72abdaf3760e6a1d",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "Catty_v5.30_PromoPortrait - Y8 1080 x 1920.jpg",
+      "bytes": 194584,
+      "sha256": "fd1553e01771ac689d0111f4cb245cc21ccc7ebbb47e323eb63e21ae332268de",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "file": "Catty_v5.30_PromoGameCard - Y8 760 x 570.jpg",
+      "bytes": 102254,
+      "sha256": "8e6875d300f500a7d0de1918af864481fe7eaedaacf9e26d7d7d20c5fd4e6c6b",
+      "width": 760,
+      "height": 570
+    },
+    {
+      "file": "catblaster-v5_30-itch.zip",
+      "bytes": 178054510,
+      "sha256": "31c4f3d12eb9a04dc84dddf1b74364c08753e53698d5a7510fe5ec8426985b20",
+      "entries": 269
+    },
+    {
+      "file": "catblaster-v5_30-NP-itch.zip",
+      "bytes": 178054554,
+      "sha256": "acf145906878d982a10299c504c537cc5fc07c624a5167a5309e6d5057630b7d",
+      "entries": 269
+    },
+    {
+      "file": "catblaster-v5_30_FULL.zip",
+      "bytes": 178895046,
+      "sha256": "413e16ecf8af55c0a3e2c42c24266894de7281aae2504b955cb07010062a8432",
+      "entries": 406
+    },
+    {
+      "file": "catblaster-v5_30_ARCHIVE_FULL.zip",
+      "bytes": 2220890452,
+      "sha256": "a7ec7eafa50f86e811ace8fa62e7c46a80535e8bd8a63d1541f5398868ba0d33",
+      "entries": 1018
+    },
+    {
+      "file": "ItsTimeToGetCatty-v5.30.0-win64.exe",
+      "bytes": 231686888,
+      "sha256": "a8884964fd0dd8e9a0729c13f7d9bacd718802b4d517bab52e41c5af079c8e89"
+    }
+  ],
+  "mode": "fast-balance",
+  "mediaReusedFrom": "5.29",
+  "mediaActions": [
+    {
+      "src": "Catty_Gameplay v5.29 - Y8 1280 x 720.mp4",
+      "dst": "Catty_Gameplay v5.30 - Y8 1280 x 720.mp4",
+      "action": "copy"
+    },
+    {
+      "src": "Catty_Gameplay v5.29 - Y8 960 x 720.mp4",
+      "dst": "Catty_Gameplay v5.30 - Y8 960 x 720.mp4",
+      "action": "copy"
+    },
+    {
+      "src": "Catty_v5.29_Play01 - Y8 760 x 570.jpg",
+      "dst": "Catty_v5.30_Play01 - Y8 760 x 570.jpg",
+      "action": "copy"
+    },
+    {
+      "src": "Catty_v5.29_Play01 - Y8 1280 x 720.jpg",
+      "dst": "Catty_v5.30_Play01 - Y8 1280 x 720.jpg",
+      "action": "copy"
+    },
+    {
+      "src": "Catty_v5.29_Play02 - Y8 760 x 570.jpg",
+      "dst": "Catty_v5.30_Play02 - Y8 760 x 570.jpg",
+      "action": "copy"
+    },
+    {
+      "src": "Catty_v5.29_Play02 - Y8 1280 x 720.jpg",
+      "dst": "Catty_v5.30_Play02 - Y8 1280 x 720.jpg",
+      "action": "copy"
+    },
+    {
+      "src": "Catty_v5.29_Play03 - Y8 760 x 570.jpg",
+      "dst": "Catty_v5.30_Play03 - Y8 760 x 570.jpg",
+      "action": "copy"
+    },
+    {
+      "src": "Catty_v5.29_Play03 - Y8 1280 x 720.jpg",
+      "dst": "Catty_v5.30_Play03 - Y8 1280 x 720.jpg",
+      "action": "copy"
+    },
+    {
+      "src": "Catty_v5.29_Play04 - Y8 760 x 570.jpg",
+      "dst": "Catty_v5.30_Play04 - Y8 760 x 570.jpg",
+      "action": "copy"
+    },
+    {
+      "src": "Catty_v5.29_Play04 - Y8 1280 x 720.jpg",
+      "dst": "Catty_v5.30_Play04 - Y8 1280 x 720.jpg",
+      "action": "copy"
+    },
+    {
+      "src": "Catty_v5.29_Play05 - Y8 760 x 570.jpg",
+      "dst": "Catty_v5.30_Play05 - Y8 760 x 570.jpg",
+      "action": "copy"
+    },
+    {
+      "src": "Catty_v5.29_Play05 - Y8 1280 x 720.jpg",
+      "dst": "Catty_v5.30_Play05 - Y8 1280 x 720.jpg",
+      "action": "copy"
+    },
+    {
+      "src": "Catty_v5.29_Play06 - Y8 760 x 570.jpg",
+      "dst": "Catty_v5.30_Play06 - Y8 760 x 570.jpg",
+      "action": "copy"
+    },
+    {
+      "src": "Catty_v5.29_Play06 - Y8 1280 x 720.jpg",
+      "dst": "Catty_v5.30_Play06 - Y8 1280 x 720.jpg",
+      "action": "copy"
+    },
+    {
+      "src": "Catty_v5.29_PromoLandscape - Y8 1920 x 1080.jpg",
+      "dst": "Catty_v5.30_PromoLandscape - Y8 1920 x 1080.jpg",
+      "action": "copy"
+    },
+    {
+      "src": "Catty_v5.29_PromoPortrait - Y8 1080 x 1920.jpg",
+      "dst": "Catty_v5.30_PromoPortrait - Y8 1080 x 1920.jpg",
+      "action": "copy"
+    },
+    {
+      "src": "Catty_v5.29_PromoGameCard - Y8 760 x 570.jpg",
+      "dst": "Catty_v5.30_PromoGameCard - Y8 760 x 570.jpg",
+      "action": "copy"
+    }
+  ],
+  "completedAt": "2026-11-01T05:45:49-0800"
+}

@@ -1,0 +1,653 @@
+
+
+**2. The label and the geometry were separate truths.** The last mile
+announced ELLIS STREET from a fraction table (`streetPath at: 0.38`) while the
+track carried the OSM way name of every sample and nobody read it. When a
+build has two sources for one fact, the one derived from the geometry wins
+and the authored one becomes the fallback. Same class as the Fraser corridor
+named "Highway 1" whose track never drove Highway 1 west of exit 73: read the
+built way sequence before trusting any stage's checkpoint names, spans,
+tunnels or city pins.
+
+**3. Look down before you reason.** A dark mass over Sunset Drive survived
+three A/B flag tests (corners off, cross streets off, mixes off) and would have
+cost an hour of theory. One inspection camera 160 m up (`--sky-screenshot`)
+showed it in a second: a city plot-grid tower standing on the road after the
+now-real corner, because the plot placer cleared the carriageway only at the
+plot's own station. The same view exposed that the house kit had drawn
+nothing on any road since it was written (six-argument `box()` refused by the
+beam accumulator's finiteness guard). Rules: give every renderer an
+inspection camera the harness can call; every placer of a thing near a road
+uses the road's own polyline (`roadGap()` at <= 40 m sampling), never a
+per-station lateral; and an accumulator that silently refuses a call shape it
+does not understand is a defect — add the shape or throw.
+
+Companion instruments now in `tools/probe_browser.mjs`: `--view-screenshot`
+(driver's camera), `--sky-screenshot` (inspection), `--debug-flags a,b`
+(`window.__aidDebug` A/B switches read by the renderer), `--trace-roadway`.
+
+## 2026-09-18 -- three classes from the 88% sitting (Glacier Aid Call 7.91 -> 7.99)
+
+**1. A road that drives THROUGH another road (the SR-11 / I-5 weld).** The
+shipped `chuckanut_sr11` south stub crossed the I-5 mainline at grade for
+~500 m from v6.31 to v7.91. No harness saw it because every harness reads
+one track at a time. Cause chain: an extract keyed on `ref="WA 11"` lacked
+the one way tagged `ref="SR 11"`, the graph split at the overpass, and the
+builder's component weld (up to 400 m single-route, 1500 m multi-route)
+chorded straight across the freeway; the log said so -- `bridged 1 (642 m)`
+-- and nobody read it as a defect. Rules: (a) any weld over ~300 m inside a
+box that contains a motorway is suspect until the welded chord is shown to
+be pavement; (b) after any build, run `tools/audit_grade_crossings.mjs` --
+two centrelines crossing in plan with no structure flag within 60 m,
+|dz| < 4.5 m and no registered pin is a road through a road; (c) OSM tags a
+state route three ways within one interchange (`ref WA 11`, `ref SR 11`,
+`name WA 11`) -- filter by ref OR name with one regex.
+
+**2. The deck that was 10 m too high (two builder rules misfiring at once).**
+The rebuilt overpass came out at 26 m over I-5 (surveyed abutments ~15 m).
+Debugging by instrumenting the deck loop (`GAC_DECK_DEBUG=1`) showed the
+first suspect (the 70-220 m street ribbon climbing Burlington Hill) was
+NOT the driver; the 16 m "water" clearance was, because its test was
+`street < 28 m MSL` and the whole Skagit delta is below 28 m. Both rules
+got a physical predicate instead of a threshold: a ribbon sample above the
+abutment chord cannot be under the deck (hillside guard); water needs a
+dip of >= 4 m below the chord. Rule: print every term of a max() before
+changing any of them -- the obvious suspect is often not the one that won.
+
+**3. Two functions each applying the same transform (double superelevation).**
+`posAtMetres()` tilts every point by bank x lateral; the road slab and its
+markings ALSO passed bank x lateral as their dz, so pavement had twice the
+cross slope of the rig, traffic, props and terrain. On an 8 % freeway curve
+the far carriageway sat ~3 m under the terrain plane -- Douglas's "green
+terrain overlapping onto the pavement ... especially freeways". Found by
+reading the vertex path end to end, confirmed by a driver's frame at a
+banked station before and after (`--at-mp` on a known 8 % station, same
+mission index). Companion defect: the terrain clamp had no notion of
+roadway width (centreline +0.15 m out to 150 m), so it stood above the far
+carriageway even without bank; it now holds the ground 0.30 m UNDER the
+paved footprint. Rule: for any geometric quantity that two layers must
+agree on (bank, crown, deck lift, clearance), there is ONE function that
+applies it and every consumer calls it with a raw offset.
+
+Instrument added: `tools/audit_grade_crossings.mjs` (network-wide plan
+crossings classified structure / separated / shared / AT-GRADE; reads the
+junction rows from game.js source and the ramp registry; treats two roads
+pinned to a common third road as shared). Instruments reused: the deck-loop
+debug print (env `GAC_DECK_DEBUG`), `audit_terrain_surface.mjs --stage
+--from-mp --to-mp` (Astra's), `probe_browser.mjs --at-mp --view-screenshot
+/ --sky-screenshot`.
+
+**4. The fold: two stations claim one patch of ground.** A ribbon terrain
+sampled along station normals crosses itself inside any bend tighter than
+its lateral reach; the far lanes of the lower leg of a hairpin pass OVER the
+upper leg's road. Symptom: "mountain over the road", props floating or
+buried where the fold is. Instrument: an audit that intersects the ACTUAL
+rendered triangles above each road sample (Astra's
+`audit_terrain_surface.mjs`). Fix class: one height per world point (a
+regular grid keyed on nearest road + a ceiling under every nearby
+carriageway), and route every ground consumer through the same field.
+Measure before/after with the same audit; A/B with a debug flag.
+
+**5. The false host.** A corridor that ends NEAR a hospital's street but does
+not reach the campus, declared as a host, makes the game "arrive" at the
+hospital on the freeway: the city dressing draws on the wrong road and the
+mission ends early. Read `stagesHostingCare` -- `dest` is a signpost, hosts
+are explicit -- and let the planner's care exit hand off at the junction.
+Frame to check: the driver's view 200 m before the corridor's end; if the
+approach dressing is up, the host list is wrong.
+
+Instruments added today: `--ribbon` on `audit_terrain_surface.mjs` (baseline
+reproduction), `tools/audit_grade_crossings.mjs` alias skip.
+
+## 2026-09-18 -- HANNEGAN RUN, three probe classes (Glacier Aid Call 8.07 -> 8.1x)
+
+**6. "What happened to X" when X never existed.** Douglas asked where the
+NL-series poles on SR-547 had gone. Before touching a renderer, count the
+inputs: only eight `poles_<stage>.json` files had ever been built; SR-547 had
+a route enum in the kernel and an NL tag line in poles.js from the start, but
+no pole file and no `POLE_ROUTE` entry (it fell to "other"). Nothing was
+lost; nothing had been made. Instrument: `ls live/data | grep ^poles_`
+against the stage list, then the route table. Fix: fetch the missing power
+extract (the whatcom box stopped at 48.95 N; the border strip is new), build
+the file, register the route. A memory of having seen something is a lead,
+not a measurement -- check the file list before the code.
+
+**7. A headless smoke of a real-time system needs a clock, not a longer
+soak.** Swiftshader frames are 0.3-0.5 s and the game clamps dt at 0.05, so
+a 75 s soak is ~7 s of sim: wave timers never fire and the result says
+"nothing happened" about code that works. `--sim-boost N` steps game AND
+renderer N extra times per wall second with the raster suppressed
+(`__aidDebug.skipDraw`). Stepping the game without the renderer is not a
+shortcut: the kernel reads road geometry the renderer publishes, and the
+rig went into the ditch for want of it.
+
+**8. The robot driver measures itself.** A rig held at full throttle with no
+steering drifts into the shoulder after the first `ac_impact` (drift is
+what an impact does) and the probe reports a dead patient that a player
+would never have. Use the ramps driver's lane-hold and curvature-safe
+braking for any smoke that includes impacts, and steer for the thing under
+test (pickups) or the test never touches it.
+
+Instruments added today: `probe_browser.mjs --combat-smoke`, `--sim-boost N`;
+`__aidDebug.skipDraw`, `combatAnywhere`, `combatOff`; `harness_combat.mjs`.
+
+**9. The pinned field that is not a pin.** `?stage=` on the URL was honoured
+at boot and silently replaced at run start by the mission's home stage, so
+two "SR-547" probes drove SR-542 at MP 2.9 and reported a clean road that was
+the wrong road. The HUD said which (CHECKPOINT GLACIER SPRINGS on a Kendall
+probe). Read the `Final state` line's stage on every probe, and to look at a
+road that is only a leg or a fork target ask the game's own transition for
+it (`--go-stage`, which calls `requestStage`), then set the heading
+(`--dir`) -- an arrival keeps the junction's heading and once drove the
+robot 530 m past a road's start.
+
+## 2026-09-19 -- "it stutters every few seconds" in the exe (Faithful or Fickle 12.10 -> 12.20)
+
+**10. A wrapper that calls the thing it wrapped by its public name calls
+itself.** `persist.js` replaced `localStorage.setItem` and then, inside the
+replacement's helper, called `localStorage.setItem` -- the replacement. Every
+watched write recursed ~10,000 deep to a swallowed RangeError, and every
+level of the unwind then did its side effect (an IPC file save with fsync on
+the Electron main thread). One best-score tick = thousands of disk writes =
+the main process frozen for seconds = the renderer hitching. The web build
+had the mirror-image fault: the ORIGINAL setter was never reached, so nothing
+persisted. Rule: capture the original ONCE (`origSet`) and call only that;
+never the property you overwrote. Instrument: count calls to the wrapped
+function per second -- the very first probe showed 4,345 setItems in 40 s
+and I dismissed it as an artefact; it was the finding.
+
+**11. Bisect the trigger in the real artefact, not the theory.** The
+candidates (fsync, protocol streaming, media Range, GC, the governor) were
+all plausible; none was it. What worked: one packaged exe, one fresh CDP
+session per trial, one trigger per launch (`fofSteam.fire` wedged; the DOM
+toast did not; a direct `fofDesktop.save` did not; a plain unwatched
+`setItem` did not; a watched `setItem` did), and a liveness check that does
+not depend on the renderer (`/json/version` on the DevTools port -- when the
+BROWSER process is wedged, everything else lies by omission).
+
+**12. Bimodal frame times are a content bug, not a machine bug.** Runs were
+16.6 ms or 45-52 ms with nothing in between. Same exe, same GPU. The
+sampling profile of a slow run showed `createPattern` and `drawImage`
+doubled with the main thread mostly idle -- raster-bound. Cause: a tile
+helper that created a new canvas and a new pattern PER PLATFORM PER FRAME
+(`drawTiledSheetCell`); dense rooms paid for it, sparse rooms did not. Cache
+the pattern per (image, cell, size). When a measurement is bimodal, ask what
+in the CONTENT differs between the modes before blaming the host.
+
+**13. A probe that kills and relaunches must own the whole process tree.**
+Single-instance apps quit the second launch silently; a stale instance
+holding the debug port made three "the app is wedged" readings that were
+really "you attached to a corpse". `taskkill /F /IM <exe>` before every
+launch, and read the exe's exit code.
+
+Tools kept: `tools/perf_probe.mjs`, `tools/perf_soak.mjs` (frame recorder +
+governor/music/heap/persistence timeline + optional V8 profile; `--exe/--app`
+to run from source), `_out/fresh_probe.mjs` (one trigger per launch),
+`_out/main_stall_probe.mjs` (browser-process latency while a trigger runs).
+
+<!-- DPS:FLIGHT-RECORDER:2026-10-20 -->
+## 13. THE FLIGHT RECORDER — keep the moment the player saw (2026-10-20, Riders of the Nine Planes v11.32)
+
+**Standing rule for every DPS Phaser game, new or existing (Douglas, 2026-10-20).**
+
+**The problem it solves.** Douglas plays the **itch** build. He reported "a Total
+War battle jumps the retinue on every new map, every session". Three muted probes
+from fresh boots found nothing (0/72 maps, 0/128 arrivals), because the bug lives
+in a run that is far along, with a Great Game and holdings, and no agent can reach
+that state from a fresh boot. The agent's next idea was to go through the browser
+profile on disk for the save. It was **stopped, correctly**: a browser's
+localStorage holds every site's data. The game has to hand over its own state,
+with the player choosing to.
+
+**The pattern.** One small module (`live/src/flightrec.js` in Riders, about 90 lines):
+
+1. **A ring of real run states**, the game's OWN serializer (the same payload the
+   save slots use; seed plus run, so a few KB each), at most ~12 entries and ~1.5 MB.
+   One local key, never more.
+2. **Recorded at the moments a report is about**, each tagged with WHICH code path
+   fired: every battle and ceremony that opens (`cause: 'house-field' |
+   'column-cutaway' | parcelKind`), plus every threshold autosave, which is the
+   state just BEFORE anything happened on that map. Facts ride with it: turn,
+   depth, region, party, foes, nearest foe, ladder rung, world clock, version.
+   Tag the call sites (`this._battleCause = '...'` before the shared opener), not
+   the opener, because the opener cannot know who called it.
+3. **A restore never records** (`if (this._restoring) return`). Replaying is not living.
+4. **It never throws.** Every record is in try/catch; a recorder that can crash the
+   game will be ripped out by the next agent.
+5. **One export key, documented on the command plate** (Riders: F8). It downloads
+   one JSON file named by version and time. **Nothing is ever sent anywhere**, and it
+   is not hidden: the player can see it, and pressing the key is their choice.
+6. **Kept out of cloud sync** (Riders: `SKIP_CLOUD` in `persist.js`, beside the
+   stall recorder). A debugging ring is not a save.
+7. **A harness proves it**: the ring trims, a damaged ring reads as empty, each kind
+   of moment is recorded in order with its cause, a recorded state restores into a
+   FRESH game, a restore adds nothing, and the export key works headless.
+   (Riders: `tools/v1132_harness.mjs` section 2.)
+
+**The replay loop.** The player presses the key and drops the file in the project.
+The agent writes a muted probe: `new Game()`, `_restoreRun(entry.state)`, then
+drives the real methods from that exact moment and measures. Now the cause can be
+named, because it was measured (house rule). Ask for the file **before** chasing a
+report that does not reproduce from a fresh boot. One file beats three speculative
+probes.
+
+### Retrofitting an EXISTING game (do this first when a dormant game wakes up)
+
+A game coming back from dormancy to **new, ambitious asks** is exactly where
+reports stop reproducing: many systems changed at once, and the author plays a
+build the agent cannot see into. So when you revive one:
+
+1. **Check for it**: search `live/src` (or the game's source root) for a recorder
+   module or key (`flightrec`, `FLIGHTREC`, an F8 or export key, a ring key in
+   localStorage). If there's none, it is lacking.
+2. **Find the game's own serializer** (`serializeRun` / `toSave` / the slot save
+   payload) and its restore. If the game has no serializer, record the facts alone
+   for now and write that down as owed; never invent a second save format.
+3. **Graft it in the next version, before the ambitious work**, as an exact-match
+   graft (`_out/graft_*.py`, `--check` first). Install the module only if absent;
+   hook the shared openers, tag the callers, record at the existing autosave,
+   bind a free key, add the command-plate row, keep it out of cloud sync, and add
+   its harness to the battery.
+4. **Ship it on its own merits**, and tell the author in one line: "press F8 after
+   it happens and send me the file".
+
+Do not ship a fix for a report you could not reproduce. Ship the recorder, ask
+for the file, and fix the measured cause in the version after.
+
+<!-- DPS:FAB-PLUGIN:2026-10-28 -->
+## Fab plugin and UBT (pointer) — 2026-10-28
+Classify first: a RulesError naming a module nobody in the project wrote, right after a launcher update, is the engine's fault, not the project's. If UBT fails with a RulesError naming a Fab module (first seen as `FabToolset`, after a launcher update to UE 5.8 on 2026-10-28), switch Fab off in that project's `.uproject` (`"Plugins": [{ "Name": "Fab", "Enabled": false }]`) and log it. At every later UBT pass, try it back on, and keep it on if UBT passes. Ask the user (Douglas) first when the project uses Fab content, when the fix would touch the engine install every project shares, when it would change a shipped artifact, or when it would go across a batch of projects. Full rule: TANDEM_WINDOWS_BUILD_UE5_PLAYBOOK §Fab switched off for UBT, and when to switch it back on.
+
+<!-- DPS:FRAME-CLOCK:2026-10-29 -->
+## Two clocks in one frame loop: frames with no time in them (Damnatio Memoriae v2.50, 2026-10-29)
+
+**Symptom.** In real Chrome, late in a long probe run, leaning into a loose stone did nothing. The same
+lean worked in node, and in a fresh browser tab. The hero walked up to the stone and stopped, and the
+lean state was null on every sample. There was no console error and no frame error.
+
+**Cause.** The loop is `frame(now)` from `requestAnimationFrame`, plus a watchdog
+(`setInterval(() => { if (performance.now() - last > 200) frame(performance.now()); }, 100)`) so the
+game still runs in a hidden window. The rAF timestamp is when the frame *began*, and that can be
+earlier than the watchdog's last `performance.now()`. On a busy page the two interleaved, and
+`dt = max(0, now - last)` came out 0 on alternate frames. On a 0 frame the hero cannot move, so the
+"is the player still leaning?" test reset the lean. A hold-to-act verb (a lean, a charge, a knock)
+can then never be kept up long enough to fire.
+
+**Fix (both halves).**
+1. One clock: `frame()` reads `performance.now()` itself and ignores the rAF argument.
+2. A frame with no time in it changes nothing: `if (dt <= 0) return;` before input-driven state, so
+   a hold is never cancelled by a frame that did not happen.
+
+**Isolate it the fast way.** Drive `update(0.05)` by hand inside `page.evaluate` at the failing
+moment. If the hand-driven updates work and the page's own loop does not, the bug is in the loop's
+timing, not the game. Sample `dt` or the held state every 100 ms while the key is down.
+
+Reference: Damnatio Memoriae `live/src/main.js` (frame), `live/src/game.js` (update), and the ROADMAP
+v2.50 log.
+
+## Phaser 3.55 harness traps — It's Time To Get Catty! v2.55–v2.64 (`Rosebud Cat Blaster 2025-06-27`), 2026-10-29
+
+<!-- DPS:CATTY-V264:2026-10-29 -->
+- **`scene.pause()`/`resume()` land on the next step.** Resuming right after pausing leaves the scene
+  paused. Wait for `isPaused()` / `isActive()` before continuing.
+- **A key that goes down and up inside one frame is dropped** (`JustDown` never fires). Hold harness taps
+  ≥ 60 ms.
+- **Colliders keep the function they were given.** Overriding `scene.loseLife` does nothing to an
+  existing `physics.add.collider(…, this.loseLife, …)`; swap `collider.collideCallback` instead.
+- **`renderer.snapshot` never returning means the frame loop died**, not that the snapshot is slow — look
+  for a page error (here: `Cannot read properties of null (reading 'cut')` from a tween restyling a
+  destroyed Text).
+- **Every 404 is a fact:** two were the favicon; read the server log before chasing them.
+
+## A slow HUD can be a missing font — It's Time To Get Catty! v2.66 (`Rosebud Cat Blaster 2025-06-27`), 2026-10-30
+
+<!-- DPS:CATTY-V266:2026-10-30 -->
+The in-game HUD appeared ~3 s after Enter for months; it now appears in ~90 ms. Cause: the WebFont
+loader waits for every family it was given, and two of them never existed (a bold-only face asked for
+at regular weight; a family name Google does not publish). Check `document.fonts.check(...)` for each
+family and grep the vendored CSS for each `font-family` before suspecting the game. Promo art showed the
+same fault first: a banner in a fallback serif.
+
+## Phaser traps found by shooting a menu — It's Time To Get Catty! v2.68–v2.72 (`Rosebud Cat Blaster 2025-06-27`), 2026-10-30
+
+<!-- DPS:CATTY-V272:2026-10-30 -->
+- **`keyboard.addKey('/')` registers nothing.** Phaser takes key *names* (`'FORWARD_SLASH'`) or
+  keycodes; a punctuation character resolves to `undefined` and the key silently never fires. A help key
+  defined this way in 2025 never opened its screen.
+- **An input check below an early `return` is unreachable in that state.** "Press ESC to return" did
+  nothing because `update()` returned while the overlay was open before reaching the ESC check; the
+  same key then meant "End game" once the overlay was gone.
+- **Container order is draw order.** A 0.8-alpha backing added to a container *after* its text draws over
+  the text.
+- **Making an unreachable feature reachable exposes its other bugs at once** — the help screen then also
+  crashed with music playing (a handle missing `pause()`/`resume()`) and ran off the screen. Test the
+  newly reachable screen in every state it can be opened from.
+- **A harness "it closed" check passes when it never opened** — assert the open state first.
+
+## Count where the shots go — It's Time To Get Catty! v2.77–v2.84 (`Rosebud Cat Blaster 2025-06-27`), 2026-10-30
+
+<!-- DPS:CATTY-V284:2026-10-30 -->
+Two 2.05 bugs hid behind "the pilot is weak" until the diagnostic counted outcomes: 68 enemy hits had made 3 kills
+(each hit shoved the craft away), and the live-bullet count climbed past 500 (missiles chasing shoved buildings
+off-screen forever). Before tuning an AI player or a difficulty number, log shots fired, hits, kills, spawns and
+live-object counts per 15 s — ratios that cannot be right point straight at the fault. Wrapping a scene method to
+count it does nothing if a collider holds the original; repoint `collideCallback` too.
+
+## One long WebGL task presents nothing — It's Time To Get Catty! v2.77–v2.84 (`Rosebud Cat Blaster 2025-06-27`), 2026-10-30
+
+<!-- DPS:CATTY-V284:2026-10-30 -->
+Stepping a Phaser game 7,200 frames inside one `page.evaluate` never let the browser present the WebGL work:
+memory climbed to the job cap, the context was lost, and the recorded video was 162 s of black at 222 KB. Step in
+short chunks (~90 frames) that return to the browser. A video far smaller than expected is the tell — check the
+byte count before looking at anything else.
+
+FILE MIGRATION_BATCHING_PLAYBOOK.md (unique paragraphs; exact duplicate paragraphs already read in earlier files)
+# Migration Batching Playbook — Marching a Directory of Jams into UE5
+
+**Sneaky legacy for future you, volume four.**
+Volumes one–three teach how to modernize ONE web jam (dual path, kernel,
+exporter, the Phaser bounce, the many-engine grafts). This volume is the
+**conveyor belt**: how to walk an entire folder of old DPS games and take each
+one from "primitive itch build" to "modernized, dual-pathed, UE5-migrated,
+versioned, shipped" — then hand the baton to Grok Build and keep going.
+
+© 2026 Douglas P. Stoothoff · **Philosophy: additive by default; every game
+leaves the belt strictly better and still playable; nothing is left half-migrated.**
+
+Runs on top of, and never replaces:
+- `WEB_TO_UE5_MODERNIZATION_PLAYBOOK` — the dual path.
+- `REMASTERING_PLAYBOOK` — kernel, exporter, the reality ladder (L0–L4).
+- `MULTI_ENGINE_REMASTER_PLAYBOOK` — grafts to other engines.
+- Tools: `env_probe.ps1`, `verify_migration.ps1`, `uht_lint.py`,
+  `new_ue_project.py`, `glsl_lint.py`, `tools/wasm/*` (kernel + parity).
+
+Related extra: · `POLYASSET_PLAYBOOK` (polyasset — extra file formats in the itch HTML zip)
+
+Related extra: · `POLYGLOT_ITCH_PLAYBOOK` (polyitch — extra languages in the itch HTML zip)
+
+> **For each game in the directory, in order: carry the playbooks and tools in,
+> probe the machine, recover or write its roadmap, modernize it into 2026 if it
+> was primitive, robustly land one full interaction of its deferred features,
+> perform the real UE5 migration to at least L2 (kernel wired + parity) and
+> agentic L3 (UBT really ran), bump the version by 0.01 × the magnitude of
+> change and show it on the title screen even if that mechanism never existed,
+> ship BOTH the lean itch zip AND the FULL zip (with UE5 sources — never
+> itch-only), ledger it — then the next game; when the directory runs out,
+> write the Grok Build handoff and pass the belt.**
+
+## Non-negotiable: itch + FULL every release (never drop FULL)
+
+**User standing order (2026-07-29).** Agents — **Claude Code especially** —
+have shipped high version numbers as **itch-only** and omitted the companion
+**FULL** archive. That **disturbs the user** and breaks dual-path bookkeeping.
+
+### What “ship both” means
+
+| Zip | Contents | Audience |
+|-----|----------|----------|
+| **Itch / HTML** | Lean web root (`index.html` at zip root), under itch file limits | Players on itch/GameJolt |
+| **FULL** | `live/` (or web root) + `tools/` + **`ue5/` C++/C# sources** + Build.cs / `.uproject` + L3 dll + `BUILD_RECEIPT_L3.txt` when present | Dual-path archive, UE work, next agent |
+
+**Never** treat itch alone as ship-of-record for a new high version.
+
+### Hard rule — restore FULL when missing
+
+If **any** game under `D:\DPS Phaser Projects` (or Unreal remaster root when
+that is ship-of-record) has:
+
+1. A **highest** version number among its zips, and  
+2. At that version an `*itch*` / `*itch_html*` zip exists, and  
+3. **No** matching `*FULL*` / `*_FULL*` sibling at the **same** version  
+
+→ **You must restore FULL before moving on** (repackage from the game tree;
+prefer `tools/ship_*.ps1` so UBT actually runs). Do not “note for later.”
+
+### What FULL must include (minimum)
+
+- Web/`live/` playable tree  
+- `tools/` (ubt_build, package scripts, wasm kernels)  
+- `ue5/Source/**` and project files (not Intermediate/Saved noise)  
+- L3: `Binaries/Win64/UnrealEditor-<Module>.dll` + `BUILD_RECEIPT_L3.txt` when L3 was claimed  
+
+### How to ship (pattern)
+
+1. **UBT for real** — `tools\ubt_build.ps1` or game `ship_*.ps1` (authord C++ ≠ L3).  
+2. Package **both** zips in one ship step.  
+3. FOTF reference (copy this pattern):  
+   `powershell -ExecutionPolicy Bypass -File tools\ship_fotf.ps1`  
+   which (a) compiles L3, (b) refuses package if L3 dll is missing/stale,  
+   (c) emits itch + FULL.
+
+### Do not rationalize
+
+| Bad excuse | Answer |
+|------------|--------|
+| “Itch only needs HTML” | FULL is for dual-path / UE / tooling. Ship both. |
+| “FULL is too big” | Still ship FULL; itch stays lean. |
+| “UE didn’t compile” | Run UBT. Authored C++ is not L3. |
+| “Previous agent only did itch” | Restore FULL for highest versions. End the regression. |
+
+### Belt hygiene
+
+- Ledger rows that claim dual-path / L3 must have **both** zips on disk at that version.  
+- Session start (or any ship): scan game folders for high itch without FULL; queue restores.  
+- Pointer file (same rule, dashboard): `FULL_BUILD_RESTORATION_BREADCRUMB.md` at Phaser Projects root — **this section in this playbook is authoritative**; the breadcrumb is a loud signpost to here.
+
+## The per-game loop (do these rungs in order; each leaves the game shippable)
+
+### Rung 0 — Adopt (carry the kit in)
+The first thing every directory that lacks it receives:
+- Copy the four playbooks (the three volumes + this one) into the game's folder
+  (or a shared `_playbooks/` at the directory root, referenced by each game).
+- Copy the `tools/` kit (`env_probe.ps1`, `verify_migration.ps1`, `uht_lint.py`,
+  `new_ue_project.py`, `glsl_lint.py`, `tools/wasm/` kernel+parity scaffold).
+- Requirement (a): **the playbooks travel WITH the belt** — a directory that
+  didn't have them gets them before any work starts, so the next runner (you in
+  autumn, or Grok) opens the folder already equipped.
+
+### Rung 1 — Probe (never balk)
+Run `env_probe.ps1`. Know what compiles on THIS machine (VS/MSVC, GCC, .NET,
+node, python) before ever saying "can't." A Windows box with Visual Studio can
+run UnrealBuildTool — that is a local build, not a blocker.
+
+### Rung 2 — Inventory + Roadmap (requirement b, part 1)
+- Read the shipped build the way vol. 2's Rung 0 audit says: grep the real
+  listeners, registries, globals — not the design docs.
+- **Find the roadmap.** Look for `ROADMAP.md`, TODO comments, `README`, design
+  jpgs, dead flags, and **latent contracts** (reads of things nothing writes —
+  the game's own confession of what it wanted).
+- **If there is no roadmap, CREATE `ROADMAP.md`** by best-guessing intent from
+  the code + assets + the jam's theme: what it is, its core loop, what it clearly
+  wanted to become, and a ranked list of **deferred features** (the ones the jam
+  clock ate).
+
+### Rung 3 — Judge primitiveness, then modernize (requirement b, part 2)
+Date-stamp the game (git/mtime/version). **March 2025 onward = assume early and
+primitive** unless the code says otherwise. If primitive:
+- **Best-guess 2026 uplift, additive and pleasant** — never a rewrite:
+  - **Assets:** replace or regenerate flat/placeholder art with something with
+    depth (procedural texture, palette discipline, simple lighting, particle
+    accents). Keep provenance in an Asset Origin note.
+  - **Level layouts:** if super-primitive (one screen, no variety), widen and
+    vary — more rooms/waves/biomes, a difficulty curve, a reason to continue.
+  - **Feel:** delta-scaled motion, a little juice (screen-shake, hit-stop,
+    audio layering), a splash + title if missing.
+- Modernization is bounded by taste and time; leave the soul intact.
+
+### Phaser code moves to the latest 4.x (new games and refurbishments)
+
+Standing order (2026-10-30). A new DPS game, and an existing DPS game that is being refurbished or refreshed, moves its Phaser **code** onto the latest Phaser 4.x. Copying in a newer `phaser.min.js` and leaving the old calls in place is not the job. The first pass is It's Time To Get Catty! v3.01 (`Rosebud Cat Blaster 2025-06-27`): the Rosebud 3.55.2 API onto 4.2.1.
+
+What was wrong before on that pass: the page still called the 3.55 particle manager, `Phaser.Geom.Point`, and `group.children.each`. Phaser 4 creates an emitter with `this.add.particles(x, y, key, config)` and the flag is `emitting`, not `on`. `Geom.Point` is `Math.Vector2`. A Group's `children` is a Set, so iterate with `getChildren()`. `roundPixels` now defaults to false; set it on the game config when the sprites should stay on whole pixels. Do not set `pixelArt` on a game that uses photos. Do not `preventDefault` the arrows or Space on the page before Phaser's keyboard listener. Phaser drops a key whose default is already prevented. Capture those keys inside Phaser, after it has read them.
+
+Vendor the build inside that game (`live/vendor/.../phaser.min.js`). Phaser is not a machine-wide toolchain. WebFont Loader stays where it is. Leave a game on 3.x only when Douglas says that game is frozen.
+
+### Rung 4 — One full interaction of deferred features (requirement d)
+Pick the highest-value cluster from the roadmap's deferred list and **land it
+robustly — one full interaction's worth**, done properly (tested, wired, not a
+stub), before moving on. Not exhaustive; one solid, shippable increment per game.
+This is what keeps the belt honest: every game gains something real, not just a
+version bump.
+
+### Rung 5 — The real UE5 migration (to L2, then **agentic L3**)
+Follow vols. 1–2: kernel promotion for any shared numbers, DataTable exports,
+the merge-shaped C++ payload obeying the stands-alone rule, `uht_lint` clean,
+native kernel compile + parity battery green. Then:
+- **`verify_migration.ps1 -Payload <extracted> -Module <Name>` MUST print L2**
+  (kernel single-source + the UE `.cpp` actually calls it + parity @1e-9) before
+  the word "migrated" is used. Authored ≠ migrated.
+- **Agentic UBT is mandatory on every migration, on the real machine.** Do not
+  stop at L2 and leave "UBT unrun" as the default. Immediately after L2 is green:
+  1. `powershell -ExecutionPolicy Bypass -File tools\ubt_build.ps1`
+     (auto-finds `ue5\*.uproject`, UE_5.x via Epic launcher, MSVC via vswhere;
+     runs `-projectfiles` then `Build.bat <Module>Editor Win64 Development`).
+  2. Confirm **L3 receipt**: `ue5\Binaries\Win64\UnrealEditor-<Module>.dll`
+     newer than source, **and** `ue5\BUILD_RECEIPT_L3.txt` written by the script.
+  3. Re-run `verify_migration.ps1` — it must now report **L3**.
+- L4 (press Play in the editor) remains human. Predict the first-compile residue;
+  don't apologise for it — but **do** run UBT. "I can't compile" is only legal
+  after `env_probe.ps1` shows no MSVC **and** no engine.
+
+### Rung 6 — Version + title stamp (requirement c)
+- **Bump = 0.01 × magnitude of change, ABOVE the highest existing zip version.**
+  Read the highest `<Game>_vX.YY*.zip` in the folder; a modernization pass +
+  deferred-feature interaction + UE5 payload is cross-cutting-to-foundational,
+  so typically **+0.05 … +0.20** over that number.
+- **Show it on the title screen.** If the game never had a version display,
+  **inject the mechanism**: the smallest possible title-corner text bound to a
+  single `VERSION` constant (mirror it in `export-metadata.json`). A game that
+  can't show its own version can't be batched cleanly — give it the ability.
+
+### Rung 7 — Ship both paths, gates green (itch **and** FULL — mandatory)
+Dual path forever: the itch/GameJolt web build stays the guaranteed playable;
+the UE5 payload ships beside it. **Two zips every release** (lean itch:
+`index.html` at root, forward slashes, under itch's ~1000-file limit; **FULL**
+dev archive: live + tools + **ue5 sources** + L3 dll/receipt). Run every gate
+the game has green before ship (parity / glsl_lint / any test harness /
+uht_lint).
+
+**This rung fails if only the itch zip is produced.** See the playbook section
+**“Non-negotiable: itch + FULL every release”** above — restore FULL for any
+high version that has itch only. Prefer a single ship script that runs UBT then
+packages both (FOTF: `tools/ship_fotf.ps1`).
+
+Checklist before you mark the game shipped:
+- [ ] UBT actually ran this version (L3 dll + `BUILD_RECEIPT_L3.txt` fresh)
+- [ ] Itch zip exists at the new version
+- [ ] **FULL zip exists at the same version** (with `ue5/Source`)
+- [ ] Title shows the new version
+- [ ] Ledger row updated
+
+### Rung 7b — Electron capstone from JS (only when the user says Steam)
+
+Not automatic. The belt's default ship is still itch HTML + FULL. When
+Douglas names **Steam** / **Electron depot** for an **extant Phaser JS**
+title, that sitting is `ELECTRON_CAPSTONE_FROM_JS_PLAYBOOK`: same web
+root in Electron, `npm run dist:steam` → `win-unpacked/`, file saves,
+crash-safe boot, Standard Gamepad. Valve's sequence stays
+`CONFORMING_TO_VALVE_PLAYBOOK`. Do not upload the portable as the depot.
+Do not block the depot on UBT. Package ALONE.
+
+Restored 2026-10-01. The heading was in Warmth and Write This Down
+(2026-09-09 / 09-12) and absent from the Riders v8.51 archive (2026-09-21),
+which is before the Copilot field notes. `tools/drift_guard.py` keeps it.
+
+### Rung 8 — Ledger + next
+One session-log entry (vol.-2 template) and one breadcrumb line. Then the next
+game in the directory. **Before leaving a game:** confirm FULL zip exists at
+the version you just stamped (Rung 7).
+
+### Rung 9 — Directory exhausted → Grok Build handoff
+When the folder runs out, write `GROK_BUILD_HANDOFF.md`: which games are done and
+to what level (L0–L4), which remain, where each roadmap lives, and the exact
+`env_probe → …roadmap… → verify_migration(L2) → version → ship` loop so Grok
+picks up cold and keeps marching.
+
+## Batch order & bookkeeping
+
+Keep a `BATCH_LEDGER.md` at the directory root: one row per game — name, highest
+prior version, new version, migration level reached (L0–L4), the one deferred
+interaction landed, date. It is the belt's dashboard and the Grok handoff's spine.
+
+| Game | Prior ver | New ver | Level | Deferred landed | Date |
+|------|-----------|---------|-------|-----------------|------|
+| _(filled as the belt moves)_ | | | | | |
+
+**Order:** alphabetical within the directory unless a game is obviously the
+cheapest graft (validates the belt) or the user names one. Do the cheapest /
+most-primitive first to prove the loop, then the richer ones.
+
+## Standing rules (inherited, restated for the belt)
+
+1. **One game fully leaves the belt before the next starts.** No half-migrations
+   accumulating; Rung 5 must print L2 or the delivery says "authored, not migrated."
+2. **Additive only.** Modernization and deferred features add; subtraction is
+   Douglas's call.
+3. **Probe before you balk** (Rung 1). The limitation is almost never the toolchain.
+4. **The web build never stops being playable.** UE5 is the album edition beside it.
+5. **Every numeric truth has one home** (the kernel) the moment two builds share it.
+6. **UBT always runs agentically on the real machine** (`tools\ubt_build.ps1`) after
+   L2. L3 receipt or the ledger says L2, never "L3 assumed." Chat-only runners
+   that cannot invoke local UBT must hand off with an explicit "L3 pending —
+   run `ubt_build.ps1`" line; agentic runners on this box have no such excuse.
+7. **Mine the highest post-jam zip** when the workspace lags it (e.g. Archipelago
+   Zero: live tree was behind `v2_08-itch_post-jam…` — restore that base, then
+   layer the UE kernel). Never "modernize" by discarding untested post-jam work.
+
+- **2026-07-22 (v1.0, forged after Pac Wyrm III v7.90):** Pac Wyrm III proved the
+  full per-game loop end to end — modernized arcade silhouette across every
+  renderer (deferred visual the jam never finished), biome-warden colour, a
+  step-stair generation fix, fruit-icon de-matte, versioned to 7.90 on the title
+  screen, both zips shipped with four gates green, UE 5.8 payload at L2. The belt
+  is the generalization: do that, once per game, down the directory, then Grok.
+- **2026-07-22 (v1.0 + agentic UBT, Archipelago Zero v2.18):** Claude hit spend
+  limit after shipping AZ L2 zips without mining the full **v2.08 post-jam** zip
+  and without UBT. Grok resumed: restored 2.04–2.08 innovations into 2.18, kept
+  `az_kernel` dual-path, authored `tools\ubt_build.ps1`, and made **agentic UBT
+  a standing Rung-5 requirement** so the next game never stops at "pretty C++."
+---
+
+## Generative asset & edutainment toolchain (pointer)
+
+Art, diagrams, and science visuals are made **from code** (the generative pipeline
+these games are judged on). Before generating assets or `pip install`-ing, read the
+**Python asset/edutainment libraries** section of `TOOLCHAIN_REGISTRY.md` — the
+single source of truth. Resident set: `numpy`, `pillow`, `scipy`, `matplotlib`,
+`sympy`, `networkx`, `opensimplex`, `svgwrite`, `imageio` (each with its core +
+edutainment "extra use"). Reference generator: `Token Jam 5-31-2026/tools/gen_assets.py`
+(Pillow+numpy → `live/assets/gen/*.png`).
+
+**⚠ Run Python via the PowerShell tool, not git-bash** — the Store-Python alias
+returns silent exit-127 in bash. Always set `PYTHONUTF8=1`. Full gotcha in the registry.
+
+- **2026-08-13 — polyasset (extra file formats, still a browser zip).**
+  Sibling of polyitch. Niche / retro / house formats (DOI, DOA, TLD, GLD)
+  ride inside the Kind=HTML zip with a PNG/WAV twin. Tool:
+  `D:\DPS Polyasset UE5 Tool` (`tools\polyasset.ps1`). Doctrine:
+  `POLYASSET_PLAYBOOK.md`. Agents: run `suggest` and *ask* before a
+  convert. Do not replace the Music System. Installs on D:\toolchains.
+  Audio bytes are not a polyasset convert: `polyitch -opus` writes Vorbis
+  Ogg for every itch zip and Opus for the Electron exe, music and SFX,
+  masters kept. Opus is not an itch file. `MUSIC_CONVERSION_PLAYBOOK`
+  §polyitch -opus and §What the first pass taught.
+
+## Standing rule: smoke tests are muted
+
+Every automated smoke, probe, perf harness or screenshot run launches with audio **muted** (Electron `--mute-audio` / `app.commandLine.appendSwitch('mute-audio')`, or the engine's equivalent) **unless the user explicitly asks for sound**. The user may be asleep, in a meeting, or away from the machine; a smoke run must never blast music or SFX. When a run needs audio verified, check it silently where possible (e.g. audio graph and state assertions), and only unmute when asked.
+
+## Itch lean, Archive and EXE extravagant (every DPS game) — 2026-09-24
+
+Only the **`-itch.zip`** is bound by itch.io's Kind=HTML ceilings (~1000 files, ~500 MB). Everything else we ship is **not**, and may carry the extravagant set:
+
+| Artifact | Bound by itch limits? | Carries |
+|---|---|---|
+| `*-itch.zip` (web root) | **yes** | the lean set: what the game needs to play well in a browser |
+| `*_FULL.zip` | no (not uploaded as HTML) | live + tools + sources |
+| `*_ARCHIVE_FULL.zip` | no | everything, including in-excess dumps and raw masters |
+| Steam / Electron EXE, `win-unpacked` depot zip | no | the full extravagant set (e.g. every music track at full size, big asset packs) |
+
+**Rules**
+- When a feature bloats assets (a music catalogue growing from 32 to 122 tracks, HD texture sets, video), **trim or transcode only on the itch packaging path**. The game must still run correctly on the lighter set: read the catalogue from what is present, and never hard-require a file only the EXE has.
+- Ship the full set in `_ARCHIVE_FULL` and the EXE/depot. Don't make the desktop build poorer to satisfy a web limit.
+- **Check the itch zip's size and file count on every ship**, next to the existing "confirm `PORTABLE ->` and the root EXE size" check. If it nears a ceiling, work down the compression menu (pack, best format, drop pure brag, twins, nine-slice, cycle/mood), then the lean-set split above.
+- Write the split down in the game's ship notes (what the itch build omits or transcodes) so a player on itch isn't surprised and the next session doesn't "fix" it.

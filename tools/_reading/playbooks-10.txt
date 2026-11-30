@@ -1,0 +1,676 @@
+
+
+The first draft of this note said Grain could not be optimised, because `-Oz`
+refuses its output with `[wasm-validator error] ... return_call* requires tail
+calls`. That read as "wasm-opt rejects this module". It is not what the message
+says. It says the FEATURE IS NOT ENABLED — Grain emits tail calls, and
+`--enable-tail-call` is all it wanted:
+
+```
+wasm-opt -Oz law.wasm -o law.wasm.opt --enable-bulk-memory --enable-tail-call
+209,172 bytes  ->  32,513 bytes      (6.4x, and it still passes every probe)
+```
+
+The optimised module was then loaded in Chrome and re-probed: same three
+predicates, same answers, tagged ABI intact. So the earlier "leave it" was
+advice to ship 176 KB of avoidable bytes on a hunch about browser support that
+was never tested.
+
+**Two rules fall out of this, and the second is the general one.**
+
+1. **Always pass the features the producer used.** `--enable-bulk-memory
+   --enable-tail-call` should be the default flag set for `wasm-opt` in any DPS
+   build script. A toolchain that emits a post-MVP feature is not exotic in
+   2026; it is normal.
+2. **Never conclude "the tool rejects this" from a validator message about a
+   FEATURE FLAG.** Read which of the two it is. A rejection is a fact about the
+   module; a disabled feature is a fact about your invocation, and one of those
+   is your fault.
+
+**Operational note:** on a module this size `wasm-opt -Oz` takes minutes, not
+seconds. Run the wasm pass in the background, and **write to a temp file and
+move it into place on success** — an interrupted in-place `-Oz` leaves a
+half-written `.wasm` that the packager then trips over with `PermissionError`
+while the optimiser still holds the handle. `tools/build_wasm.ps1` does the
+temp-and-move; a naive `-o` onto the input does not.
+
+## FIELD NOTE — THE GLUE OWNS THE RUNTIME (Hidden Warmth v0.42, 2026-09-09)
+
+Four things a game's own `polyglot.js` got wrong while wiring five backends
+for real, all of which look like success from the outside.
+
+**1. Do not hand-instantiate a TinyGo module.** TinyGo imports a runtime that
+only `wasm_exec.js` provides, and it must be loaded as a **classic script**,
+not an ES import. A hand-rolled `WebAssembly.instantiate(buf, {})` on a TinyGo
+`.wasm` either throws or instantiates and then traps — and the trap is caught
+by the fail-soft wrapper, so the page plays perfectly with the JS twin
+answering and nobody notices Go is dark. Same failure class as the Grain/Odin
+WASI shim recorded in the glue's own header comment.
+
+> **The generated `polyitch_glue.js` is the loader. A game's own module layer
+> should ADOPT `window.polyitch.modules.<name>` and only fetch for itself as a
+> fallback for a slot the glue did not fill.** That is what the documented
+> interop surface is for.
+
+Hidden Warmth's `bootPolyglot()` now waits briefly for the glue, maps
+`warmth_names` / `zig_module` / `go_module` / `as_module` / `python` onto its
+own slots, and direct-fetches only the leftovers — and deliberately does **not**
+direct-fetch Go, because a module that traps is worse than a twin that answers.
+
+**2. A backend that has never appeared in `live/polyitch/pkg-*` has never
+built** — whatever the ROADMAP's line count says. Hidden Warmth's ROADMAP had
+carried a `Zig 6` row since v0.10. The Zig source used Rust-shaped
+`fn … -> T` and an `i32` literal that does not fit in an `i32`; Zig 0.16
+rejects both, so the backend had failed on every run and the twin had answered
+every time. Six lines were counted, zero were compiled.
+
+Zig 0.16 form: `fn f(a: i32) u32 { }`, `@as(u32, @bitCast(x))`, `@intCast(x)`,
+wrapping ops `*%` / `+%`. **Read the build output for `backend X failed`, and
+list `live/polyitch/pkg-*` afterwards.** A green summary box counts the
+backends it *tried*.
+
+**3. `application/wasm` or the whole graft is a lie.** Served without that
+MIME, `instantiateStreaming` refuses the module, every backend falls back to
+its twin, and the page is *perfect*. `polyitch serve` sets it; a game's own
+testbed must too (`TANDEM_WINDOWS_BUILD_UE5_PLAYBOOK` v1.2 §The paired web
+testbed). Then confirm on glass: HOW THIS WAS MADE should name which backends
+actually answered **this boot**, not which ones exist.
+
+**4. A `--graft` changes the Electron exe.** The graft rewrites
+`live/index.html`, and the wrap loads that file. Run the graft **before**
+`npm run dist`, never after, or the exe ships the pre-graft page while the web
+build ships the post-graft one. Order for a sitting that touches both:
+**polyitch → polyasset → zips → dist**, each alone.
+
+## THE VISUAL RULE, RESTATED AS AN ARGUMENT
+
+§The visual rule says a graft must be *seen* to count. The sharper reason,
+learned the day a paired browser build caught a nine-version navigation bug:
+
+> **A second implementation of the same rule is what makes the rule
+> checkable. The twin is its own oracle.**
+
+That is why a go-polyglot sitting with **no performance-facing change** still
+produces real work rather than decoration — it manufactures something for the
+next answer to be checked against. Full argument, and what it means for
+working with an assisting model:
+`TANDEM_WINDOWS_BUILD_UE5_PLAYBOOK` v1.2 §Why the twin is worth its weight.
+
+So when a sitting adds a language and the player sees no new frame, **say what
+it bought** in the ROADMAP entry — a readable reference for a rule, a headless
+gate, a parity test — instead of apologising for the absence of a benchmark.
+
+## FIELD NOTE — THE SWEEP THAT ASKS FOR ARTEFACTS (Hidden Warmth v0.64, 2026-09-10)
+
+A peristaltic sweep is the easiest thing in this house to *claim*. The line
+count grows, the ROADMAP says nine languages, and none of that is evidence.
+This tree has now twice shipped a backend that had never compiled once
+(Zig, v0.10–v0.42) and a module nothing fetched. So the sweep ends with a gate
+that asks for artefacts:
+
+```
+node tools/verify_sweep.mjs
+```
+
+1. **Every backend has a module on disk**, and it is bigger than 64 bytes. A
+   backend with no `live/polyitch/pkg-*/` folder has never built, whatever the
+   line count says.
+2. **Every module is reachable by the loader** — named in the grafted glue, or
+   in the game's own candidate list. polyitch's own doctor already warns about
+   this ("in the package and the glue never fetches it"); make it fatal.
+3. **Every claim has three implementations that agree** — for a sound bank:
+   the baked file, the house encoding, and the live twin.
+4. **Nothing a compiler dropped is in the web root** (below).
+
+Copy this gate into any game that goes polyglot. It is fifty lines and it is
+the difference between a graft and a press release.
+
+### THREE INSTALLED BACKENDS THAT WERE NEVER REACHABLE
+
+`tools\polyitch.ps1` prepends cargo, zig, tinygo, go, emsdk, binaryen, wabt
+and LLVM to PATH — and **not** Odin, LDC or Grain, all three of which were
+sitting installed under `D:\toolchains`. `doctor` therefore never detected
+them and no game had ever used them. Adding the three paths to the launcher
+is the whole fix.
+
+> **A backend the launcher cannot see does not exist.** When a toolchain is
+> installed and a project still shows no such backend, suspect the PATH the
+> launcher builds before you suspect the detect rule.
+
+Hidden Warmth went from six backends to nine in one sitting on the strength of
+that one line: **Odin** on the mote field, **D** on the sound-bank envelopes,
+and hand-written **WAT** on the light.
+
+### THE ARBITRATION LANGUAGE, IN PRACTICE
+
+§The arbitration language argues that a project eventually wants a module
+nobody's compiler wrote. Hidden Warmth now has one — `wat/light.wat`, the
+smoothstep falloff and radius of every light in the crust — and the argument
+holds up better in practice than on paper:
+
+- It is the **only** module in the tree with no optimiser, no codegen and no
+  toolchain version between the source and the bytecode. When Rust and Zig
+  disagree about a number, this is the neutral party.
+- It satisfies the visual rule by construction: what it returns is the glow
+  around every hearth. You can point at it.
+- It is genuinely readable. `(i32.div_s (i32.mul (local.get $t) ...))` in
+  fixed point is *more* legible than the same smoothstep hidden in a shader,
+  because nothing is implicit.
+
+Pick something small, arithmetic, and visible. A falloff curve, a damage
+table, a layout constant. Not a hot loop — WAT is the arbitration language,
+not a fast one.
+
+### COMPILER LEAVINGS IN THE WEB ROOT — gate 3, and it bit
+
+§The two gatekeepers, gate 3 says to check what a build leaves behind because
+those files ride into an upload. It bit here: **LDC drops its intermediate
+`d_module.o` beside the module**, and `pkg-d/` is *inside `live/`* — so the
+object file rode into a Kind=HTML zip and into the Electron asar, unnoticed,
+where an upload scanner has every right to object to it.
+
+Fixed in the tool (`src/backend/dlang.rs`): the backend now sweeps `.o`,
+`.obj`, `.pdb`, `.ilk`, `.exp` and `.lib` out of its own package directory
+after a successful build, by extension rather than by filename, because `-of=`
+decides the stem. The game's packager skips them too, as belt and braces.
+
+> **A backend that writes into the web root owns cleaning it.** Check every
+> backend you add: run it once, then `ls` the package directory and ask which
+> of those files a browser will ever ask for.
+
+## AUTHORED BUT NOT DELIVERED — the audit, generalised (Hidden Warmth v0.72, 2026-09-10)
+
+§The thousand-file cap names this defect for assets: a corpus grows and almost
+none of it is fetched by anything. **It is not an asset problem.** It is what
+happens to every list a game keeps, and it is invisible because nothing about
+it looks like a bug.
+
+Hidden Warmth ran the audit for the first time at v0.72 and it found
+**fourteen** in a tree that had passed ten other gates that morning:
+
+| Class | What it looked like |
+|---|---|
+| dead import | nine names imported into `game.js` and referenced nowhere |
+| orphan export | twenty-three exports nothing outside the file ever named |
+| **promise** | six features documented, described on glass, and never wired |
+
+The third class is the one worth the gate. The splash page that said *"what
+you are carrying is on the log"* and printed prose about it. The Library that
+said the field notes quote Fourier and Carnot, with the quotes sitting in a
+module and on no screen. A visor whose entire job is q = −k∇T, with **k not on
+the scan card**. And an accessor — the one the whole paired-build design in
+that game's `docs/WEB_PAIR.md` rests on — that was written, documented,
+exported, and **never once called**, which quietly made the tier a claim
+rather than a mechanism.
+
+> **A feature that is described and not wired is worse than a missing one.**
+> A missing feature is a known gap. A described one is a lie in the
+> documentation, on the store page, and on the jam entry form.
+
+### The gate
+
+`tools/verify_orphans.mjs` — copy it into any DPS game. It asks:
+
+1. every enemy/unit is in a spawn pool, and any behaviour it declares exists
+2. every menu or splash page id renders something
+3. every asset on disk is fetched by some module, the page, or a manifest
+4. every trait/flag is both granted by something and read by something
+5. every generated room kind has its field note
+6. every module is imported; every **named import is used**; every export is
+   named outside its own file
+7. counts, printed, so the row is auditable rather than asserted
+
+**Fix by delivering or privatising. Never by adding to an allowlist** — the
+allowlist is how an audit dies, one justified exception at a time. Of the
+twenty-three orphan exports here, thirteen were generator internals that
+simply stopped being exported (nothing deleted: they keep doing their job,
+they stop advertising a contract nobody signed) and six were delivered.
+
+### For a jam specifically
+
+"Playable / near-complete" is a claim on an entry form. A bestiary where six
+of sixteen creatures never spawn is not near-complete, it is a table — and
+a jam runner clicking Play has no way to tell the difference except by not
+finding them. Run the audit before you write that row.
+
+### The sibling failure: content that outgrows its own guarantees
+
+Same sitting, and it is the mirror image. Nine new chamber shapes were added
+to seven existing ones, and a third of the new chambers had **no continuous
+smooth floor anywhere** — so the game's core verb, which needs a clean run to
+build momentum, had nowhere to happen in them. Every navigation gate stayed
+green: the rider could cross those chambers perfectly well.
+
+> **When you multiply the content that satisfies a constraint, check the
+> constraint again.** The spine guaranteed a rider could CROSS a chamber. It
+> never guaranteed the thing crossing is *for*, because with seven hand-drawn
+> shapes it never had to.
+
+The fix belongs in the generator, not the threshold: the walk band now gets
+footing by construction. 69% → 99%. Resist the pull to relax the assertion —
+the assertion was the only thing that noticed.
+
+## FIELD NOTE — THE GLUE REGENERATED FOR ONE BACKEND, AND DEMOLISHED EIGHT (Hidden Warmth v0.80, 2026-09-10)
+
+To vendor Pyodide, the Python backend had to be rebuilt so its generated
+loader would stop pointing at a CDN. The obvious command:
+
+```
+polyitch build --path <game> --graft --languages python
+```
+
+It worked. It also rewrote `live/polyitch/polyitch_glue.js` **for python
+only**, leaving `pkg-rust`, `pkg-clang`, `pkg-d`, `pkg-odin`, `pkg-wat`,
+`pkg-zig`, `pkg-go` and `pkg-as` on disk, compiled, and referenced by nothing.
+
+**Nothing failed.** The page loaded, the game played, every rule was correct —
+because the JS twins answered. That is the twin doctrine doing its job, and it
+is exactly why this failure is silent. `PG.who()` would have shown it, but
+only if someone looked.
+
+1. **`--languages X` is not a scoped build. It is a scoped build plus a full
+   rewrite of a shared artefact.** Treat any flag that narrows a build as a
+   flag that may widen a deletion.
+2. **Restore from the last FULL zip.** That is what KEEP-FOREVER is for, and
+   it is the first time in this project's life the archive was actually
+   needed. It took thirty seconds because the zip existed.
+3. **Gate it.** Every `pkg-*` directory on disk must be named by either the
+   generated glue or the game's own loader. Anything else is a compiled
+   backend answering nobody.
+4. **Check `PG.who()` on a real boot after any tool run.** Not the file list —
+   the boot. Ours reports ten of ten; before the restore it would have
+   reported one.
+
+The sibling tool did the identical thing the same afternoon:
+`polyasset convert --graft` regenerated `polyasset_glue.js` and removed a
+`field()` the game depended on. **A generated file cannot hold a local fix.**
+Put the fix in the tool's template and re-graft.
+
+## FIELD NOTE — OFFLINE-COMPLETE IS A PROPERTY OF THE ZIP, NOT OF YOUR MACHINE (v0.80)
+
+polyitch's Python backend emits **one of two loaders** depending on whether it
+found `vendor/pyodide/` at build time — and it is right to decide that at
+build time rather than probe at runtime. This tree had the CDN one for
+seventy versions, and every test passed, because every test ran on a machine
+with a network.
+
+A jam judge opens your zip on whatever they have. An itch HTML page behind a
+corporate proxy, a laptop on a plane, a browser with a blocklist: the Python
+module is simply absent, and you will never hear about it.
+
+**Vendoring is five files and 11.9 MB** for Pyodide 0.26.4:
+
+```
+pyodide.mjs  pyodide.asm.js  pyodide.asm.wasm  python_stdlib.zip  pyodide-lock.json
+```
+
+into `<project>/vendor/pyodide/`, then a normal `polyitch build` copies them
+into `pkg-python/pyodide/` and regenerates the loader to match. Gate it: the
+loader must not contain a CDN hostname.
+
+> The same argument applies to anything the page fetches from a host you do
+> not control. The rule is not "avoid CDNs"; it is **the zip must play with
+> the network unplugged**, because that is the only version of the zip you can
+> make promises about.
+
+## GRAIN — THE TENTH LANGUAGE, AND THE FIRST FUNCTIONAL ONE (Hidden Warmth v0.80)
+
+Nine systems languages in a graft all agree with each other about what a
+program is. Adding a tenth of the same family buys line count. Grain buys a
+different **argument**, and the argument is worth stating before the mechanics:
+
+> There are six transport regimes in this game and there is no seventh.
+> Grain's compiler will not build a match over `(material, band, riding)` that
+> leaves a combination unanswered. **The lookup table cannot develop a hole.**
+
+Every other backend would express that as an integer and a chain of `if`s,
+and the day someone adds a seventh material the chain falls through to
+whatever the last `else` happened to be. That is the visual rule satisfied by
+a *guarantee* rather than by a picture: what the player sees is a REGIME line
+on the visor, and what the language contributes is that the line is always
+answerable.
+
+### Four gates, each hiding the next
+
+1. **It imports WASI.** Every Grain module imports
+   `wasi_snapshot_preview1.fd_write`, even one that never prints. No WASI
+   namespace → instantiation fails outright.
+2. **`fd_write` must report what it wrote.** A stub that returns 0
+   instantiates *successfully* and then traps with `unreachable` when the
+   runtime starts, because the runtime reads back the byte count it was
+   promised. Walk the iovecs; store the total at `nwrittenPtr`.
+3. **`_start()` first.** The runtime initialises the heap there. **polyitch's
+   generated glue does not call it**, which is the practical reason a Grain
+   module in a graft needs its own loader in the game rather than riding the
+   shared one. Worth knowing before you spend an hour on the glue.
+4. **Numbers are tagged immediates.** `(n << 1) | 1` in, `v >> 1` out. A raw
+   `10` gives `UnknownNumberTag` — and that message only appears once gate 2
+   is already correct.
+
+### The hazard that survives all four
+
+**Grain's `/` is exact rational division, and a non-integer Number is
+heap-boxed.** `26 / 4` is `6.5`, which crosses the ABI as a *pointer*, and
+decoding a pointer with `>> 1` yields plausible-looking garbage rather than an
+error. Define one `idiv` using `Number.trunc` and use it for anything that
+crosses the boundary.
+
+### Probe before you claim
+
+The loader calls one export whose answer the JS twin also knows, and refuses
+the module if the answer is wrong:
+
+```js
+const probe = fromGrain(exports.regime_code(toGrain(200), toGrain(0), toGrain(0)));
+if (probe !== 3) continue;      // next candidate, then the twin
+```
+
+**A module that instantiates and lies is worse than one that is absent**,
+because the twin would have been right. This is the cheapest possible version
+of §FIVE BACKENDS, FIVE DIFFERENT LIES and every graft should have it.
+
+- **2026-09-12 — polyitch 0.1.15: detection follows the house layout (Write This Down v0.72).**
+  `doctor` reported 4 of 9 live backends on a tree whose `build_wasm.ps1` compiled all nine, because detection
+  was a list of fixed filenames (`zig/main.zig`, root `Cargo.toml`, `go/main.go`, `assembly/index.ts`, a `wat/`
+  folder) and the house keeps one source per job (`zig/glitch.zig`, `rust/scribe/Cargo.toml`, `go/house.go`,
+  `assembly/countdown.ts`, `kernels/wtd_seal.wat`). `backend::dir_has_ext` now treats a folder of sources as a
+  backend; rust looks one level under `rust/`; wat accepts `kernels/`. 51+3 tests green. The tool and this note
+  moved in the same sitting (§The playbook and the tool grow together). Also: a wrap that hosts `live/` over
+  `file://` runs every fetch-based graft on its twin — `TANDEM_WINDOWS_BUILD_UE5_PLAYBOOK` §What the Rosebud export taught.
+
+## 2026-09-19 — Riders v7.80: Malbolge can carry citations (the brag gate, generated code)
+
+- `polyitch brag` reported **Malbolge UNEARNED / 0** — 90 files, 3,567
+  generated lines, and no `TECHNIQUE` the parser could read, so the whole
+  run exited 2. Generated programs cannot cite in their own body, but the
+  seal `.mb` files were ALREADY documents with `#` headers (the loader takes
+  the fragments from `seal-ciphers.js`, never from the `.mb`). The generator
+  (`tools/gen_seals.py`) now writes a `TECHNIQUE CITATIONS` banner into every
+  header; 81 files × 3 = 243 citations; EARNED.
+- **The banner's entry form matters.** The first attempt wrote prose lines
+  (`the j seam - ...`) and still read as 0: `banner_entry` accepts an
+  ALL-CAPS leading word or a **backticked subject** followed by a separator.
+  Write `` `j-seam` - why `` and it counts. Read `src/brag.rs::banner_entry`
+  before inventing a house style.
+- **Verify the regeneration is a no-op where it must be.** `sha256sum
+  live/src/seal-ciphers.js` before and after `gen_seals.py`: identical
+  (`3f3ba179…`). A generator that touches its data output when you only
+  meant to touch headers would be a silent content change.
+- **Twelve of twelve EARNED is the bar for a "full polyitch brag run".** Do
+  not report a brag run as done with a language UNEARNED; the exit code is
+  the report.
+
+## 2026-09-19 — Riders v7.98: the Odin season, asked (a polyitch NEED)
+
+- **The join pattern for a stateful kernel:** reset → upload the plane's
+  parcels (held ground first so a nine-region plane fits the Odin's eight
+  without dropping a holding) → borders → garrisons → align the kernel's
+  own calendar to the game's (advance its turn counter) → read every
+  house's DESIGN before anybody moves (the reason, visible) → let the
+  non-player houses act → read the register back and move the JS board
+  from the diff, narrating the aim. The JS board stays the truth between
+  seasons; the kernel is re-uploaded every time.
+- **A seatless house is cut off everywhere** (the kernel's own proof), and
+  a house flagged seatless spends every season "relieving" itself. The
+  first holding a house has on a plane is its seat there.
+- **Calibrate the purse on the shipped bytes:** at the Odin's own 125 a
+  lone house never takes free ground; at 250 it always does. A single
+  scale for every house (the kernel's own `scale` doctrine) plus the
+  house's board power keeps it visible and fair.
+- **Bridge void exports with an existence check**, not `prefer(...)`: a
+  void answer is `null` to `callOn`, which reads as "no module".
+
+## 2026-09-19 — Riders v8.07: the engines that were never started (polyitch 0.1.16)
+
+- **"Instantiates" is not "runs".** Five Grain modules passed `graft_audit`,
+  `unship_audit` and `wasm_audit` for twenty versions and had never answered
+  a call: Grain initialises its heap in `_start`, the generated glue never
+  called it, and every export trapped. The audits count exports and names;
+  none of them CALLS anything. Before believing a module is alive, drive one
+  export in the running app (`_out/probe_grain.mjs` is the shape: attach
+  CDP, `checkCount()`, read the raw value, call `_start()`, call again).
+- **The tell:** a Grain `checkCount()` that returns an odd number
+  (21 = `(10 << 1) | 1`) and a `checkAll()` that traps with *memory access
+  out of bounds*. `UnknownNumberTag` on stdout means the numbers were
+  passed raw.
+- **The fix belongs in the generator, not the game.** polyitch 0.1.16
+  `glue.rs`: a module whose imports name `wasi_snapshot_preview1` and whose
+  exports include `_start` is started once, after instantiation, in its own
+  try/catch. The game's copy of the glue was patched the same way (a
+  regenerate from 0.1.15 would have undone it — snapshot first, always).
+- **Names are half the bridge.** `PROOF_FAMILIES` asked for `grain_lists`;
+  the loader registers `lists`. Try both spellings, or read the loader's
+  `modules = {…}` block before writing a family row.
+- **A tagged ABI wants one idiom** (`grainCall`: tag every argument,
+  untag every numeric answer, `null` on absence or throw) and every caller
+  keeps a JS twin ported from the `.gr` tables row by row, with a harness
+  fixture (74) that holds the twin to the table.
+- **What woke up decided things the same day:** lists.gr judges the tilt,
+  herald.gr is the crowd (cheer / jeer / riot, booked into the settlement),
+  reckoning.gr prices a chronicle entry. A polyglot NEED pass is not done
+  when the module answers; it is done when the module's answer is the one
+  the player feels.
+- **Go's sentence mills want a reader, not a bridge.** `marshal_pass` and
+  `marshal_crossing` were bridged in spirit since v4.10; the reader is a
+  ten-line helper at the call site (`marshalCall`, `heraldCrossing`) that
+  logs the sentence after the JS record line. Put the herald where the
+  fact lives: `ways` and `days` are known in `crossSection`, not in
+  `arriveAt`.
+
+## 2026-09-19 — Riders v8.18: the twin is the state (surveyor.js)
+
+- **Reads through a module that another caller also writes are not reads.**
+  The Surveyor asked the Odin `cd_holder` after `campaign.js` had `cd_reset`
+  the same plane slot. Rule adopted: the JS twin is the ONLY state; every
+  twin write sets `odinStale`; `odin()` re-uploads all planes when stale and
+  only then answers; a foreign user calls `odinDirty()`. The module still
+  DECIDES the turn and the settlement (`cd_turn` / `cd_settle`) and the
+  answer is read straight back, so the shipped bytes stay proved live and
+  the parity harness (twin vs raw Odin) is untouched.
+- **Read-back needs the rule when the module exports no reader.** The Odin
+  has no `cd_garrison` / `cd_is_seat`; the twin applies the same hand-over
+  rule it would have (revolt: garrison 0, seat false; a taken field: the
+  victor's ground × 5) when `cd_holder` changes.
+- **Hand the kernel what it asked for.** `cd_add`'s `ground` is a KIND (open
+  / wood / marsh / crag); the game had been passing the strength number for
+  three versions. Now `holding.groundCode()` from the census.
+
+## 2026-09-19 — Riders v8.30: the kernels read the same ground
+
+- **One produce table for every house.** The Odin campaign's budgets, the
+  board's arrears, the player's strongbox and the Total War wings all read
+  `holding.produce()` on a census — the plane's tiles when you stand on
+  them, `syntheticCensus(arcana, section)` when not. When a rule needs "what
+  does this ground pay", call that; do not add a second table.
+- **Scale at the wing, not in the kernel.** `odin/battle.odin` takes strength
+  only; supply × morale is applied by `armyOf` (`opts.scale`) before
+  `bt_add_*`, so the kernel's proofs stay untouched and the parity harness
+  still holds. If the Odin ever grows a morale input, thread it through
+  `battle.fight(opts)` — the seam is marked.
+- **The company as wings.** `house.company` on the player's board house is
+  the shape (`{ horse, foot, levy, garrison }`); `sinews.companyWings`
+  turns it into WING/FORM rows. Anything that wants a follower's worth in a
+  line calls `companions.followerForce(c)`.
+
+Gemini: read [GEMINI_PLAYBOOK.md](GEMINI_PLAYBOOK.md) before continuing this workflow.
+Drive every advertised graft and compare its results with the JS twin; fallback success does not prove the graft loaded.
+Discover this host's actual tools and permissions; a chat payload is not a local execution receipt.
+Follow this playbook's specific gates and current project instructions; the relay adds no waiver.
+
+## FIELD NOTE — WAT WAS INVISIBLE TO --brag (polyitch 0.1.18, Castle of Fortune, 2026-09-29)
+`.wat` had no entry in `language_of`, and `;;` comment lines were not stripped before looking for `TECHNIQUE:`.
+Both fixed (FINDING 4). Also: the engine hint now reports `Three` for importmap / vendored three.js clients.
+A split worth copying: keep pure data + deterministic pickers in a THREE-free module (`siege.js`) and the models in
+another (`siege3d.js`), so Node (golden-case export) and UE5 (C++ port) can read the same logic.
+
+## FIELD NOTE — Cattier v3.56: first graft into a Phaser game, four polyitch fixes (Copilot CLI)
+Getting Even Cattier! v3.56 grafted C (sector kernel), Zig (route chart) and Rust (callsigns via wasm-bindgen)
+into `live/polyitch/`. Every export keeps a JS twin, and the game adopts a module only after boot-time probes agree.
+`tools/graft_audit.mjs` compiles each shipped `.wasm` in Node and compares it with the twin, as a release gate.
+Upstream fixes made while shipping it:
+1. **False-success summary.** A failed backend was still listed in `Langs` with `Warnings: none`.
+   The summary now prints `Failed : … NOT shipped`.
+2. **Glue src lost `polyitch/`** when the caller's cwd case differed from the canonical path (Windows; Copilot CLI
+   reports a lowercase cwd). `relative_script` now canonicalises both sides and falls back to a case-insensitive
+   match. `inject_script` repairs a stale glue src in place. Symptom: a 404 on `./polyitch_glue.js` while the game
+   played on JS twins.
+3. **PS5 launcher** died on native stderr under `$ErrorActionPreference='Stop'`. It now uses `Continue` around the call.
+4. **`POLYITCH-BRAG: remix`** header marker. Shipped source kept under `tools/` (e.g. `tools/wasm/*.c`) is counted
+   as code instead of tooling.
+Also: pin `wasm-bindgen = "=<CLI version>"` in Cargo.toml. Exclude `target/` from every zip.
+
+## FIELD NOTE — Cattier v3.94: Go (TinyGo) joins a Phaser graft; doctor false positive fixed (Copilot CLI)
+Getting Even Cattier! v3.94 added a fourth language. `go/main.go` (TinyGo, `-target wasm`) computes the Wolf Moon
+pack-formation slots. polyitch detected `go/main.go`, shipped `pkg-go/go_module.wasm` + TinyGo's `wasm_exec.js`,
+and the glue started it with `new Go()` + `go.run`. The JS twin (`packTwin`) mirrors it with `Math.trunc` and `>>>0`.
+`graft_audit` compares 8,640 formations slot by slot.
+1. **Doctor false positive.** The `honesty_notes` check reported `pkg-rust/<crate>_bg.wasm` as "in the package and
+   the glue never fetches it". wasm-bindgen's pkg `.js` fetches the `_bg.wasm`, and the glue imports that `.js`.
+   `check.rs` now treats a wasm as fetched when a glue-referenced `.js` in the same pkg dir names it. Test:
+   `bindgen_bg_wasm_fetched_via_pkg_js_is_not_flagged`. A truly stray `.wasm` is still flagged.
+2. **Node audits of TinyGo modules.** `wasm_exec.js` is CommonJS and calls `require("node:crypto")` and
+   `require.main === module`. `vm.runInContext` and `vm.runInThisContext` both fail. Load it with
+   `createRequire(import.meta.url)(pathToWasmExec)`, then `new globalThis.Go()`.
+3. TinyGo output is ~100 KB after `wasm-opt -Oz` (vs ~1 KB for Zig and C). That is fine for the itch budget,
+   but say so in the batch note.
+
+## Budget-aware shipping and boot labels (pointer) — 2026-09-26
+See MIGRATION_BATCHING_PLAYBOOK §Budget-aware shipping (Codex/Astra reads its own usage meter via `tools/budget_gate.py`; ships through `tools/ship_detached.ps1`) and §Boot labels, the dump, and failing fast (`fotf-trace.js` § lines, `tools/_perf/boot_dump.txt`, `esm_check.mjs`; `node --check` misses ES-module errors).
+
+## Hull livery and running lights (pointer) — 2026-09-26
+Any space game with ships: lights ON the body, all hull lettering (name, prefix, registry) ON the hull and conforming (flat / arc / band, mixed by class in the spirit of classic starship livery; never bridging gaps; omit rather than float). See MIGRATION_BATCHING_PLAYBOOK §Hull livery and running lights; FOTF reference `live/hull-conform.js`, gate `tools/probe_hull_conform.js`.
+
+<!-- DPS:GEMINI-RELAY:2026-09-27 -->
+
+## FIELD NOTE — Cattier v4.32: hand-written WAT joins a Phaser graft; build/detect mismatch fixed (Copilot CLI)
+- **Job:** Pound Singularity gravity. `wat/singularity.wat` exports `infall`, `spiral_x`/`spiral_y` and
+  `well_pull_x100`. polyitch assembles it with `wat2wasm --enable-all` and **no optimiser** into
+  `live/polyitch/pkg-wat/singularity.wasm` (656 bytes). The glue instantiates it raw.
+- **Three-way arbitration:** `well_pull_x100` must agree across WAT, the JS twin and the C kernel for
+  sectors 0-160 before adoption. Then come 240 `infall` cases and 390 spiral slots. One disagreement keeps
+  the job on its twin.
+- **Upstream fix (`polyitch/src/backend/wat.rs`):** `detect()` accepted `wat/` or `kernels/`, but `build()` read
+  `wat/` only. A project detected through `kernels/` was claimed and then failed with a missing-directory
+  error. `build()` now uses the same `wat_dir()` as `detect()`.
+- **Audit:** `graft_audit` probes C 3,609 + Zig 300 + Rust 2,000 + Go 8,640 + **WAT 107,501**, all agreeing.
+- **Brag:** every language is "minimal". WAT enters at 105 lines with 4 TECHNIQUE citations.
+- **Lesson:** WAT is the honest choice when a job's arithmetic must never be reassociated. Write the twin first,
+  keep both in i32, and let the probes, not a reading, prove it.
+
+## FIELD NOTE — Wording Well 1.36: the Zig build follows the layout detect already knew; deepen, then probe every export (polyitch 0.1.19, Claude Code)
+- **The fix:** `zig.rs` detected any `zig/*.zig` (0.1.15) but built only `main`/`game` entries and bailed otherwise.
+  Every top-level `zig/*.zig` with an `export fn` now builds as its own module, `pkg-zig/<stem>.wasm`; files with no
+  export are helpers. Proved on a scratch copy (never on the game tree: a narrowed `--languages` build rewrites the
+  shared glue). Test `named_entries_are_the_files_that_export`. Deferred since Wording Well 1.04.
+- **Breadth, then depth.** 1.23 matched Riders' language count with one small job each. 1.36 distilled that sitting's
+  new JS rules into the same nine modules: 19 exports, each adopted only after it answers its whole probe set like
+  its twin (8,204 cases). A module that agrees on some exports and not others reports `partial n/m` and keeps the
+  twin for the rest; it is not all-or-nothing.
+- **Status keys collide.** A game that already reports `WAT` and `Zig` for older modules must label new modules
+  distinctly (`WAT ladder`, `Zig carve`), or `Object.assign` of statuses silently overwrites one verdict.
+- **Grain, measured again:** `wasm-opt -Oz --enable-tail-call --enable-bulk-memory` took 208,439 bytes to 20,774
+  with every probe still passing. Write to a temp file and move it into place.
+
+## 2026-10-13 — Riders v8.72: a Zig twin added to a shipped module, safely
+
+- **Prove the rebuild recipe before you change the source.** Rebuild the
+  CURRENT source and diff its exports against the shipped `.wasm`
+  (`WebAssembly.Module.exports`) — Riders' `zig_module.wasm`: 139 = 139 with
+  `zig build-exe main.zig -target wasm32-freestanding -fno-entry -rdynamic
+  -O ReleaseSmall`. Only then add the new unit (`works.zig`, +10 `tw_*`
+  exports → 149). Keep the old artefact in the scratchpad.
+- **The upload protocol lives in the JS twin's module**
+  (`townworks.surveyViaZig / worksViaZig`), so the game and the parity tool
+  drive Zig through the SAME code. A window small enough to be exact (7×7 —
+  any town that could own a tile in reach stands within 6) and the towns
+  uploaded IN THE MAP'S ORDER (ties break the same way).
+- **A parity tool over random ground**, every setting and soul count, plus
+  the typical ground (`tools/works_parity.mjs`: 4,000 surveys, 12,072 works).
+  Re-run every other parity suite against the rebuilt module.
+- **The game calls it** (`surveyClientGround` prefers the twin, JS answers
+  when it is absent) — `wasm_audit` counts the exports as live; a twin
+  nothing calls is a dark family.
+
+<!-- DPS:FLIGHT-RECORDER:2026-10-20 -->
+## The flight recorder on itch (2026-10-20)
+
+The author's playtests are often the **itch** build, so a bug seen there leaves state only in the browser, under itch's game origin. The game hands it over itself: one documented key downloads the recorder ring as a JSON file (`FAST_FAULT_ISOLATION_PLAYBOOK.md` §13). Two itch rules: (1) every asset path stays lowercase as before, and the recorder adds none; (2) itch runs the game in a sandboxed iframe, so **check the download on the first upload that carries it**. If the iframe blocks it, the game must say so in its own log (Riders does), and a fallback (copy to clipboard, or a selectable text panel) is owed in the next version. Do not assume it works there.
+
+## itch embeds: shared-origin storage and clipboard policy — It's Time To Get Catty! v2.55–v2.64 (`Rosebud Cat Blaster 2025-06-27`), 2026-10-29
+
+<!-- DPS:CATTY-V264:2026-10-29 -->
+Found by Douglas's own play-test of the itch build (console: a clipboard permissions-policy violation
+and a `QuotaExceededError`; the initials screen froze).
+
+- **itch serves every HTML5 game from one shared origin.** `localStorage` can be full of other games'
+  saves (`QuotaExceededError`) or blocked, and a bare key like `highScores` is shared with every other
+  game on that origin. Namespace keys (`catty.highScores`), wrap every write so it never throws (keep the
+  session's copy in memory), and validate anything read from a legacy bare key.
+- **A throwing save inside an input handler can freeze a screen**: the 2.05 initials handler removed its
+  key listeners *before* saving, so the throw left no working input. Save last, or make saving unable to
+  throw.
+- **The itch iframe may not grant `clipboard-write`.** Calling `navigator.clipboard.writeText` there logs a
+  permissions-policy violation (crbug 414348233). Check `document.featurePolicy`/`permissionsPolicy`
+  first and fall back to a hidden-textarea `execCommand('copy')`; trigger on `pointerup` (phones only
+  grant clipboard from it).
+- **`polyitch -opus` on a non-Riders game** worked as documented; the game's own packager took the
+  doctrine (skip `.opus`, drop a master only beside a non-empty `.ogg`). Browsers without Ogg fall back to
+  the hosted mp3; the exe plays Opus.
+
+FILE REMASTERING_PLAYBOOK.md (unique paragraphs; exact duplicate paragraphs already read in earlier files)
+# Remastering Playbook — Deep-Remaster a Shipped Web Jam
+
+**Polyglot:** `polyitch build --graft` is the one command that emits the
+kernel `.wasm` *and* any extra-language modules. New integers go in a
+second kernel file. Do not change a shipping ABI to make the zip look
+busier. Doctrine: `POLYGLOT_ITCH_PLAYBOOK` §Standing rules.
+
+- `*-itch.zip`, `*_FULL.zip`, and `*_ARCHIVE_FULL.zip` for every version ever built
+- frozen reference trees (`Reference/WebSource/`, the original export folder)
+- per-version `BATCH_NOTE_v*.md`
+- `_playbooks/` copies carried inside a project
+
+**Host survival (all AI styles, past games and future ones):**  
+`AGENTIC_SESSION_HYGIENE_PLAYBOOK.md` — head off PowerShell / agent freezes
+*before* they happen (package alone, short sessions, RAM gates). Dual-path
+still ships itch+FULL; hygiene only paces the host.
+
+**Sneaky legacy for future you, volume two.**
+The `WEB_TO_UE5_MODERNIZATION_PLAYBOOK` births the dual path — bare playable
+on itch, bare shell in UE, soul never deleted. THIS playbook is what you run
+**after** that: taking a shipped, working web jam and remastering it in
+depth — shared logic kernel, DataTable exports, an engine bounce, a real UE5
+C++ module, and a **mobile retrench** — without the itch build ever missing
+a night of being playable.
+
+Forged on **Vampire Hunter Galactica : Reconquest** (Rosebud Canvas →
+kernel v13.10 → Phaser intermediate → UE 5.4 module v13.20 → mobile
+retrench + this document v13.30), with doctrine inherited from **Occult
+Penthouse** and reconciled against **Dicebloom Lanes v2.43**.
+© 2026 Douglas P. Stoothoff · **Philosophy: additive by default; subtraction
+is a user decision; every numeric truth has exactly one home.**
+
+| Quick jumps | |
+|-------------|--|
+| The order of operations | [The remaster ladder](#the-remaster-ladder) |
+| One source for all math | [Kernel promotion](#kernel-promotion-one-c-file-three-targets) |
+| Web data → UE assets | [Export discipline](#export-discipline-datatables-that-import-clean) |
+| Why bounce engines at all | [The engine bounce](#the-engine-bounce-phaser-as-rosetta-stone) |
+| Phones and tablets | [Mobile retrench](#mobile-retrench-the-new-chapter) |
+| Ship it | [Packaging: two zips, one law](#packaging-two-zips-one-law) |
+| What bit us | [Anti-patterns, session-earned](#anti-patterns-session-earned) |
+
+## Vite web trunk (before remastering)
+
+When the shipped web client is JavaScript, Vite is the preferred local development and production-build layer for the web trunk. It produces a static `dist/` tree; it does not replace the original playable client, the shared C/Wasm kernel, the itch shell, or the UE5 remaster. Preserve the existing web path, then adopt Vite additively with an offline production check.
+
+Required proof before a remaster ship: `npm run build`, root `dist/index.html`, relative asset URLs, and a package made from the production tree with forward-slash entries. Configure `base: './'` for archive-relative hosting when necessary. Run polyitch/polyasset against the built web project only after the Vite trunk is healthy; optional modules and format decoders retain JS/twin fallbacks and never gate boot.
+
+> **Audit before touching; promote every shared number into one C kernel with
+> a parity battery; export data as generated artifacts (never mirrors); bounce
+> the web client to a real engine as a Rosetta stone; build the UE module
+> against the same kernel and tables; retrench mobile by finishing the
+> contracts the jam build already left in the code; ship the lean itch zip
+> and the full dev zip every single version.**
+
+## Why remasters fail (and how this ladder avoids it)

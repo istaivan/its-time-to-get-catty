@@ -1,0 +1,650 @@
+
+
+1. **A thing is a KEY, never a square.** Client towns were matched by
+   `(x, y)`; every section of the Reach at one depth was generated from the
+   same seed, so the second section's town on the same square was "already
+   yours" — it flew your arms and never got a row. The roll capped at one
+   map's worth: *"we're capped at holding only 4 towns somehow?"*. Give every
+   entity a key at birth (`<map key>@x,y`), match by key, and **squared old
+   saves on load** (write the rows the bug swallowed; never re-pay what was
+   already paid).
+2. **A generator seeded by depth makes copies.** If the book is keyed by
+   region, the SEED must be too. Two places with one seed are one place drawn
+   twice — and every positional match between them is a collision.
+3. **Compute a number where the season BOOKS it, not where a page DRAWS it.**
+   A town's population was written by the DOMINION page's draw; the season
+   read `undefined` → one soul → ¤1. Nobody saw it because opening the page
+   to look fixed it. The booking path calls the derivation itself.
+4. **The projection IS the booking.** Write one function (`seasonFlow`) that
+   both the EXCHEQUER/STORES plates and the season use, and a harness that
+   runs payday + the season and asserts the purse moved by exactly the
+   projected net. Include the quiet rules (most retainers FORGIVE their wage —
+   a projection that charged them all read redder than the game).
+5. **One quantity, one scale, both sides.** The board priced a rival's town at
+   10 souls; the player's at 1–4. Symmetry (Aura's invariant) means one table
+   both read.
+6. **Tune with a probe on a mid-game state, and write the numbers down.** The
+   first pass paid five towns ¤86 (thirty men's wages); halving the share
+   gave ~¤48 — about a dozen hires. Keep the probe (`_out/probe_*`) and say
+   in the ROADMAP what the numbers were before and after.
+7. **A screen borrowed whole keeps its old words.** The plane's open country
+   reused the March's screen and said *THE INTERPLANAR MARCH* and *Ω leads
+   down*. Grep every literal on a reused screen.
+8. **Say counts as counts.** `¤50 · ¤10 towns` was read as TEN towns. A coin
+   figure next to a noun reads as a count — write *from 3 towns ¤31*.
+9. **Tab 1 must not be empty when the money is real.** INCOME listed parcels
+   only; a house living on towns saw a blank first page. The first tab of a
+   ledger is every source.
+10. **A random carve can wall the player in.** The cave fringe opened wall at
+    random; an opened cell with no floor beside it was a sealed pocket, and
+    one world in thirty started the rider in one. Any carve that adds floor
+    keeps only what joins the existing floor (flood from the old floor).
+
+**Working the session**
+
+11. **An intermittent harness failure is a bug until a probe says otherwise.**
+    `sections_harness` failed one run in five; a loop over worlds found the
+    9-tile pocket in two minutes. Batteries keep each harness's WHOLE log —
+    v8.73's battery lost one screens failure to a `grep` that saw nothing.
+12. **Read the playbooks before asking what a term means.** *"there should be
+    no reason you dont know what a budget sweep is if you truly read all the
+    playbooks"* — it is POLYASSET §Two tools, one file budget.
+13. **Pipes hide failures; check artefacts; wait for writers; do not name
+    unmeasured causes** — see the v8.72 note above and ELECTRON_DESKTOP §the
+    cut-off exe.
+14. **A mid-turn message from the user re-plans the turn.** Each of v8.72's
+    and v8.73's follow-ups (tab 1, the wording, the hover breakdown, "are you
+    sure") arrived while a build ran; answer it, write the work as a graft
+    file, and apply it when the build has sealed — never edit `live/` while
+    electron-builder is packing it.
+
+## Shorter is not cryptic: a refactor keeps its names and earns its comments (2026-10-17)
+
+Douglas, 2026-10-17: "always remember in refactoring shorter to stay away from that thing where in the Grok / Twitter sidebar in the days when i was making 2D scrolling shooters and i was nearing Grok's effective about 2,000 code line max, i would do things like refactor to 600 lines but then you got unintelligible variables that were only one or two letters. it's okay to use the innovations as long as the commenting is top-notch."
+
+The failure this names: a tool's line budget squeezes a 2,000-line game to 600 lines, and the savings come from names. `p`, `e`, `t2` and `q` replace `player`, `enemy`, `spawnTimer` and `bulletQueue`. The code still runs, but nobody, including the next agent, can read it or change it safely. That is not a refactor; it is losing the program's meaning to save lines.
+
+The rule, for every agent and every language on the belt:
+
+- **Shorter must come from structure, never from names.** Fold duplicated code into one function, turn a repeated `if` ladder into a table, share one rule between both sides. Never rename `spawnTimer` to `t2` to save a line.
+- **Names stay whole words in the code's own vocabulary.** A variable is named for what it holds in the game's terms (`garrisonStrength`, `menPerUnit`, `routsFelt`). Single letters are fine only for loop indices and a short local whose meaning is plain from the line it sits on (`x`, `y`, `i`, `dt`), and only in the idiom the surrounding code already uses.
+- **The innovations are welcome. They must be commented to a high standard.** A lookup table, a bit-packed field, a fixed-point trick, a generated dispatch, a carried fraction: each one gets a comment saying *what* it replaces, *why* it is safe, and *what breaks it*. The cleverer the code, the better the comment must be. A trick nobody can read is technical debt, however good it is.
+- **The why survives the cut.** When a refactor removes lines, the comments that explain a decision (a measured cause, Douglas's words, a doctrine reference) move with the code they explain. They are not deleted to make the count look better. Additive applies to understanding, not only to files.
+- **Count what matters.** A line count, or a file count (see the budget sweeps), is a means. If hitting the number costs readability, the number gives way and the reason is written down.
+- **Check before handing off.** Read the refactored code as the next agent would: cold, with no context. Can you say what each name means and why each trick is there? If not, rename it or comment it before you ship.
+
+## A portrait must show the person it stands for: verify art by looking, not by filename (2026-10-17)
+
+Douglas, 2026-10-17: "can we make sure that female portraits go to female individuals in the game and so forth we do have early instances of it backwards because the visual harness in some LLMs is either absent or not great" — "add that problem of gender portraiture to the playbooks with reference to Rosebud fast-prototyping the wrong visuals as a warning."
+
+**The warning: Rosebud.** Fast-prototyping tools such as Rosebud AI produce a game in minutes, and they wire up visuals by prompt and filename, not by looking. Douglas has watched them put the wrong picture on a thing with complete confidence: a woman's portrait on a man, a king on a queen's house, a beast where a person should be. The agents on this belt can do the same, for the same reason. A model with no working visual check, or a weak one, believes `aura-noble-red-queen.png` is a queen because the file says so. It also believes a generated "set 1 (female)" panel shows a woman because the generator was asked for one. Riders of the Nine Planes carries early instances of exactly this: house plates keyed by field colour, not by the ruler's sex, and job plates with one face for both sexes.
+
+The rule, for every game on the belt:
+
+- **Every person-depicting asset carries a verified tag** for who it shows: woman, man, or neutral (helmeted, hooded, or a figure whose sex the picture does not commit to). The tag is set by **looking at the image**, in a contact sheet if there are many. The filename, the prompt and the generator's intent are not evidence. Record who looked and when.
+- **The same goes for digitized speech and every voice.** A voice line, a bark, a sampled shout or a synthesized speech clip that speaks *as* a person carries a verified tag (woman's voice, man's voice, or neutral), set by **listening**: a clip played back, or a measured pitch and formant check recorded beside it. The filename and the text-to-speech prompt are not evidence. A woman's portrait with a man's voice is the same bug as a woman with a man's portrait. Choose the voice by the same one fact, and fall back to a neutral voice or silence, never the wrong one. (Douglas, 2026-10-17: "note in playbooks thats also for digitized speech audio too".)
+- **One fact decides a person's sex**, and everything reads it: the portrait, the pronouns, the title (Baron or Baroness), the name forge (son or daughter), and the procedural face. A system that rolls its own sex for the same person is a bug, even if it agrees by luck.
+- **Choose a picture by that fact.** When no tagged asset matches, use the correct-sex fallback (a procedural face, a neutral plate, or the drawn panel), never the wrong-sex picture. A missing match is a gap to log in the deferral ledger, not a licence to guess.
+- **An agent without a working visual check says so** and asks for a look, or makes a contact sheet for the next agent that has one. It does not ship a portrait mapping on faith.
+- **Prove it with a harness.** Every tagged asset that can be chosen for a person of a given sex must match that sex, and no code path may hand out an untagged picture. Re-run it whenever art is added.
+
+<!-- DPS:FLIGHT-RECORDER:2026-10-20 -->
+## Reviving a dormant game: graft the flight recorder first (2026-10-20)
+
+When a game wakes from dormancy to new, ambitious asks, check for a flight recorder before the ambitious work. If it is lacking, graft one in the next version and ship it, then ask the author for the exported file whenever a report does not reproduce from a fresh boot. Never go through the author's browser profile or app data for a save. Retrofit recipe: `FAST_FAULT_ISOLATION_PLAYBOOK.md` §13.
+
+<!-- DPS:SKILLS-NAME-ONLY:2026-10-29 -->
+## Twelve skills listed by name only, and never a stall over them (Damnatio Memoriae, /doctor, 2026-10-29)
+
+**What was done.** A /doctor pass on 2026-10-29 found 12 skills, synced into Claude Code from
+Douglas's claude.ai account, that had never been used in Claude Code. Their descriptions cost about
+2.1k tokens of context in every session. They were set to `"name-only"` under `skillOverrides` in
+`~/.claude/settings.json`: the skill listing keeps each name and drops its description. The skills
+themselves are all still installed and can still be called.
+
+The twelve, each keyed `anthropic-skills:<name>`: `docx`, `pdf`, `pptx`, `xlsx`, `docs`,
+`deep-research`, `skill-creator`, `chrome-browser`, `built-in-browser`, `computer-use`, `morning`,
+`import-memory`.
+
+These stay fully on:
+- `spotify-canvas-studio` (Douglas's own);
+- the `rust-analyzer-lsp` plugin (Douglas: the polyglot work needs it);
+- the `clangd-lsp` plugin.
+
+**Douglas's rule.** "those 12 things come right back on if there's a real problem. i want no nonsense
+where i'm paralyzed in future."
+
+**Rules.**
+1. **A name-only skill is still a skill. Use it.** When a step calls for what one of them does,
+   invoke it by name as you would any skill. That covers a Word, PDF, PowerPoint or Excel file; a
+   Claude Doc; research across many sources with subagents; making or editing a skill; or driving
+   Chrome, the desktop app's browser pane or the desktop. Do not ask first, and do not do the work
+   by hand because the description is missing.
+2. **Turn it fully back on at the first real problem, without asking.** A real problem is any of:
+   - the skill is refused as disabled;
+   - it is missing from the listing;
+   - it was needed but not picked up because its description is gone;
+   - Douglas asks for it by name;
+   - a playbook step calls for it.
+
+   Run `node "D:/dps phaser projects/tools/skills_on.cjs"` to put every skill fully back on, or
+   name just the ones you need (`node "D:/dps phaser projects/tools/skills_on.cjs" docx pdf`). You
+   can also toggle it in `/skills`, or delete its line from `skillOverrides`. Then carry on with the
+   task, and tell Douglas in one line afterwards. The fix takes seconds; a stalled session costs
+   hours.
+3. **Never stall a task over a dimmed skill, and never send Douglas into settings to fix one.** Any
+   skill that looks off, missing or broken is fixed by rule 2, and you do it.
+4. **Back on stays on.** A skill restored because the work needed it is left on. Only a later
+   /doctor pass, with Douglas's yes, takes it back to name-only.
+5. **If skills misbehave, suspect the override first.** That means odd skill routing, a skill that
+   fails to load, or a synced skill that vanishes after this date. Run the script with no names
+   before diagnosing anything else.
+
+**Undo all of it.** `node "D:/dps phaser projects/tools/skills_on.cjs"` removes every entry, and
+`--list` shows what is set without changing anything. The script copies `settings.json` to
+`settings.json.bak-skills-on` before it writes.
+
+<!-- DPS:HEAVY-INSTALL-ONE-AT-A-TIME:2026-10-29 -->
+## One heavy install at a time, never two into one environment (Damnatio Memoriae, the hard power-off, 2026-10-29)
+
+**What happened.** Douglas asked for a free neural stem separator in polyasset. Claude started
+`pip install torch torchaudio` (CUDA 12.4, a 2.5 GB wheel) into a new venv on D: as a background
+job, with 3.6 GB of RAM free. The internet was choppy and the download crawled. When Douglas said
+"retry now", Claude fetched the wheel with resumable `curl` (it arrived whole) and started a second
+`pip install` of that file into the same venv, without stopping the first. The first pip was not
+dead: it finished its own download and began installing as well, so two pips were writing one
+site-packages. The second passed the 600 s tool timeout and was moved to the background, unwatched.
+Seven minutes into that pair of installs the Windows Audio service hung, and it hung again every
+nine minutes after (eight times that afternoon; twice in the fortnight before). Explorer hung, a
+restart stalled behind WavesSvc64 and WerFault, and Douglas had to hold the power button. After the
+reboot the venv held mpmath and sympy and nothing else, and 2.4 GB of the first pip's download sat
+in `%TEMP%\pip-unpack-*`.
+
+Not proven: that the installs alone hung the audio service. The logs show no memory-exhaustion
+event and no disk reset. The timing points at them, and they were the only heavy work running.
+
+**Rules.**
+1. **One heavy install at a time, machine-wide.** Before retrying by another route, stop the first
+   attempt (TaskStop, or kill its PID) and confirm with `Get-Process` that it is gone. A retry
+   replaces the first attempt; it never runs beside it.
+2. **Never two installers on one environment.** pip, npm, cargo, winget: one per target at a time.
+   A second one can leave the target broken even when each would have succeeded alone.
+3. **A big download is its own step.** Fetch the file with resumable `curl -C -` in a bounded loop,
+   check its size and its published SHA-256, then install from the file. Never let pip pull a
+   multi-GB wheel over a choppy link.
+4. **The RAM floor applies to installs.** Under about 8 GB free, a large install waits, the same
+   floor as a ship (§E). Measure before starting.
+5. **Install alone, gently, and watched.** Run the installer at below-normal priority with
+   `--no-compile --no-cache-dir` and no other heavy work, writing a done marker and waiting on it
+   (`tools/await_marker.py`). Do not let a tool timeout push an installer into the background
+   unseen. If it must run long, launch it as a deliberate background job and wait on that job alone
+   (§A rule 3 holds for installs exactly as for packaging).
+6. **Watch the host while it runs.** If the audio service (`Get-Service Audiosrv`), Explorer or free
+   RAM falters, stop the installer at once and say so. On this laptop a stalled audio service is the
+   first sign.
+7. **After a hard power-off,** treat any environment that was being written as broken. Delete it
+   and rebuild it from verified files, clear that hour's `%TEMP%\pip-*`, and keep verified
+   downloads. Read the System and Application logs (Kernel-Power 41, EventLog 6008, Service Control
+   Manager 7031, Application Hang 1002) before guessing at a cause, and tell Douglas plainly which
+   part of it was yours.
+
+<!-- DPS:GENTLE-PY:2026-10-29 -->
+## gentle.py: heavy work that cannot freeze the box (Damnatio Memoriae, 2026-10-29)
+
+`D:\dps phaser projects\tools\gentle.py` is the one way to run heavy work on this laptop. It is
+the rules of "One heavy install at a time" above, made into a tool, and Douglas asked for it to
+cover everything the DPS games do and might do: "build that out to be versatile for many other
+things that historical DPS phaser games did and what might be anticipated".
+
+```text
+python gentle.py preflight [--preset P]          GO / WAIT: free RAM, audio service, C: floor, lock, heavy processes
+python gentle.py run --preset P [--log F] [--marker M] [--deadline S] -- <command ...>
+python gentle.py fetch <url> <dest> [--sha256 HEX | --sha256-from INDEX_URL]    resumable, size- and hash-checked
+python gentle.py wheel <venv> <file.whl> [--sha256 HEX]                         stream a wheel in: no pip, flat RAM
+python gentle.py pip <venv> -- <pip install args>                               no cache, no compile, background mode
+python gentle.py ledger [--last N]               measured peak per kind of job: choose caps from evidence
+python gentle.py postmortem [--hours H] [--clean-temp]                          after a freeze: logs, orphans, lock
+```
+
+**What every run gets, without asking.**
+- **One heavy job at a time, machine-wide.** A lock in `%LOCALAPPDATA%\dps-gentle`, so two sessions
+  or two AIs (Claude, Grok, Codex, Gemini) cannot stack heavy work. A stale lock is taken over.
+  `--share` skips it, for light work only.
+- **A Job Object round the whole tree.** It caps committed memory (`--cap-gb`), so a runaway fails
+  with MemoryError instead of starving the machine, and it runs at below-normal CPU. It is
+  kill-on-close: if gentle dies, the tree dies, so an orphaned installer can never outlive its session.
+- **Low I/O priority and low memory priority** for every process in the tree, so their pages are the
+  first trimmed. `--eco` adds Windows EcoQoS.
+- **A watchdog.** It stops the whole tree at once and says why when free RAM falls under
+  `--floor-gb`, when the Windows Audio service stops, when the GPU goes over `--gpu-max-c` (gpu
+  preset), or when `--deadline` passes.
+- **One verdict line**, a JSON marker for `tools/await_marker.py`, `GENTLE-ALIVE` every 60 s, and a
+  ledger line with the measured peak.
+
+**Presets** (cap GB / floor GB):
+
+| Preset | Cap / floor | Use it for |
+|---|---|---|
+| `install` (eco) | 3 / 3 | pip, npm ci, cargo install |
+| `download` (eco) | 1 / 2 | fetch |
+| `ship` | 8 / 4 | `package_zips.py`, electron-builder, `package_steam_depot.py` |
+| `ubt` | 12 / 6 | UBT; also pass `-NoUBA -MaxParallelActions=2` |
+| `encode` | 4 / 3 | `polyitch -opus`, ffmpeg, polyasset converters |
+| `test` | 6 / 3 | smokes, parity, Chrome probes (sets `NODE_OPTIONS=--max-old-space-size=3072`) |
+| `gen` | 6 / 3 | `gen_music`, art and geo generators |
+| `gpu` | 8 / 4 | demucs and other inference (stops over 88 C) |
+| `light` (shared) | 2 / 2 | quick scripts |
+
+**Learned while building it (each is already handled in the code):**
+1. **Store-Python venvs escape the job.** A venv made from the Microsoft Store Python has a
+   *launcher* `python.exe` whose real interpreter starts outside any Job Object. Measured: 300 MB
+   allocated, 0.0 GB counted. gentle runs the base interpreter as the venv instead, by setting
+   `__PYVENV_LAUNCHER__` as the launcher itself does: 0.31 GB counted. Any tool that caps or watches a
+   process tree on this box must do the same.
+2. **A log is one run's.** `--log` is replaced each run and starts with a stamp line; `--log-append`
+   keeps the old. An appended log once held two smoke reports and the older one was read.
+3. **The quiet way is slow, and that is the point.** Streaming the 2.5 GB CUDA torch wheel wrote
+   10,934 files (4.33 GB) to the USB drive in 459 s, at a 0.03 GB peak. Free RAM stayed flat at
+   17.6 GB and the audio service never stirred. The two parallel pips that froze the box would have
+   been faster, until they were not.
+4. **Over a choppy link, download first and install second.** `fetch` resumes, checks the size, and
+   checks the published hash; `--sha256-from` reads PyTorch-style `#sha256=` index pages.
+5. **The torch stack for the separator** lives in `D:\DPS Polyasset UE5 Tool\.venv-sep` (torch
+   2.6.0+cu124, demucs 4.1.0, CUDA on the RTX 3060). Its models are in `_cache\demucs_models`, used
+   as a local repo, so a separation never downloads anything. See POLYASSET_PLAYBOOK §separate.
+
+**Rule.** Any heavy step in any DPS belt runs through gentle (`--preset` as above): packaging,
+electron-builder, UBT, `polyitch -opus`, the smoke battery, the Chrome probes, music generation,
+separation and every install. Run `python gentle.py preflight` before a ship. Run `postmortem` first
+after any freeze. Read `ledger` before choosing a cap.
+
+<!-- DPS:CAP-AUDIO-STRIPS:2026-10-29 -->
+## Field note: the thousand-file cap meets a sampler, and cut the zips last (Damnatio Memoriae v2.84, 2026-10-29)
+
+**Audio packs into strips too.** The recast's 649 single kit notes, each with an Ogg twin, put the
+itch zip at 939 files against itch's cap of about 1000, and `package_zips.py` refused it. Pack, do not
+cut: each kit became one strip of its notes end to end, with a quarter second between them, and
+`library.json` records each note's offset. The player calls `AudioBufferSourceNode.start(when,
+offset, duration)` and `stop()`s at the note's end. 62 files carry every note, and the itch zip went
+to 352. A file count belongs in the verify step, before packaging: `(Get-ChildItem live -Recurse
+-File).Count`.
+
+**Look inside the exe before you cut the zips.** On the same day the exe's file filter
+(`!live/assets/music/*.ogg`) reached only one folder deep, so the recast's nested Ogg twins rode into
+the asar. That was found after the zips were cut. The fix (`live/assets/music/**/*.ogg`) went into the
+exe, but `package_zips.py`'s KEEP-FOREVER guard rightly refused to rewrite the FULL zips, so they
+carry the old `package.json`.
+
+The order that avoids it:
+1. electron-builder;
+2. `npx asar list` (no Ogg, FLAC, WAV or MP3);
+3. the receipt drafted;
+4. the ROADMAP's checks written;
+5. then, and only then, `package_zips.py`;
+6. the desktop smokes and the depot after it.
+
+## gentle.py in practice: refusals, small jobs, caps — It's Time To Get Catty! v2.55–v2.64 (`Rosebud Cat Blaster 2025-06-27`), 2026-10-29
+
+<!-- DPS:CATTY-V264:2026-10-29 -->
+The first full day under gentle, on a host where the user's own browser held 14 GB.
+
+- **A refusal is information, not an obstacle.** `test` and `ship` were refused at 4.5–4.8 GB free
+  (floors 3+2 and 4+2). Check that none of the RAM is yours (no orphaned headless Chrome/Electron), then
+  either run a genuinely small job under `--preset light` (a Python zip writer, a one-tab Chrome check:
+  peaks 0.04–0.74 GB) or ask the user. Never lower a floor to force electron-builder through; the user
+  closed browser tabs and `ship` then ran.
+- **The ship cap can be reached by the first Electron download alone** — see ELECTRON_DESKTOP §A 2025
+  Rosebud export's first exe (icon-tool OOM; fixed with a ready `.ico`; rebuild 1.49 GB).
+- **`--log <file>` is how to see a child GUI process's stdout** (Electron probe lines did not reach the
+  console). The ledger (`gentle.py ledger --last N`) shows measured peaks to pick presets from evidence.
+- **One heavy job at a time held:** zips, exe and probes ran in sequence; a second zip run waited for
+  the first instead of stacking.
+
+FILE ELECTRON_DESKTOP_PLAYBOOK.md (unique paragraphs; exact duplicate paragraphs already read in earlier files)
+# Electron Desktop Playbook — itch HTML → Steam-shaped desktop build
+
+## Mandatory directory naming: plain English ASCII only
+
+<!-- DIRECTORY_NAMES_ASCII_REQUIRED_20261020 -->
+Douglas has repeated this instruction (2026-10-20): **Do not create directories
+with partially kanji names. Every directory an agent creates or causes a tool
+to create in a DPS game workspace must have a descriptive plain-English ASCII
+name. This is a requirement, not a preference.**
+
+- No kanji, kana, hanzi, mixed Latin/non-Latin names, emoji, invisible Unicode,
+  encoding garbage, or opaque generated names. English words with ASCII digits,
+  spaces, hyphens, underscores and periods are allowed; meaningful version,
+  timestamp, seed or process-ID suffixes are allowed.
+- This includes scratch, cache, profile, probe, asset-output and build-staging
+  directories. An external tool creating the folder does not excuse it.
+- Set explicit output/profile paths before launching a tool. Electron/Chromium
+  probes must set both `userData` and `appData` to descriptive ASCII paths under
+  the temporary directory, creating them before `app.setPath`. Check the project
+  root for unexpected new directories after each probe; investigate the actual
+  creating process and correct its paths instead of accepting the byproduct.
+- When an existing mixed-script directory needs correction, first establish its
+  ownership, contents, references and whether a process is using it. Preserve
+  all contents, use a descriptive ASCII destination, and update affected
+  references. Never delete its contents or overwrite a destination or build.
+  Preserve fixed approved paths such as `_out/wonder`.
+
+**Audio.** `polyitch -opus` writes the bytes. The exe plays `.opus`
+(96 kbps, unpacked from the asar). Every itch zip plays the Vorbis `.ogg`
+of the same masters, music and SFX both. Do not invent an Opus path for
+itch. Unpack `**/*.opus`. Serve `.opus` as `audio/ogg`, because libopus writes an Ogg page. Negate the masters and the ogg under the played beds only after every master has both twins: the file list cannot say "omit the master when its sibling exists," and a partial bed is silence. The asar text does not contain unpacked audio, so the verify looks on disk for the opus and for the absence of the master and the ogg. Doctrine: `MUSIC_CONVERSION_PLAYBOOK` §polyitch -opus and §What the first pass taught.
+
+**Any DPS web game becomes a signed desktop app without changing the game.**
+
+© 2026 Douglas P. Stoothoff · **Philosophy: additive only.**
+The web build stays the guaranteed deliverable; the desktop build sits beside
+it, exactly as the dual-path law requires.
+
+**Landing pads — keep in sync:**
+`D:\DPS Phaser Projects\ELECTRON_DESKTOP_PLAYBOOK.md`
+`D:\DPS Unreal Engine Projects\ELECTRON_DESKTOP_PLAYBOOK.md`
+
+Related: `ELECTRON_CAPSTONE_FROM_JS_PLAYBOOK` (extant Phaser JS → Steam
+Electron; **use that** when walking an old title onto a depot)
+· `WEB_TO_UE5_MODERNIZATION_PLAYBOOK` · `NATIVE_WASM_3D_PLAYBOOK`
+· `MULTI_ENGINE_REMASTER_PLAYBOOK` · `SPLASH_AND_CREDITS_PLAYBOOK`
+· `AGENTIC_SESSION_HYGIENE_PLAYBOOK` (do not stack electron-builder with dual
+  zip packaging on a RAM-tight host — same freeze class)
+· `POLYGLOT_ITCH_PLAYBOOK` (polyitch — extra languages in the itch HTML zip)
+· `POLYASSET_PLAYBOOK` (polyasset — extra file formats in the itch HTML zip)
+· `STEAM_PROFESSIONALISM_UPSCALE_PLAYBOOK` (Steam wrap may blossom; itch zip stays lean)
+· `CONFORMING_TO_VALVE_PLAYBOOK` (depot is `win-unpacked/`, not the portable)
+
+> **Point Electron at the SAME `live/` folder itch already hosts, add a
+> forty-line main process, and `electron-builder` produces the Windows, macOS
+> and Linux artifacts Steam wants — with zero changes to the game.**
+
+If the port needs the game modified, the port is wrong.
+
+This is **floor 3** of the house architecture. Floor 1 is the itch HTML
+zip. Floor 2 is the UE5 project Douglas already makes, fed from the
+same authored source. Floor 3 is later, and it is not a third art
+pipeline. Doctrine: `POLYASSET_PLAYBOOK` §The three floors ·
+`WEB_TO_UE5_MODERNIZATION_PLAYBOOK`.
+
+### Polyasset + Electron
+
+`live/polyasset/` (house formats + PNG/WAV twins + JS glue) is already
+inside the folder Electron loads. Do **not**:
+
+- copy `live/polyasset/` into `desktop/`
+- run a second convert "for Steam"
+- strip house formats from the EXE "to save space" without asking
+  (KEEP-FOREVER / additive)
+
+Electron is Chromium, so `fetch()` of `.doi` / `.doa` / `.wasm` works
+under `file://`. The PNG/WAV twin still ships. Fail-soft is not
+revoked because the desktop build is luckier.
+
+`polyasset bridge` writes `docs/POLYASSET_ELECTRON.md` (or
+`desktop/POLYASSET_ELECTRON.md` if that folder already exists) as a
+reminder. It does not create `desktop/` for you. Build the wrapper
+when the user says Steam / EXE, from this playbook, not as a side
+effect of a format convert.
+
+## Installed toolchain
+
+```powershell
+mkdir C:\Users\<you>\dev\electron-dps
+cd C:\Users\<you>\dev\electron-dps
+npm init -y
+npm install --save-dev electron electron-builder
+```
+
+Verified 2026-08-01: **electron 43.2.0**, **electron-builder 26.15.3**.
+
+Keep one shared install and copy the two files below per game, or install
+per-project — either works. The shared install is faster; a per-project
+`devDependency` is what a Steam build server will want.
+
+## The two files
+
+### `desktop/main.js`
+
+```js
+const { app, BrowserWindow, Menu } = require('electron');
+const path = require('path');
+
+// the game folder is the one itch already hosts, untouched
+const LIVE = path.join(__dirname, '..', 'live');
+
+function createWindow () {
+  const win = new BrowserWindow({
+    width: 1280,
+    height: 720,
+    backgroundColor: '#05070d',
+    autoHideMenuBar: true,
+    webPreferences: {
+      // the game is local and trusted; it needs no Node and must not have it
+      nodeIntegration: false,
+      contextIsolation: true,
+      sandbox: true,
+      backgroundThrottling: false   // a racer must not be throttled unfocused
+    }
+  });
+  Menu.setApplicationMenu(null);
+  win.loadFile(path.join(LIVE, 'index.html'));
+
+  // F11 fullscreen, F12 devtools — what everyone expects
+  win.webContents.on('before-input-event', (e, input) => {
+    if (input.type !== 'keyDown') return;
+    if (input.key === 'F11') win.setFullScreen(!win.isFullScreen());
+    if (input.key === 'F12') win.webContents.toggleDevTools();
+  });
+}
+
+app.whenReady().then(createWindow);
+app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
+app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
+```
+
+### `package.json` (build section)
+
+```json
+{
+  "name": "glacier-aid-call",
+  "version": "0.78.0",
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "build": {
+    "appId": "com.stoothoff.glacieraidcall",
+    "productName": "Glacier Aid Call",
+    "files": ["desktop/**", "live/**"],
+    "win": { "target": ["nsis", "zip"] },
+    "mac": { "target": ["dmg", "zip"], "category": "public.app-category.games" },
+    "linux": { "target": ["AppImage", "tar.gz"], "category": "Game" }
+  }
+}
+```
+
+`npm start` runs it. `npm run dist` produces the installers.
+
+## Why this is nearly free for DPS games
+
+Every rule the itch ship already follows is exactly what Electron needs:
+
+| itch rule | Why Electron benefits |
+|---|---|
+| No CDN — vendor Three.js, fonts, everything | Electron has no network guarantee either. Already solved. |
+| Relative, forward-slash, case-stable paths | `file://` is stricter than a web server. Already solved. |
+| `index.html` boots with no server | Electron loads a file URL. Already solved. |
+| WASM fetched relative | Works under `file://` in Electron because it is Chromium, not a bare browser. **This is a genuine upgrade over itch** — the JS twin fallback stops being needed. |
+| localStorage high scores | Persists per-app automatically. |
+
+**The one real gotcha:** a bare browser opening `file://index.html` cannot
+`fetch()` the `.wasm`, which is why the DPS kernel pattern always ships a JS
+twin. Electron *can*, so the desktop build runs the compiled kernel always.
+Verify with the kernel's source readout on the boot screen — it should say
+WASM, not TWIN.
+
+## Steam
+
+**Full rule:** `CONFORMING_TO_VALVE_PLAYBOOK` (Hidden Warmth v0.11).
+
+1. **Depot = the unpacked build**, not the installer. `electron-builder`'s
+   `--dir` / `npm run dist:steam` output (`win-unpacked/`) is what you upload.
+   The portable exe is the jam/itch download only.
+2. **Saves are files** under `%APPDATA%\<Product>\saves` so Steam Auto-Cloud
+   can sync them. `localStorage` is the web fallback, not a Cloud path.
+3. **Do not ship `steam_appid.txt` = 480** (SpaceWar). No Steamworks SDK
+   until a real AppID exists. Overlay still usually works; achievements wait.
+4. **Controller:** Standard Gamepad must reach every verb; glyphs follow
+   last input. Upload `steam/input/actions.vdf` as the default config.
+5. **Capsules:** title + art only. Library hero has no words.
+   https://partner.steamgames.com/doc/store/assets/rules
+6. **Size:** Electron is ~180 MB before your assets. **Itch Kind=HTML
+   ceilings (1,000 files / 500 MB / 200 MB per file) do not apply to
+   the Steam depot.** SteamPipe has no those caps; Valve's advice is
+   pack-file size and not 100k tiny files. Keep `-itch.zip` lean;
+   let the Electron payload grow. Full split:
+   `ELECTRON_CAPSTONE_FROM_JS_PLAYBOOK` §Itch ceilings fall away.
+7. **Credits** stay the short dry splash. Do not write a second Steam essay
+   on glass. (`SPLASH_AND_CREDITS_PLAYBOOK`)
+8. **Crash-safe Windows** (Hidden Warmth v0.21): boot bar on first paint,
+   taskbar progress, atomic fsync + `.bak` saves, flush on quit, SAVED
+   heartbeat on the HUD. Web may keep a lighter overlay. Same `live/`
+   tree; branch on `window.hwDesktop`. Full rule below.
+9. **Valve-conformity** (store review, trailer, ≥5 gameplay shots, AI
+   survey, Coming Soon, Machine Verified) is not this playbook. It is
+   `CONFORMING_TO_VALVE_PLAYBOOK` v1.2. Electron wraps `live/`; Valve
+   accepts the wrap only if that playbook's sequence is followed.
+
+## Crash-safe Windows / Steam / Electron
+
+A web tab can sit on `localStorage` and a spinner. A Windows exe that
+paints black for ten seconds looks like a hung process — Steam/Deck
+reviewers and paying players treat that as a crash. **Emphasis is on
+the desktop path.** The game stays one `live/` folder.
+
+1. **Boot progress on first paint.** `#boot-overlay` in `index.html` is
+   in the HTML before the module loads. `window.hwBoot.set(pct, msg)`
+   drives the bar. Electron `show: false` until `ready-to-show`. Desktop
+   also drives the Windows taskbar: `win.setProgressBar` via
+   `hwDesktop.progress`.
+2. **Atomic disk saves.** Write `.tmp`, `fsync`, rotate the previous
+   file to `.bak`, rename. Load tries main then `.bak`. Path remains
+   `%APPDATA%\<Product>\saves` so Steam Auto-Cloud still works.
+3. **Flush on quit.** `before-quit` sends `hw-flush`; the renderer
+   persists the run and acks `hw-flushed`. Timeout 1.5s so a hung
+   renderer cannot trap the process.
+4. **Heartbeat on glass.** HUD shows `SAVED` / `saved Ns ago` on
+   desktop so a later crash does not look like the last descent vanished.
+   Persist on drop, room enter, wake, pause, every 6s, and when the
+   window hides.
+5. **Web stays light.** Same overlay, no taskbar, `localStorage` is
+   the fallback. Do not fork the game.
+
+## Anti-patterns
+
+1. **Copying `live/` into `desktop/`.** Point at the one folder. Two copies
+   drift, and the drift is always discovered at ship time. Same rule for
+   `live/polyasset/` — do not fork the twins.
+2. **`nodeIntegration: true`.** The game does not need Node, and enabling it
+   turns any injected string into arbitrary code. Keep the sandbox.
+3. **Letting Chromium throttle the background.** `backgroundThrottling: false`
+   or an unfocused racer runs at 1 fps and the physics clamps eat it.
+4. **Shipping the installer as the Steam depot.** Steam installs; your NSIS
+   should not.
+5. **Forking the game for desktop.** If a feature needs to differ, branch on a
+   runtime flag inside the one codebase.
+6. **Silent boot on Windows.** A black window for seconds *is* a crash as
+   far as the player is concerned. First paint must be a progress bar.
+
+## Checklist
+
+- [ ] `npm start` boots the game from `live/` unmodified
+- [ ] Kernel readout says **WASM** (not TWIN) — the `file://` upgrade works
+- [ ] F11 fullscreen, window is 16:9 and resizable
+- [ ] `npm run dist` produces win/mac/linux artifacts
+- [ ] The itch HTML zip still ships and still verifies — **additive**
+- [ ] Credits page identical across both paths
+- [ ] Boot overlay visible on first paint; Windows taskbar progress on desktop
+- [ ] Saves are atomic (`.tmp` + fsync + `.bak`); HUD shows last-saved
+- [ ] Quit flushes the run before the process dies
+
+- **2026-08-01 (Glacier Aid Call):** Installed electron 43.2.0 and
+  electron-builder 26.15.3. The port genuinely required nothing from the game —
+  every constraint the itch ship already met (vendored deps, relative paths, no
+  server) is precisely what Electron wants. The one meaningful difference is
+  that `fetch()` on a local `.wasm` works, so the desktop build runs compiled C
+  where the bare-browser build may fall back to the twin.
+- **2026-09-09 (Hidden Warmth v0.21):** Windows/Steam/Electron gets crash-safe
+  emphasis the web path does not need as badly. Boot bar on first paint,
+  taskbar `setProgressBar`, atomic fsync + `.bak`, quit flush, SAVED
+  heartbeat. Same `live/` tree; `window.hwDesktop` is the branch. A black
+  window is a crash as far as a Windows player is concerned.
+- **2026-09-09:** Valve-conformity (review sequence, trailer, gameplay
+  shots, AI survey, Machine Verified) lives in
+  `CONFORMING_TO_VALVE_PLAYBOOK` v1.2. This playbook wraps `live/`;
+  that one is what Valve accepts.
+- **2026-09-09 (Hidden Warmth v0.26–v0.30 — facts the 40-line template
+  does not contain).** Copying `desktop/main.js` from this playbook's
+  original sample will ship a **wrong** Windows build for any cabinet
+  with a music HUD or named files. The live Hidden Warmth wrap is the
+  reference, not the sample:
+  - Window **1280×800** (`minHeight` 540), not 720 — `#music-hud` is 44px.
+  - `preload.js` + `contextIsolation` + `sandbox` + `hwDesktop` IPC.
+    Save/load/flush/progress are **Promises**. Flip UI `state` before
+    `await` or the next key is lost.
+  - Filename sanitiser `[^a-z0-9._-]` → `_`. Named journeys:
+    `journeys.json` + `journey-<safe>.json` beside `run.json`. Collision
+    and a fourth slot are refused. `run.json` is crash insurance, not
+    title-J continue.
+  - Single-instance lock. `show: false` until `ready-to-show`. F12 only
+    when `!app.isPackaged`. F11 fullscreen stays.
+  - HUD buttons `tabindex="-1"`. Capture-phase Space on menus. Music
+    `getState()` returns `PAUSED` during pause-elevate naming or the
+    bed restarts.
+  - **Music-weight:** ~125 MB itch zip. `npm run dist` is a RAM event.
+    After v0.26 the portable / `win-unpacked/` **lag** `live/` on
+    purpose. Dual zips are the ship. Rebuild the wrap in a **named**
+    sitting, alone, and KEEP-FOREVER copy the exe beside old ones.
+  - PowerShell: no `python -c` f-strings, no `&&`. Temp script or `;`.
+  - Agent accents (Freebuff writes the plan and misses the file;
+    Claude Code ships itch-only and stacks dist+zip): 
+    `TANDEM_WINDOWS_BUILD_UE5_PLAYBOOK` v1.1 §Agent accents.
+- **2026-09-09 (Music System vs the exe):** The catalogue player must
+  spawn as the **only** music graph in Electron. Web JS needs a click
+  and often runs a synth bed under HTMLAudio. The exe: autoplay-policy
+  before ready; unpack mp3 from asar; skip `startBed` when
+  `WarmthMusic` exists; `openExternal` for service links (no second
+  Chromium audio); Media Session; halt on quit. Capstone
+  `ELECTRON_CAPSTONE_FROM_JS_PLAYBOOK` §Music System. Hidden Warmth
+  v0.31.
+
+*Append a dated field note when you improve the process. Do not rewrite
+history.*
+
+## Reference photographs → 3D geometry
+
+If you are handed a folder of reference JPEGs, read
+**`JPEG_TO_3D_PLAYBOOK.md`** before modelling anything from them.
+
+Three things in it save the most time:
+
+1. **Claude can read images directly.** Do not build a relay or a
+   describe-it-to-me workaround; hand over the JPEG.
+2. **Look at the picture before modelling, not after.** A verbal description
+   produced a "backward 4" utility pole that was wrong in three ways at once;
+   one glance at the photograph found all three.
+3. **Capture observations as PARAMETERS of an existing builder**, never as a
+   baked mesh. One photograph upgraded ten pole designs that way.
+
+And write the harness assertion in the same sitting as the fix — on this
+project that immediately caught four further defects in code written minutes
+earlier.
+
+- **2026-08-12 — go-polyglot standing rules (Rider of the Nine Planes).**
+  Douglas: every "go polyglot" / "fully showcase the languages" ask is
+  additive. Each language does a real job (not a decorative add). JS twin
+  for every export. Do not break an existing kernel ABI. If polyitch
+  breaks the page, fix the tool. HOW THIS WAS MADE (last in the deck) may
+  name languages by job; title/story stay in-fiction. Full doctrine:
+  `POLYGLOT_ITCH_PLAYBOOK.md` §Standing rules.

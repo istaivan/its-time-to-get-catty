@@ -1,0 +1,43 @@
+Y8 SDK STEPS
+It's Time To Get Catty! v5.28
+Douglas P. Stoothoff — 2026-10-31
+
+This is the local v5.28 release package. Nothing has been uploaded to Y8 by
+this session. Use your existing game entry on Y8 Developer Studio.
+
+1. Open the portal and confirm SDK IDs
+   Sign in at https://developer.y8.com/ and open the existing
+   It's Time To Get Catty! project. In SDK Initialization, confirm the issued
+   IDs match live/catty-y8-ids.js:
+     appId: 6ae41e8d10ebf5837d800a2f
+     gameId: 290301
+   Keep live/catty-y8-ids.js in every build.
+
+2. Upload the NP ZIP
+   Upload catblaster-v5_28-NP-itch.zip (index.html at archive root).
+   Do not upload catblaster-v5_28-itch.zip, FULL.zip, or ARCHIVE_FULL.zip to Y8.
+   NP sets noPromo:true and noTestControls:true in catty-build.js and loads:
+     https://cdn.y8.com/minimal-sdk/2-0/y8.min.js
+   NP hides streaming URL buttons and disables author test keys
+   (W/S/H/F/O/D/B/L/R/I/F7/F9/F10). Player keys C (Option formation), Space, X,
+   Shift, P, V, M, ESC, ? remain. Keyboard A still opens the achievements gallery.
+   Capsule D raises Option Defense (hardening) tiers 1–8 (hull table now 32→104).
+
+3. Leaderboards and 22 Achievements
+   Leaderboard table names:
+     - arcade       (higher score wins)
+     - boss-attack  (higher score wins)
+
+   Configure all 22 achievements in the Y8 Achievements tab using the 256 x 256
+   PNGs in root "Achievement Icons/" (title, difficulty, description, id, icon).
+   Counts for portal entry: 7 Easy, 9 Medium, 6 Hard.
+   Paste each portal-issued achievementKey into live/catty-y8-ids.js later.
+   Do not invent keys. Achievement thresholds were not retuned for v5.28
+   enemy-count ×10 (wave gates slow organically).
+
+4. Media
+   Upload Catty_Gameplay v5.28 - Y8 1280 x 720.mp4 (<50 MB) and the Catty_v5.28_*
+   screenshots/promos produced by tools/ship_release.py.
+
+5. Publish
+   Save, submit for review, keep prior builds on the portal as history.

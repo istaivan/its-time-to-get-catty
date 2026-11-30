@@ -1,0 +1,137 @@
+Y8 SDK STEPS - It's Time To Get Catty! v4.40
+For the Y8 developer admin at
+https://www.y8.com/admin/games/255979/edit
+
+Rule first: do not upload any sync or save until you say ship. The build below is local. Nothing here has been put on the Y8 site.
+
+What the reviewer sees this time
+---------------------------------
+A vertical scrolling shooter flown over real countryside: overhead photographs of
+Earth from above - fields, deltas, canyon country, fjords, a volcano shore - with a
+river that actually meanders like one in an aerial photograph, tributaries joining
+it, oxbow lakes by its tight bends, and a road that bends with the land and crosses
+the river on plank bridges. Truck convoys drive that road in both directions and
+turn with its curves; boats sail the river, patrol reaches of it, ride at anchor;
+a ram works its way toward you. Ground works sit in the land the way ground targets
+have since Xevious and Slap Fight: nests and batteries locked to the scroll, pop-up
+lids and bunkers that only fire while open, a digger that travels underground. In
+the air, twenty-six kinds of approach now, flown in fourteen formations, some
+gunners doubling their shots, snipers shooting straight, rammers with no gun at
+all, carriers that spill light craft, and leaders whose flights scatter when they
+fall. Clouds pass over the top of the planes, near layer fastest, with their
+shadows down on the fields - the combat is the filling of the sandwich. Civilians
+below walk between real places and stop to wave. Later sectors stop being Earth on
+purpose: the palette goes alien, the geometry goes straight where nothing natural
+runs straight, and the run ends in space. You clear each sector's stated targets,
+then the dog ship arrives. Hits take hull, shown in green; ground kills drop bells;
+spending bells binds fresh hull; you never lose a life to one hit. The title screen
+itself now flies over the same countryside, sector by sector. Everything from
+earlier versions is still aboard: 106 sectors, the milk run, the gun shop, the
+song table on non-portal builds only.
+
+Gameplay video
+--------------
+Do NOT upload the v2.99 takes for this version - the whole ground has changed.
+Record first:
+  $env:SMOKE='1'; node tools/record_y8_take.mjs   (2 s pixel check)
+  node tools/record_y8_take.mjs                   (full take, then both encodes)
+It writes, in the tree root:
+  "Catty_Gameplay v4.40 - Y8 1280 x 720.mp4"   (16:9)
+  "Catty_Gameplay v4.40 - Y8 960 x 720.mp4"    (4:3)
+H.264 High Profile + AAC; Y8's codec trap is MPEG-4 Part 2, and H.264 is not
+MPEG-4 Part 2. Retake the screenshots from the NP build at the same time; the old
+ones show the retired tiled ground.
+
+Build
+-----
+Upload package:
+
+Catty_Unzipped = extract of catblaster-v4_40-NP-itch.zip
+
+Pack:
+python tools\package_catblaster_zips.py
+
+This writes:
+
+- catblaster-v4_40-itch.zip - itch, local, and desktop build (promo ON)
+- catblaster-v4_40-NP-itch.zip - this portal build (Y8/Yandex-ready, no promo)
+- catblaster-v4_40_FULL.zip - source pack
+- catblaster-v4_40_ARCHIVE_FULL.zip - catch-all archive
+
+Layout the portal sees, and where it goes:
+
+Catty_Unzipped/index.html
+Catty_Unzipped/main.js
+Catty_Unzipped/catty-*.js
+Catty_Unzipped/CatTheater.js
+Catty_Unzipped/vendor/rosebud/phaser.min.js
+Catty_Unzipped/assets/
+
+Two differences from the itch zip, both spelled by the packager. They are the NP
+("no promo"; the name comes from v2.66) differences from the other builds:
+
+1. catty-build.js reads noPromo: true and noTestControls: true. Y8 allows no
+external links, so the pasted link bar and the four Copy buttons (Spotify,
+SoundCloud, Apple, Tidal) never draw, and the song's credit keeps its slot and
+stays blank. The Paid Ads question on the edit page stays No. This is the same
+difference the v4.10 NP build had, byte for byte the same spelling.
+2. The SDK tag is baked into index.html between the title and style tags:
+
+<script src="https://cdn.y8.com/minimal-sdk/2-0/y8.min.js" async></script>
+
+If you ever pack the portal zip by hand, that tag is the step to do by hand too.
+
+SDK details
+-----------
+The issued credentials in catty-y8-ids.js are appId 6ae41e8d10ebf5837d800a2f and
+gameId 290301, with leaderboards arcade and boss-attack; achievement keys stay
+empty until the Achievements tab shows each key. They ship in every zip. The packager refuses to write a zip if the Y8 ids file is blank
+or reads like a 12-hex-digit timestamp rather than a 32-character channel id.
+
+Unless the grading has changed since the v2.62 pass, the SDK driven from the
+button row is all a single-player game needs; the next tier is GameChannels.
+
+Config (fields on the Y8 edit page, for the NP build; the itch row keeps its own
+itch.io copy)
+--------------
+- Game Name: It's Time To Get Catty!
+- Slug: it-s-time-to-get-catty
+- Description: It's Time To Get Catty! is a fast vertical scrolling shooter over true countryside: 106 sectors of fields, deltas, canyons and coasts photographed from above, with meandering rivers, bending roads, bridges, convoys, boats, and weather overhead. Shoot the dog and mouse craft, knock out ground and sea targets to win bells, spend bells on fresh hull, and beat the boss dog ship at the end of the sector. Original tunes by Douglas P. Stoothoff play as you go; now with the milk run, fresh hull instead of one-hit deaths, and new enemy types. Needs a keyboard or a touch screen.
+  (575 characters, well under the limit.)
+- Instructions: (do not delete the HTML in this box)
+  Move with the arrow keys or WASD. Fire with Space. Homing shots with Shift; if a flare post is burning they will go for it first. Clear each sector's stated targets, then beat the boss. B is the brave despatch: 200 bells for a full hull. G opens the gun shop (1 to 6 buy). P pauses, M mutes. Touch: drag to fly; the on-screen hand buttons and round screen buttons do the rest. Hits take hull (the green row), not a life.
+- Game Engine: HTML5 (assume no change)
+- Mobile Ready: Yes (assume no change)
+- Screen Orientation: Portrait or Landscape (assume no change)
+- Game Dimensions: 800 x 600, shown on the edit page as 800 X 600 with no spaces. Y8 asks for the iframe size and permits at most 800. The canvas is fixed 800 x 600.
+- FPS: 60
+- Show on new Y8?: Yes
+- Paid Ads: No, same as before. The NP build carries no promo links and no network requests of its own.
+
+Media
+-----
+Use the fresh v4.40 takes recorded above, and screenshots retaken from the NP
+build (no Copy buttons on the glass). Suggested set: the title over Dust Prairie,
+a bridge crossing with a convoy on the road, the lava river on Volcanic Rim, and
+one deep alien sector so the reviewer sees the range.
+
+Cover image and icon: no change from the last submission unless the art changed.
+
+Verification
+------------
+Do the checklist in _playbooks/Y8_COMPLIANCE_PLAYBOOK.md:
+
+- In a private window, the title moves on its own. Check the title, character, enemy, and background images, with the species and wave banners.
+- Instructions are on the first screen, clickable. Enter is shown as the start key.
+- With Enter off the first screen, Orca gives no error. Movement, jump, Pause, and Mute keys are listed. Restart and health show on screen. Biru gets no error. Instructions vanish when play starts.
+- Press P during play. Sounds play on hit events.
+- The frame rate is not slow.
+- Y8 logo and company link are not of the shelf version. Y8 ads appear in game for the player's region. Y8 scores, achievements, and ads appear.
+- An ad will show after 5 seconds of play or after a player clicks to start the game, whichever comes first. The ad break has the player's attention. There are no bugs in the game flow after ad completion or after an error or unfilled error event. There is no unfair budget loss after closing the rewarded ad.
+- The NP build carries no promo links and contains no Google Play links, no competitor URLs, no "more games" buttons, and no playable logos.
+- The game is easy to finish within 10 to 20 minutes, ends with a clear end screen or final result, and shows a score, results, or achievement screen at game end.
+- The chain-partner line (rafaelmarqueslima@yahoo, "webmaster" Adem) is gone by now; anything that is left is inert text. It is not channelful dot slash.
+- Attract names every ground job the code can spawn: the Ground works page lists all of them, including the six new ones, and none of them is a placeholder.
+- Look at the ground while flying a whole sector: no repeated tile, no cut line where the countryside joins, road and river both bending, at least one bridge.
+- Look up: clouds cross over your own craft, and their shadows cross the fields underneath it.
+- Watch a convoy for ten seconds: it stays on the road and turns with it. Watch a boat: it stays on the river. Watch a civilian: they walk somewhere, stop, then walk somewhere else.

@@ -1,0 +1,65 @@
+Y8 SDK STEPS
+It's Time To Get Catty! v5.26
+Douglas P. Stoothoff — 2026-10-31
+
+This is the local v5.26 release package. Nothing has been uploaded to Y8 by
+this session. Use your existing game entry on Y8 Developer Studio.
+
+1. Open the portal and confirm SDK IDs
+   Sign in at https://developer.y8.com/ and open the existing
+   It's Time To Get Catty! project. In SDK Initialization, confirm the issued
+   IDs match live/catty-y8-ids.js:
+     appId: 6ae41e8d10ebf5837d800a2f
+     gameId: 290301
+   Keep live/catty-y8-ids.js in every build.
+
+2. Upload the NP ZIP
+   Upload catblaster-v5_26-NP-itch.zip (index.html at archive root).
+   Do not upload catblaster-v5_26-itch.zip, FULL.zip, or ARCHIVE_FULL.zip to Y8.
+   NP sets noPromo:true and noTestControls:true in catty-build.js and loads:
+     https://cdn.y8.com/minimal-sdk/2-0/y8.min.js
+   NP hides streaming URL buttons and disables author test keys
+   (W/S/H/F/O/B/L/R/I/F7/F9/F10). Player keys C (Option formation), Space, X,
+   Shift, P, V, M, ESC, ? remain.
+
+3. Leaderboards and 22 Achievements
+   Leaderboard table names:
+     - arcade       (higher score wins)
+     - boss-attack  (higher score wins)
+
+   Configure all 22 achievements in the Y8 Achievements tab using the 256 x 256
+   PNGs in root "Achievement Icons/" (title, difficulty, description, id, icon):
+
+   01. First Clear           [id: firstClear]     Hard
+   02. Catty Mastery         [id: mastery]        Medium
+   03. Eighth Sector         [id: wave8]          Medium
+   04. First Sortie          [id: firstSortie]    Easy
+   05. Ground Crew           [id: groundCrew]     Easy
+   06. Bell Ringer           [id: bellRinger]     Easy
+   07. Field Medic           [id: fieldMedic]     Easy
+   08. Cloud Companion       [id: strayFriend]    Easy
+   09. Golden Chime          [id: sevenBells]     Medium
+   10. Milk Convoy           [id: milkConvoy]     Medium
+   11. Overclocked           [id: tierEight]      Medium
+   12. Four of a Kind        [id: fullArsenal]    Medium
+   13. Three-Minute Menace   [id: bossRush]       Hard
+   14. Pristine Passage      [id: untouchable]    Hard
+   15. Nine Lives Intact     [id: nineLives]      Hard
+   16. Wingcat Escort        [id: firstOption]    Easy
+   17. Mixed Litter          [id: breedFive]      Medium
+   18. Full Litter           [id: optionEight]    Hard
+   19. Secret Codicil        [id: secretCodicil]  Medium
+   20. Arsenal Connoisseur   [id: arsenalShift]   Easy
+   21. Missile Screen        [id: missileScreen]  Medium
+   22. Five of a Kind        [id: fiveOfAKind]    Hard
+
+   Counts for portal entry: 7 Easy, 9 Medium, 6 Hard.
+   Paste each portal-issued achievementKey into live/catty-y8-ids.js later.
+
+4. Media
+   Upload Catty_Gameplay v5.26 - Y8 1280 x 720.mp4 (<50 MB) and the Catty_v5.26_*
+   screenshots/promos produced by tools/ship_release.py.
+
+5. Guest play must never hard-fail
+   A blocked or missing SDK must still allow guest Arcade / Boss Attack play.
+   Ads only in player-selected breaks (NP).

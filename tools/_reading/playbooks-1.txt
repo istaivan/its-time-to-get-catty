@@ -1,0 +1,584 @@
+
+
+- **2026-08-15 — need vs brag.** A need run is not a brag run. Brag
+  picks costumes off the shelf. Need may **invent** a file format —
+  tokenization or another compression trick — drawn from stale or
+  current internet (a data-scientist post or preprint examining
+  something just found) or from a rare niche advantage of a strange
+  existing format. Need is the sitting; better is the file verdict
+  after. `--why need` is the next tool sitting (v1.16); until it
+  ships, the agent researches by hand, writes spec + Python + JS +
+  twin, and names the motive. Do not invent a format to have invented
+  one. Full doctrine: `POLYASSET_PLAYBOOK` §Need vs brag.
+
+## Windows / Electron on this host (Hidden Warmth v0.26–v0.30)
+
+Same freeze class as Glacier, with new measurements.
+
+| About to run… | Gate |
+|---|---|
+| `python tools/package_zips.py` on a ~125 MB music tree | **Alone.** Wait. Do not `npm run dist` "while it zips." |
+| `npm run dist` / `dist:steam` | **Alone**, after zips, only when a jam exe or Steam depot must match `live/`. Music-weight lag of the portable is **named**, not a defect. |
+| UBT `Build.bat … -NoUBA -MaxParallelActions=2` | Alone. Installed Engine: never `TargetBuildEnvironment.Unique`. |
+| `python -c "…f-string…"` in PowerShell | **Forbidden.** Temp `.py`. This shell has no `&&`, no `grep`. |
+
+**Grok weekly limit → Freebuff or Claude Code.** Accents live in
+`TANDEM_WINDOWS_BUILD_UE5_PLAYBOOK` v1.1 §Agent accents. Short form:
+
+- **Freebuff:** disk truth (highest dual zips ↔ VERSION) before chat;
+  write the file before the plan; one Windows artifact per sitting;
+  PowerShell is not bash; if cut off, ROADMAP is the handoff.
+- **Claude Code:** itch **and** FULL; KEEP-FOREVER refuse overwrite;
+  package ALONE; do not rebuild the portable as a courtesy after a
+  UI patch; do not Unique; do not open the Unreal editor.
+
+Hidden Warmth 2026-09-09: `VERSION` 0.30, both zips on disk, portable
+lags v0.26 music. `HANDOFF_v0_30.md` in that tree.
+
+## FIELD NOTE — POWERSHELL AND NATIVE TOOLS (2026-09-09, Hidden Warmth v0.42)
+
+Driving polyitch and polyasset from a PowerShell 5.1 harness. Four traps, one
+of which cost a sitting.
+
+| Trap | What it looks like | Do this instead |
+|---|---|---|
+| `& native.exe 2>&1` | every stderr line becomes a `NativeCommandError`; the call reports failure on **exit 0** | `cmd /c "tool args > log.txt 2>&1"`, then read the log |
+| `Start-Process -ArgumentList '-File','D:\Path With Spaces\x.ps1'` | `Processing -File 'D:\DPS' failed because the file does not have a '.ps1' extension` | put a thin wrapper `.ps1` on a space-free path, or quote the whole thing inside one `cmd /c` string |
+| a "warm-up" call to a launcher with no arguments | the background job never returns and its log stays empty | never warm up a CLI; call it once, with its arguments |
+| `python -c "…f-string…"` | quoting dies | temp `.py`, always (already doctrine; still true) |
+
+The first row is the expensive one: an exit-0 build looked like a failure, and
+the retry that followed hung the job. Redirect through `cmd`, read the log,
+and judge the tool by what it wrote.
+
+## ORDER OF OPERATIONS WHEN A SITTING TOUCHES BOTH TOOLS AND THE WRAP
+
+**polyitch → polyasset → zips → dist. Each alone.**
+
+- **polyitch first**: languages are cheap and the file count is stable, so
+  polyasset can size its mode against real headroom
+  (`POLYASSET_PLAYBOOK` §Two tools, one file budget).
+- **the wrap last**: `polyitch build --graft` rewrites `live/index.html`, and
+  the Electron exe loads that file. Build the exe before the graft and the
+  download ships a different page than the web build — invisible, because both
+  still play.
+- **verify the exe after**: grep the asar for the version and a marker of the
+  sitting's work. `TANDEM_WINDOWS_BUILD_UE5_PLAYBOOK` v1.2 §The exe must be
+  proved to carry this tree.
+
+## WHEN THE PLAYER SAYS IT THREE TIMES, GO STAND WHERE THEY ARE STANDING
+
+Hidden Warmth had a green navigability verifier and a player who reported
+being stuck on the first screen three separate times. The verifier was
+correct — it proved the door *graph*. The rider could not physically cross a
+chamber edge, because collision clamped him inside the room and the graph knew
+nothing about collision.
+
+> **A model of the world is not the world.** A verifier that checks a
+> description needs a sibling that walks a body through the real code. And a
+> repeated report outranks a green check every time.
+
+Full pattern, with the pairs worth building:
+`TANDEM_WINDOWS_BUILD_UE5_PLAYBOOK` v1.2 §A door graph passing is not a body
+walking.
+
+## FIELD NOTE — A PATCH SCRIPT THAT ABORTS HAS APPLIED NOTHING (2026-09-10)
+
+Driving edits through Python patch scripts that assert on an anchor, then
+`write_text` once at the end, is a good pattern with one failure mode worth
+naming: **when an anchor misses, the script raises before the write, so NONE
+of its edits landed — including the ones that matched.**
+
+That is the safe behaviour and it is the reason to keep the write at the end.
+The trap is the reader's, not the script's: the console shows several edits
+"succeeding" before the traceback, and it is very easy to believe the file is
+half-patched and start repairing damage that does not exist.
+
+> **On a failed patch script, re-run the whole script with the anchor fixed.
+> Do not hand-patch the "missing" half.** And before assuming a change landed,
+> grep for it — three times this sitting a change was believed applied and had
+> not been.
+
+Two anchor classes that go stale most often, both from earlier edits in the
+same session:
+
+- a line another patch already rewrote (`this.score +=` had become
+  `this.addScore(` an hour earlier)
+- a line whose non-ASCII characters were written as `\uXXXX` escapes in the
+  patch but exist as real characters in the file
+
+For the second: match on the real character, or match a neighbouring
+ASCII-only line instead.
+
+## FIELD NOTE — AFTER A TOOL RUN, CHECK WHAT THE TOOL UNDID (2026-09-10, Hidden Warmth v0.80)
+
+Twice in one sitting, in two different tools, a routine command silently
+removed working code:
+
+| Command | What it rewrote | What broke | How it looked |
+|---|---|---|---|
+| `polyitch build --languages python` | `polyitch_glue.js`, for python only | eight compiled backends referenced by nothing | the game played, in JS twins |
+| `polyasset convert --graft` | `polyasset_glue.js`, from the tool's template | a `field()` the game depended on | the visor kept printing numbers, from a fallback formula |
+
+Neither produced an error, a warning, or a visible symptom. Both were found by
+accident — one because a smoke test printed `PG.who()`, one because a smoke
+test printed the geotherm's status.
+
+### The rules
+
+1. **A generated file cannot hold a local fix.** If you edited something under
+   `live/polyitch/` or `live/polyasset/` that the tool writes, that edit has a
+   half-life of one tool run. Put it in the tool's template and re-graft.
+2. **A narrowing flag can widen a deletion.** `--languages X` scopes the
+   *build* and does not scope the *glue rewrite*.
+3. **Diff or gate what a tool is allowed to remove.** Both cases are now gated:
+   every `pkg-*` must be named by the glue or by the game's own loader, and the
+   grafted polyasset glue must still expose `field()`.
+4. **After any tool run, boot the thing and ask it what answered.** Not the
+   file listing — a real boot, reporting which implementation answered. A
+   headless Electron smoke script that prints `PG.who()`, the geotherm status,
+   the heavy-tier count and any console errors is ~60 lines and caught both of
+   these in one run.
+
+### The shape behind all of it
+
+The **twin doctrine is what makes these failures silent.** A missing wasm, a
+missing decoder, a missing house file: the fallback is correct, so the game
+plays, so nothing complains. That is exactly the property you wanted, and it
+is exactly why a graft needs *reporting* — `PG.who()`, `houseArt`,
+`geothermStat()` — as a first-class feature rather than a debug aid. **Design
+for silence, then instrument the silence.**
+
+## FIELD NOTE — THE PLAYER SEES SPRITES, NOT ROWS (2026-09-10, Hidden Warmth v0.80)
+
+Mid-sitting, the player said: *"on the first map they only really see the
+grubs — where are the other varied enemies?"*
+
+Every gate said the crust was varied: sixteen creatures, sixteen behaviours,
+sixteen pooled, five in the first world's pool. All true. **Sixteen creatures
+shared two sprite files**, so four of the first world's five drew as the grub.
+The player was not describing the roster. They were describing the screen.
+
+And the second message, thirty seconds later: *"also enemies shouldn't just
+look like a box with 2 question marks"* — followed by *"unless that was a
+special fog of war in which case I guess it's ok"*. It **was** a deliberate
+mechanic: an unmatched creature is withheld until the visor takes its
+signature. The player worked that out unaided and still had to ask, which
+means the presentation had failed even though the design had not.
+
+1. **Count what renders, not what exists.** A content gate that counts rows in
+   a table will never catch a roster with two pictures. Assert that the number
+   of distinct asset paths equals the number of entries.
+2. **An intentionally-withheld thing must look withheld, not absent.** The fix
+   was to draw the creature's real silhouette in the scanner's colour with a
+   sweep band, a dashed frame and a label — you can count its legs and still
+   not have a name for it. Nothing about the *mechanic* changed.
+3. **A withheld state must have an exit the player will actually find.** If the
+   only way out is a key they have not discovered, the fog is permanent and
+   reads as a bug. Being hit by a creature now takes its signature, the same
+   way killing one already did.
+4. **Take the second message as seriously as the first.** "Unless that was a
+   special fog of war in which case I guess it's ok" is a player talking
+   themselves out of a real report. It is still a real report.
+
+See `POLYASSET_PLAYBOOK` §TWO PICTURES FOR SIXTEEN BEHAVIOURS for the
+silhouette rule this produced.
+
+## FIELD NOTE — THE ARCHIVE YOU HAVE NEVER RESTORED FROM (2026-09-10)
+
+KEEP-FOREVER earned itself in one command this sitting: a glue regenerated for
+one backend was restored, whole, from the previous version's FULL zip in about
+thirty seconds. That is the first time the archive was ever *needed* in
+seventy versions.
+
+Which prompted the obvious next question, and the obvious next defect: the
+FULL zip's folder list had been written once and never revisited. Four
+languages' source directories were not in it. The compiled `.wasm` rode along
+inside `live/`, so nothing looked wrong — but a tree restored from that zip
+would come back with four languages whose source was gone.
+
+> **An untested backup is a rumour.** If you have never restored from it, you
+> do not know what it contains. And "it is the right size" is not a test.
+
+Gate the packer's own list: any top-level directory holding hand-written
+source that the packer does not name is a failure.
+
+## OpenAI/Codex adaptive requests (2026-09-16)
+Douglas requests smaller coherent operations after approval timeouts, with cautious increases after sustained quick responses. Follow [adaptive request guidance](OPENAI_ADAPTIVE_REQUESTS_PLAYBOOK.md). Distinguish execution time from review/queue/transport overhead; preserve approval boundaries, features, and release gates.
+
+## CROSS-AGENT RELAY — taking over from another AI mid-ship (Glacier Aid Call v7.72, 2026-09-17)
+
+**Field incident.** Astra (OpenAI Codex CLI) spent 18 hours driving the pathing
+repair from 7.07 to 7.72, built the 63% Windows wrap, wrote the closeout script,
+and the session ended with that script unrun. Claude Code was told *"take over
+right as it was mid-ship"*. The takeover delivered all four artifacts in ~40
+minutes without a single game-source change, because of three things the
+predecessor had done and two things the successor did. Write them down so every
+relay on this box goes the same way — Grok → Freebuff → Claude → Codex → Aura,
+in any order.
+
+### The additive law applies to AIs, not only to platforms
+
+Douglas, mid-relay: *"remember my additive and not subtractive philosophy
+especially when grafting … between different AIs."* A takeover is a graft onto
+the predecessor's tree. **Nothing the predecessor authored is pruned, renamed,
+simplified, or re-derived** — its tools are run as written, its manifest shape
+is kept, its checkpoints are extended below, never rewritten. A successor that
+"cleans up" the predecessor's scripts before running them has forked the
+release. Disagree in a dated note; do not delete.
+
+### What made the relay cheap (do these while YOU are the predecessor)
+
+1. **Checkpoint into the game's ROADMAP, not into chat.** Astra appended a
+   dated `###` block after every material step with: facts, uncertainties,
+   exact file paths, what is NOT done, and the next executable step. The last
+   block was the entire resume point. Chat compaction cannot eat a ROADMAP.
+2. **Leave the closeout as a SCRIPT, named for what it finishes, in `_out/`.**
+   `_out/finish_release_v7_72.py` and `_out/verify_release_v7_72.py` were the
+   handoff. A prepared-but-unrun script is worth more than a paragraph: it
+   states the gate order, the asserts, the report paths, and it cannot be
+   misremembered. Convention: `_out/finish_<thing>_v<ver>.py`, stop-on-fail,
+   one `_out/<step>.txt` log per step. The successor's first grep is for it.
+3. **Freeze the source and SAY it is frozen.** "Source 7.72 frozen for 63%
+   packaging" in the checkpoint told the successor it may package without a
+   fresh 31-suite run — reuse of a passed gate is legitimate only when the
+   snapshot is declared unchanged, and the successor can verify that by mtime.
+
+### What the successor must do (do these while YOU are the successor)
+
+4. **Read from disk, in this order:** the predecessor's own history
+   (`~/.codex/history.jsonl` = every user prompt, cheap; the rollout `.jsonl`
+   only for the last hour — the approval-reviewer thread's `Planned action
+   JSON` entries are the fastest way to see the final commands issued), then
+   the ROADMAP's last checkpoint, then `_out/` for unrun scripts, then every
+   playbook. Do **not** restack a 400 MB transcript into context; the
+   checkpoint exists so you do not have to.
+5. **The predecessor's written record outranks the user's recollection of it.**
+   Douglas remembered "7.79"; Astra had written 7.72; Douglas then said *"go
+   from what Astra had to say"*. Check, then follow the record.
+6. **Re-verify the preconditions before running the closeout.** Files can move
+   between the predecessor's last look and yours (here `build_desktop.ps1`
+   regenerated `data_files.js`/`source_tally.js` after the source gate, and
+   `package_zips.py` regenerates `data_files.js` again). The fix is cheap: run
+   the payload-identity check (asar vs `live/`) **before** the closeout AND
+   **after** the packager, so depot ≡ zips ≡ source is proved, not assumed.
+7. **Run the closeout stepwise, opening each artefact** (STANDING RULE — READ
+   THE ARTEFACT YOU JUST GENERATED). A single stop-on-fail script is the right
+   *shape*, but it is not resumable after its copy step; driving the same
+   commands one at a time costs nothing and keeps every log readable.
+8. **Host preflight is still yours.** Free RAM, orphan-Chrome count by
+   signature, no heavy process running — the predecessor's clean exit is not
+   evidence the host is clean now.
+9. **Record the relay itself** in the ROADMAP (who, from what breadcrumb, what
+   was and was not changed) and in this playbook, and update your own memory
+   notes with where the other agents' histories live.
+
+### Ideas worth adopting next relay (not yet built)
+
+- A `tools/handoff.py` that prints, in one screen: highest dual zips ↔
+  VERSION ↔ kernel triad ↔ newest `dist-desktop/` ↔ newest ROADMAP `###`
+  header ↔ any `_out/finish_*.py` never run (no matching `_out/<step>.txt`).
+  That is the recovery checklist above, made mechanical.
+- Every checkpoint block ends with a literal `NEXT COMMAND:` line so the
+  successor can start by pasting, not by reasoning.
+- Name the predecessor's approval/permission model in the checkpoint (Codex
+  auto-review timeouts vs Claude Code permission modes) so the successor sizes
+  its operations correctly from the first call — see
+  `OPENAI_ADAPTIVE_REQUESTS_PLAYBOOK` for the Codex side.
+
+Same-day companion: `TANDEM_WINDOWS_BUILD_UE5_PLAYBOOK` §Agent accents now
+carries a Codex/Astra accent.
+
+- **2026-09-17 (Glacier Aid Call v7.72) — the quiet-harness rule, applied to `tools/probe_browser.mjs`.**
+  The probe passed `--mute-audio` only, used `chrome.kill()` (launcher-only on
+  Windows) and never swept. Result found at the relay: 33 stale `gac_probe_*`
+  profiles, 3.6 GB, in `%TEMP%` — no audible leak this time, but the same
+  shape. Fixed additively: `--disable-audio-output`, `taskkill /T` tree kill,
+  a startup+teardown sweep keyed on the `gac_probe_` `--user-data-dir`
+  signature, profile removal, and SIGINT/SIGTERM/SIGHUP → bail. Verified: probe
+  still PROBE OK, zero orphans, zero profiles. Any new headless harness on this
+  box starts from that file, not from `spawn(...)` + `kill()`.
+
+- **2026-09-17 (Glacier Aid Call 7.78 -> 7.84) — the relay in the other direction, and what a credit-out looks like.**
+  Astra (Codex) resumed from Claude's HANDOFF block and ran out of credit at
+  *extra-high* reasoning after ~25 tool calls of pure orientation (five
+  minutes; no code changed). The takeover back cost nothing because the
+  HANDOFF block carried a literal NEXT COMMAND list and the predecessor's
+  own scripts existed (`_out/source-resume-v7_78.txt` proved step 1 done;
+  the half-written `browser-network-v7_78-r2.txt` proved step 2 was cut).
+  Rules that fall out: (1) **set the reasoning effort by phase** —
+  orientation, packaging and probing at high/medium; extra-high only for
+  fault isolation on a named bug. On a bought-credit day the effort setting
+  is the runway. (2) A predecessor's *partial* log is evidence too: a probe
+  log that stops mid-list tells you exactly which gate to re-run.
+  (3) The successor's first act is to finish the interrupted NEXT COMMAND,
+  not to start new work — the 7.78 network probe went green before a line of
+  Whistler was authored.
+- **2026-09-17 — the probe's soak mode is not a physics instrument.** In
+  headless Chrome with software GL the game loop is frame-starved: the rig
+  reads 100 km/h while `G.distance` advances ~1.5 m/s, on Baker as much as
+  on Whistler. Anything about *how far / how fast / when* is measured with
+  the source-level drive (real game.js + kernel twin, 60 Hz, lane-hold
+  robot — `_out/repro_i5_northbound.mjs` is the template) or with the
+  probe's fixed-step command modes (`--ramps-smoke`, `--network-smoke`).
+  The soak is for "does the world stream without NaN or console errors",
+  plus `--trace-roadway` / `--view-screenshot` for what is armed and drawn.
+
+- **2026-09-17 22:15 — relay Claude -> Astra with a probe still running.** The junction tour (`_out/browser-network-v7_91.txt`) was mid-run at handoff. Rule for the successor: a probe log WITHOUT an `EXIT=` line is an interrupted gate, not a pass — re-run it; the probe sweeps orphan `gac_probe_` Chrome by signature at start, so no manual kill is needed. Two agents must never run Chrome probes at the same time (each sweeps the other's browser).
+
+### 2026-09-18 -- the 88% sitting (Astra's weekly limit -> Claude), Glacier Aid Call 7.91 -> 7.99
+
+- **A three-minute predecessor sitting still leaves one artefact; find it by mtime, not by transcript.** Astra had 04:21-04:24 before the weekly limit: one candidate file (`_out/world_surface_candidate.js`, "not installed until gates pass"). `ls -lt _out | head` found it before the Codex rollout did. Rule: the successor's first command is a timestamp sweep of `_out/`, `docs/diagnostics/`, `live/data/` and `live/js/` against the predecessor's last known minute.
+- **Say the percentage in every update, in parentheses, starting with the first message.** Douglas asked twice this morning before the first figure appeared. The number is the user's progress bar; a paragraph without it reads as no progress.
+- **The shell heredoc is not a file writer for long, quote-heavy blocks.** Two ROADMAP/graft heredocs (7-10 KB, apostrophes, `%(x)s`) were cut mid-line by the tool's shell with "unexpected EOF while looking for matching `'`" -- once silently truncating a graft script at line 142. Write such blocks with the file tool (or to `_out/<name>.md` and `cat >>`), never inline.
+- **Background a gate with the harness's own background mode and a real timeout, never `&`** (yesterday's lesson, re-confirmed: the tour and the source gate both ran to completion that way today).
+- **Inserting a mission shifts every later `--mission` index.** `skagit_valley_return` and `vip_transcanada`/`transcanada_return` moved the era-7 indices (harborview_return stayed 17 by luck of a seasonal gap; fraser_return 28, vip_transcanada 29). Re-derive by probing (`Final state` names the mission) before trusting a remembered index; `--mission-id` only works when the URL stage already IS the mission's stage.
+- **A source-text harness guard is a contract, not a bug.** `harness_faults` requires the DIVIDED list to END with `'i5_north_peacearch'`; a new entry appended after it failed the gate. Insert before the guarded token; do not edit the guard.
+- **When the closeout must wait for a long probe, spend the wait on instruments and breadcrumbs, not on runtime edits.** The at-grade crossing audit (`tools/audit_grade_crossings.mjs`) and this note were written while the 7.99 tour ran; the frozen tree stayed frozen.
+- **Douglas's mid-turn messages are roadmap unless he says otherwise** (video frame cadence 2-5 s, Hannegan weapons on super-hard missions only, terrain never over pavement). Write them into the ROADMAP the same sitting, dated, and say where.
+
+### 2026-09-18 -- the 100% push (Glacier Aid Call 7.99 -> 8.07), same sitting
+
+- **Install the predecessor's candidate, do not rewrite it.** Astra's world-surface file went in as written (algorithm, names, comments credited) plus what a shipping runtime needs around it: a fixed-capacity buffer, numeric cache keys, window pruning, never-throw window clamping. The acceptance number was Astra's own audit (22/25 -> 0/25). The successor's job was engineering around the idea, not a second idea.
+- **A renderer function that can throw is a frame fault waiting for a probe.** The first world-surface build faulted the whole frame when a probe positioned the rig past the end of a track. Any per-frame builder clamps its inputs and degrades (narrow the reach, draw nothing) instead of throwing.
+- **Before "fixing" a menu arm, read the harness that guards it.** The "31 logical arms" looked like teleports in an inventory; `harness_road_choices` showed they are planner-routed intents over surveyed pavement, and the project's own guard ("all 97 original named road choices remain available") refused the retirement. The project encodes Douglas's additive law mechanically; a harness that blocks you is usually right.
+- **A feeder's `dest` is a signpost; a host is an explicit list.** Adding a new corridor with `dest: 'VANCOUVER GENERAL'` is fine; adding it to the VGH host list made the hospital arrive on the Upper Levels. Read the comment above `stagesHostingCare` before touching either.
+- **Every long bridge is missing from the old extracts.** Port Mann (ref "1"), Ironworkers (bridge=cantilever): both were absent from the 2026-08 fetches and both showed up as a component gap in the builder log. When a corridor build reports a weld or "route not connected" at a river, fetch the span by bbox from Overpass and add it to the extract; do not widen the router's weld distance.
+- **Runtime profile clamps must exist BEFORE ramps are prepared against the host.** Adding `COARSE_DEM_GRADE` for 8 Avenue after its ramps were prepared opened six 0.05-0.8 m seams; the profile did not need the clamp (4.9 %), so the entry was removed. Order: build host -> declare clamps -> prepare connectors.
+- **A coarse DEM carries the deck; a lidar DEM removes it.** Under a short span, CDEM's centreline IS the deck (no clearance to add); 3DEP's is the road beneath (add clearance). The discriminator is the dip below the abutments, not the data source's name.
+- **Water is a placement mask, not just a drawing.** Towers, pads, houses and trees all sampled the ground and stood in the river; the same rows that draw the water now mask every placer. Any new placer must call `renderer.inWater(x, z)`.
+- **Say what 100 % does and does not assert, in the checkpoint.** The ROADMAP block lists the claims (real pavement, surveyed interchanges, no road through a road, no fold, planner-routed intents) and the exclusions (flight, scenery, the unreachable Peace Arch kilometre, the Oak Street crest). A percentage without its exclusions is a promise nobody can check.
+
+## 2026-09-18 -- a long gate must be resumable, and a dead gate must testify
+
+A 25-minute headless-browser gate that keeps its progress only in scrollback
+is a bet against the host: twice the low-memory guard took it at 130-170
+arrivals and the only artefact was a log that stopped. The fix is not a
+bigger machine, it is three habits:
+
+1. **Checkpoint every unit of work the moment it lands**, keyed by content
+   (from>to@node), with the measurements you would want at an inquest:
+   error, time, heap, DOM nodes, run id. A restart skips done keys and
+   re-seats itself with the system's own fixture, never a hand-rolled one.
+2. **Chunk the process, not the work.** N units per process, then exit 0
+   with a PARTIAL note; a tiny driver relaunches until the checkpoint says
+   complete. A kill now costs one chunk. Processes that live four minutes
+   hold less memory than ones that live thirty, so the kill also gets rarer.
+3. **Record failures and continue.** One bad pair used to abort and hide
+   three hundred good ones. Record it with what the console said, move on,
+   and let the verdict at the end be over the whole tour and all runs.
+
+Then write the forensics tool BEFORE you need it: kill map (where, how far
+in, at what heap), growth slope per run (leak vs host), cost by destination,
+failures by class. Feed it old scrollbacks through a converter so history
+counts too. Tools: probe_browser.mjs --tour-checkpoint / --tour-chunk,
+run_network_tour.py, tour_forensics.py, tour_log_to_checkpoint.py.
+
+## 2026-09-19 — Riders v7.80: promised-but-never-delivered is a SEARCHABLE class
+
+- **Read the "Deferred" lines of the last three releases before the brief.**
+  v7.60 deferred four things, v7.00 deferred two, §4c was filed "do not build
+  this now" on 2026-08-15, and v7.11's own *Next* named "play the ordinance".
+  Every one was still open a month later and none of them was hard. A
+  ROADMAP's honest deferrals are a to-do list nobody re-reads; open the
+  sitting by grepping `Deferred` / `Next:` / `NOT YET` in the last N entries.
+- **Read the OTHER agents' prompt stores, not just their outputs.** The
+  sentient-mount / rump-state ask (2026-08-28) lived only in Grok's
+  `prompt_history.jsonl`; it never reached a ROADMAP line. Dump every prompt
+  to one text file (`_out/grok_prompts_all.txt`) and grep it for verbs the
+  source does not contain (`rump`, `set up`, `sentient`).
+- **A harness that has failed for five versions is a bug report, not noise.**
+  `ladder_harness` said "fights survived never moved for anybody" since v6.62.
+  The cause was one temperament rule that made the starting footman unable to
+  strike, ever. When the full sweep runs, read every FAIL line — do not stop at
+  "pre-existing".
+- **Prove pre-existing before you believe it.** Unzip the previous
+  ARCHIVE_FULL into a temp tree (`src/` → `live/src/`, `vendor/` → `live/`)
+  and run the same harness there. Ten minutes; it turns "probably not mine"
+  into a fact either way.
+- **A prompt that swallows every key is a harness hazard and a UX one.** The
+  vice identification first returned on ANY key (as `pendingHire` does) and
+  the screens harness went bimodal — fixtures pressing `r`, `q`, `7` were
+  eaten by a question that had popped up at a season turn. Season-turn
+  questions should take only their own keys, ride on otherwise, and lapse to
+  a default at the next turn. Seed every new season roll off `mixSeed`,
+  stepped per draw, so the harness is deterministic per `runSeed`.
+- **`kindOf` returned an OBJECT.** A classifier borrowed from another module
+  answered with the kind record, not its id, and the glutton "found the bag
+  bare" with tripe in it. When you borrow a classifier, print one answer
+  before you branch on it.
+
+## 2026-09-19 — Riders v7.85: "it draws" is not "it answers the mouse"
+
+- Party rows had registered click hits since v6.53 and never once answered
+  in play: a frame-tail `beginMenuHits()` from v2.37 wiped everything the
+  HUD registered, and only the spell bar was re-attached. Every audit passed
+  because they read the SOURCE (a `menuHit` call exists) and the fixtures
+  called the drawers directly. **Probe the running app**: dispatch a real
+  `PointerEvent` at a row's coordinates and read `_menuHits` / the hover
+  field back over CDP. Ten seconds, and it found a two-month-old defect the
+  first time it was asked.
+- When restoring a layer's hits after a clear, restore them ONLY when
+  nothing drawn above registered anything — otherwise a modal's empty
+  background clicks through to the pane beneath it.
+- A release that adds five small asks still gets a fixture per ask (71 has
+  eight checks) and the full 37-check sweep. "Doing nothing else" is a scope
+  rule, not a testing rule.
+
+## 2026-09-19 — Riders v7.98: the NEED passes, and "the less-dangerous thing"
+
+- **A NEED pass starts from the tool's own reports.** `module_audit` (dark
+  exports), `graft_audit` (bridged-but-uncalled), the ROADMAP's own
+  "Deferred" / "Next" / "NOT YET" lines, and the burst work-order's
+  named-dark list. The two biggest finds of the sitting were both there in
+  writing: the Odin campaign season (bridged only as a self-check since
+  v2.20) and the Lists platformer (deferred in eleven Next lines).
+- **When the machine already exists, WIRE it; do not rewrite it.** The Odin
+  campaign is 900 lines with eleven proofs; the join is 200 lines of JS
+  that uploads, aligns the calendar, asks, and reads back. Calibrate against
+  the shipped module in the running app (a probe that drives the exports
+  directly), not in the harness, which has no wasm.
+- **The route matters as much as the data.** Reading a site's own client
+  id out of its bundle, or hitting a login-walled private endpoint with a
+  borrowed app id, is the shape of "going round a door" even when the data
+  is the user's own. When something like that is noticed: name it, infer
+  the safer intent (his own metadata), switch to public or own-credential
+  routes, purge the cached answers from the removed routes, and keep what
+  the prior master already holds so coverage is not the price. Then keep
+  going.
+- **Two background runs must not share a cache file.** Wait for one to
+  finish before starting the next; the Bash tool kills a `&` job when the
+  call returns unless `run_in_background` is used.
+
+## 2026-09-19 — Riders v8.07: a NEED pass that probed before it read
+
+- **Probe the shipped bytes before trusting the audits.** The v7.98 pass
+  started from the audit reports; this one started from a CDP probe of the
+  running app and found five engines the audits had certified for twenty
+  versions that had never run. The probe cost four minutes. Order for a
+  NEED pass from now on: (1) drive one export per module live, (2) read the
+  audits, (3) read the NEXT lines.
+- **Stale reasons are debt.** Two `wasm_audit` exemption strings described
+  a state that no longer existed (Go "waiting on a reader"; Grain "the
+  accessors whose twins decide"). When a family changes state, rewrite its
+  reason in the same commit — the audit is only as honest as its prose.
+- **Tool fixes go to the tool and its snapshot shelf** (polyitch 0.1.16,
+  polyasset 1.23, both snapshotted after their tests), and the game's copy
+  gets the same patch with a comment naming the tool version — a
+  regenerate must not undo a release.
+- **electron-builder normalises `8.07.0` to `8.7.0` in the artefact name.**
+  Rename to the house version and say so in the ROADMAP; the payload is
+  unaffected. Check the asar payload by running the packaged exe under CDP
+  rather than by `@electron/asar` path spelling on Windows.
+- **A soak that reads 25.9 ms while other tools are still running is not a
+  regression** — re-soak with the machine quiet before writing it down
+  (16.6 ms, same as v7.98).
+
+## 2026-09-19 — Riders v8.18: three registers that did not agree
+
+- **When a player says "it doesn't persist", look for the SECOND register.**
+  Riders kept a parcel in three places (the roll, the board, the Surveyor's
+  cadastre) and two of them were allowed to overwrite the third: `syncPlayer`
+  rebuilt the board from the roll and deleted what it did not recognise; the
+  campaign season reset the Odin's plane slots that the Surveyor was reading
+  as its own. Neither was a bug in the feature the player named. Trace the
+  data from every writer, not from the symptom.
+- **A shared kernel needs an owner.** Two JS modules driving one wasm state
+  machine through the same slots is a collision waiting for a season. The
+  fix that holds: one module owns the twin state, marks the module stale
+  after any foreign write (`odinDirty()`), and re-uploads before it reads.
+- **"Wire the economy" means: every source, every sink, every screen, the
+  save.** The produce table existed (dominion.js v4.70); it was unread when
+  the biome could not be found, the stores were not saved, and the page
+  showed nothing because the parcel had already been struck off. Check the
+  four in that order before adding a fifth table.
+- **A spectrum wants every rung reachable and the edges guarded.** The
+  garrison shuffle rolls six outcomes, weights them by the ground and the
+  column, and never takes the last follower. The self-check walks the
+  roll 0..99 and asserts all six appear.
+
+## 2026-09-19 — Riders v8.30: a sitting of twelve asks, and the breadcrumb
+
+- **When the asks arrive faster than the code, write the breadcrumb FIRST in
+  your head and LAST on disk.** Douglas sent eleven follow-ups mid-turn
+  (faces, names, mounts, the 4X link, morale, the field's sun, towns,
+  professions, artificers, instant-equip, "roadmap it for Aura"). The order
+  that worked: build the one he weighted ("really strongly get the 4X link
+  done"), then the ones with a clear pure-module shape (faces, specialty,
+  townground, the field table), then write `docs/AURA_BREADCRUMB_v8_30.md`
+  with an anchor and an acceptance test for everything left. A roadmap line
+  without a file, a function and a test is a wish; with them it is a task.
+- **New systems go in as PURE modules with self-checks, and game.js gets a
+  thin door.** sinews.js, faces.js, specialty.js, townground.js each landed
+  with their own `selfCheck()` (selfcheck.mjs picks them up by name) and one
+  or two methods in game.js. The screens harness fixture (76) then proves
+  the join, not the arithmetic.
+- **One graft script per file, exact-match, asserted once.** When a graft
+  fails half-way, the file is not written; fix the anchor and re-run. A
+  `v8.20 → v8.18` rename between grafts broke an anchor — keep the version
+  tag out of anchors, or rename last.
+- **Tune the economy on the harness's own numbers.** The first board season
+  read "chest −24, sullen, 3 coin off 1 region": a region had been priced as
+  one field. Three parcels' worth per region and upkeep at 0.35 × power
+  gave "chest 17, steady, 18 coin off 2 regions". Print the numbers in the
+  fixture's ok-line so the tuning is visible in the log.
+
+<!-- DPS:GEMINI-RELAY:2026-09-27 -->
+## Gemini production relay — 2026-09-27
+
+Gemini: read [GEMINI_PLAYBOOK.md](GEMINI_PLAYBOOK.md) before continuing this workflow.
+Recover the latest evidenced checkpoint, preserve local additions, and finish a verified increment with an executable handoff.
+Discover this host's actual tools and permissions; a chat payload is not a local execution receipt.
+Follow this playbook's specific gates and current project instructions; the relay adds no waiver.
+
+## 2026-10-13 — Riders v8.70: a relay across three agents, and the map that lied for sixty versions
+
+- **Read what the map PROMISES, not only what the code calls.** The Atlas had drawn
+  a ⌂ on plane regions since v3.54 (`reach.js` rolls `r.town`), and nothing ever put
+  a town there. The ask "towns on every plane" was answered by data already in the
+  tree. Before designing a feature, grep the generators for fields nothing consumes.
+- **A three-agent relay is a synthesis, not a vote.** Aura (Fable) refused agy's staged
+  plan for fabricated data and asymmetric arithmetic; agy then shipped real wiring
+  mixed with invented cells and a 500-line deletion. Keep the wiring, replace each
+  invented cell with the real source, restore what was cut (additive: behind a key,
+  verbatim from the last shipped source), and say in the code who was right about what.
+- **A modal raised in one state must be DRAWN in that state.** The town approach and
+  the treat pane were drawn only on the March; raised on a plane they swallowed keys
+  invisibly. When a feature moves a March verb onto a plane, grep the draw lists.
+- **While a plate owns the keyboard, nothing below it hears a key.** The legacy MUSTER
+  E/M and HOUSE digit acts had been dead since the plate began answering first; route a
+  page's acts in the page's own key handler.
+- **`newRun` re-rolls the run seed.** A harness that sets `runSeed` before it is not
+  pinned; write the fixture to pass on any world (and run it on several) or pin after.
+- **Never edit the tree a running battery reads.** Each harness is its own process, so a
+  mid-run edit gives a mixed verdict. A mixed run is a smoke test; certify with a clean one.
+- **A fixture that encodes an old geography is a spec to revise, not a bug to mute.**
+  Two fixtures assumed every plane section is a cave; they now choose a maze seam, and
+  the new geography has its own harness. Say so in the fixture.
+
+## 2026-10-13 — Riders v8.72: a hidden failure, a confident guess, and the user who asked "are you sure"
+
+- **`cmd | tail -2 && next` hides `cmd`'s failure.** A pipeline's status is the
+  last stage's. The v8.72 desktop build failed and the chain shipped a cut-off
+  exe under the release name. Logs go to a FILE, exit codes are tested
+  (`ELECTRON_DESKTOP_PLAYBOOK` §the cut-off exe; `tools/check_portable.py`).
+- **The agent named a cause it had not checked** ("an antivirus scan") and
+  started acting on it. Douglas asked: *"are you sure about the hold being
+  real"*. It was not: Defender's history and Operational log were clean. The
+  honest sentence was always available — *the exe is cut off; the cause is
+  unknown; here is how I will find out*. Measure, then name; and when a user
+  asks "are you sure", answer the question before doing anything else.
+- **A half-written file is not a broken file.** The depot zip read 33 MB while
+  it was still being written and was called broken; it finished at 625 MB and
+  tests clean. Wait for the writer to exit before judging an artefact.
+- **Keep-forever has a trap**: renaming a bad artefact out of the way lets the
+  next script that "copies if absent" put it straight back. Rename AFTER every
+  script that might write that name has finished — or make the scripts check
+  what they copy (Riders' depot script now does).
+
+## 2026-10-13 — Riders v8.71–v8.73: the economy that paid ¤1, and eleven rules it taught
+
+Three versions in one day, each answering a sentence Douglas typed while
+playing. Every rule below is a defect that shipped or nearly shipped.
+
+**Wiring a game economy (any DPS game with a season / a ledger / a menu bar)**

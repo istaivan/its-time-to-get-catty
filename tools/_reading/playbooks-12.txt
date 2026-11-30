@@ -1,0 +1,29 @@
+
+
+Y8 newsroom (2026-06-12): stable, functional, safe, original gameplay.
+
+Y8 forum, staff, on Ken Cobra: too wide at 1280 unless it is responsive. Usual cap about 960.
+
+Y8 forum, staff: casino and gambling games are not accepted.
+
+Media guidelines: screenshots and the video are gameplay. No menus, no URLs, no other games' art. Video at least 1280×720, at least 15 seconds, MP4 or MOV, under 50 MB. The preview uses the first 20 seconds, so gameplay is frame one. Name the file with the version (`PLATFORM_PRESENTATION_PLAYBOOK`).
+
+A reviewer who only sees bosses, or one enemy on one tinted field, is looking at a thin game. Sectors differ by who shows up and what the ground does, and the attract lists those from the same tables.
+
+## Per-game steps file
+
+Every ship writes, at that game's repo root:
+
+`Y8 SDK STEPS - <Title> v<version>.txt`
+
+It is the click-path for that title and that version: studio, game name, which zip, which ids file, which leaderboard table names, which achievement titles, which buttons request which placement, and which media files. The playbook stays generic. The text file is the one a person follows in the portal.
+
+Version math stays `0.01 × magnitude`, same title-screen spot.
+
+## Before you call it compliant
+
+- [ ] `selfCheck()` on the roster, the kernel twin, and the Y8 bridge returns no errors.
+- [ ] Itch zip has no `cdn.y8.com` script. NP zip has it, and `noPromo` / `noTestControls` are true only in that zip.
+- [ ] Play, Next, and the rewarded button are the only `showAd` call sites.
+- [ ] `live/<slug>-y8-ids.js` is the only copy of the App ID and Game ID, and the packager finds both strings in every zip. NP still plays if the SDK is blocked.
+- [ ] Attract names every sector and every ground job the code can spawn.

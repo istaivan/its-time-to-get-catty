@@ -1,0 +1,746 @@
+
+
+Use `base: './'` when the built page must work from an itch HTML zip or a filesystem-relative staging directory. Do not assume a Vite dev-server URL exists on itch. Run polyitch against the authored project, then package the built `dist/` output with `index.html` at archive root and forward-slash entries. Keep `node_modules/`, caches, and compiler outputs out of lean playable zips.
+
+**Vite and polyitch boundary:** Vite bundles the web trunk; polyitch grafts optional Wasm/language modules beside that trunk. Do not let Vite statically import every optional backend, because one missing module can parse-fail the page. Use dynamic imports and `new URL(relativePath, import.meta.url)` for generated Wasm assets.
+
+> **UE5 does not ship a browser build. The itch zip is JavaScript. Extra
+> languages (Rust, Zig, Go, AssemblyScript, Python, clang kernels, C via
+> emcc) compile to Wasm and ride *inside that same zip* so jam runners see
+> more than C / C++ / C# — without ever pretending Unreal exported HTML5.**
+>
+> **Audio in that zip is Vorbis Ogg, from `polyitch -opus`.** Music and
+> SFX both. The Electron exe of the same game plays the Opus twin. Opus
+> is not an itch file. Itch already plays Ogg.
+>
+> **The bin has to be the one you just built.** `-opus` is intercepted
+> in `main` before clap. `cargo test --lib` does not rebuild
+> `polyitch.exe`, and the stale bin reports `-opus` as an unexpected
+> `-o`. Build the bin from `D:\polyitch` (the tree with `src/opusbed.rs`).
+> The checkout at `D:\DPS Polyglot UE5 Tool\polyitch` has no such module.
+> Do not `cargo test` in the game directory (`target\` lands there). The
+> measured pass and the packager rules are `MUSIC_CONVERSION_PLAYBOOK`
+> §What the first pass taught.
+>
+> **We talk and write features in JS because the frame is a web game.**
+> That is the default for this house. The exception is a jam that says
+> **no web game — it has to be an EXE.** Then the front-foot is the
+> native trunk, not JS. See §The peristaltic loop.
+
+The EXE exception is *jam-time* (must ship a native binary). The
+*long-term* Electron / Steam wrapper is different: it is floor 3, it
+points at the same `live/` folder, and it is not a reason to abandon
+the web ship. UE5 stays the parallel native path Douglas already
+makes.
+
+**Tandem Windows (0.1.14, Hidden Warmth).** When the jam wants a
+downloadable Windows build *and* we still keep the UE5 kernel twin,
+do both in the same sitting. `polyitch tandem` names the drift.
+Playbook: `TANDEM_WINDOWS_BUILD_UE5_PLAYBOOK`. Installed Engine:
+`bOverrideBuildEnvironment = true`, never `Unique`. Asset bytes for all three floors are `POLYASSET_PLAYBOOK`
+§The three floors. Language bytes stay this playbook.
+
+## Standing rules for every "go polyglot" (all future DPS games)
+
+Douglas P. Stoothoff. These are **common to every** "go polyglot" /
+"fully showcase the languages" / "polyitch this game" ask. They outrank
+convenience. They do not outrank an explicit user deletion order.
+
+### MUST
+
+1. **Additive only.** Add modules, pages, jobs, files. Do not delete the JS
+   client, a shipped zip, a kernel ABI, or a working path to make room.
+2. **The playable page stays the game.** `live/` or `ItchWeb/` still boots
+   offline. Superficial loop, controls, and harness behaviour stay the same.
+   New work is *on top*.
+3. **Each language does a real job.** Not a decorative `add(1, 1)`. Map the
+   language to what it is good at *and* to the game's remaining vision
+   (ROADMAP / playbooks / AGENTS). A 20-line Zig `add` is only the fallback
+   when doctor finds **no** extra-language sources.
+4. **JS twin for every export.** `live/src/polyglot.js` (or this game's
+   equivalent) answers if Wasm is late, missing, or throws. The game must
+   play identically either way. Same doctrine as the kernel twin in
+   `NATIVE_WASM_3D` / `REMASTERING`.
+5. **Do not break an existing kernel ABI.** New integers go in a **new**
+   `tools/wasm/*_poly_kernel.c` (or similar). Leave `*_kernel.c` and its
+   harness alone unless the user asked to change the rules.
+6. **If polyitch stumbles, fix the tool *and* this playbook.** Every
+   present or future problem using polyitch is a recursive improvement
+   of *both*: the CLI/glue/backends *and* this document (and a one-line
+   pointer in the sister playbooks). Do not patch only the game and
+   walk away. Do not "simplify" by deleting a language or replacing
+   `live/`. See §The playbook and the tool grow together.
+7. **`doctor` first, then `build --graft`.** Show the summary box. Do not
+   open Mixcraft, Unity, or the UE editor for this. **Console over GUI,
+   always** — see §Console over GUI.
+8. **KEEP-FOREVER.** New zip beside the last one. Never `rm` a prior
+   `*-itch.zip` / `*_FULL.zip` / `*_ARCHIVE_FULL.zip`.
+9. **The HTML zips just work as Kind=HTML.** `index.html` at the archive
+   root, forward slashes. A player clicks Play in a browser. Every extra
+   language is fail-soft; the JS client is the game even if a `.wasm` 404s.
+   Glue-relative fetches (below) are what make the languages *actually*
+   load on itch, not only locally.
+   Three designations, third only when it must exist:
+   `-itch.zip` = lean playable, source-denuded.
+   `_FULL.zip` = same playable + authored source, **≤ ~1000 files**, Kind=HTML.
+   `_ARCHIVE_FULL.zip` = the **full blossoming** of the tree (playable +
+   source + dumps). **Not bound by the ~1000-file cap.** Not Kind=HTML.
+   Emit it only when that complete tree has more files than FULL *and*
+   would exceed the cap. If FULL already *is* the blossoming, do not
+   bother with the third designation.
+10. **Version the way this house always does.** Increment =
+    `0.01 × magnitude` of the change set. Put the new number in the
+    **same title-screen spot** the pre-polyglot build used (usually
+    `VERSION` in `screens.js` / the attract title, drawn as `v{VERSION}`).
+    Do not invent a second version on a polyglot badge. Then ship the
+    itch zip and the `_FULL` zip from that same `VERSION`, plus
+    `_ARCHIVE_FULL` only when FULL cannot hold the complete tree.
+    **A first go-polyglot is an abrupt, modestly impressive jump** — not
+    a +0.01 "we added a .wasm" bump. Count every extra language and the
+    graft as real magnitude (cross-cutting / foundational: typically
+    **+0.08 to +0.15**). Single-language or UE5-only work stays on the
+    small end of the same scale. Later polyglot polish can be ordinary
+    0.01 × items. **Do it and say so:** write the arithmetic in the
+    ROADMAP interaction log (`+0.10 = 0.01 × 10`, and that it is a
+    go-polyglot increment). Do not only change `VERSION`. See
+    §Versioning a go-polyglot.
+11. **New installs live on D:.** C: was emptied on purpose. When tweaking
+    polyitch — or installing *any* other tool this work needs — unpack
+    under `D:\toolchains\<name>` (or `D:\DPS Polyglot UE5 Tool` for the
+    packager itself). Probe `TOOLCHAIN_REGISTRY.md` first. Do not
+    `winget install` a SDK onto C:. Rustup/LLVM already on C: stay
+    there (they reject a copy); everything *new* is D:.
+    **Keep C: above 150 GB free.** Measure first. A small default
+    install on `C:\Program Files` still counts.
+    **Obviously do not put a brand-new ~50 GB anything on C:** (a second
+    UE, a full emsdk, a VS workload, a wasm-tools dump). That undoes the
+    space we just got back and it upsets the user. If it is large, it
+    is D: or it is a conversation. Never a silent C: install.
+12. **Line-count block on every DPS game.** Not just this one. The main
+    living MD (`ROADMAP.md`, or the game's equivalent) carries a
+    per-language table **at the top**, in the same spot, between
+    `<!-- LINECOUNT:START -->` and `<!-- LINECOUNT:END -->`. Every
+    language that is actually in the tree is a row — including every
+    extra language a go-polyglot added (Rust, Zig, Go, AS, C, C++, C#,
+    Python, …). Hand-written total, then generated / docs / data, then
+    **GRAND TOTAL**. Regenerate every version (`tools/linecount.py` or
+    the game's copy). Do not hand-edit the block. Do not move it. See
+    §Line count (every DPS game).
+13. **Peristaltic after the graft.** The frame is a **web game**, so we
+    talk and write new features in **JS first** — casual chat, agent
+    writing in tandem (Grok in the PowerShell app, Claude, Aura, whoever
+    is in the seat). That JS is the front-foot. Then a **fresh sweep**
+    looks for targets of opportunity, and those distillates are written
+    in the flashy languages on the new version. JS twins stay. Do not
+    halt a feature conversation to rewrite it in Zig first.
+    **Exception:** the jam says **no web game, it has to be an EXE.**
+    Then the front-foot is the native trunk (UE5 C++/C#, desktop
+    build), not JS. See §The peristaltic loop.
+
+### NEVER
+
+- Replace `live/` or `ItchWeb/` with Bevy / Pixel Streaming / a new HTML shell
+- Compile UE `Source/*.cpp` with emcc (that is UBT's job)
+- Static-`import` every language's JS in one glue file (one missing file
+  parse-fails the page — that is subtractive)
+- Let one backend failure abort the other backends (except when it is the
+  only backend)
+- Put "compiled from Rust+Zig+Go" on the **title, story, Library, or HUD**
+- Invent `C:\Users\…\dev\emsdk` — compilers are in `TOOLCHAIN_REGISTRY.md`
+- Touch the original highest-version harness to "make polyglot work"
+- Install a new compiler, workload, or SDK onto **C:** because it is
+  "easier" or because C: now has free space. That space was reclaimed.
+  Burden stays on **D:**.
+- Drop a brand-new ~50 GB tree on C: (UE, emsdk, VS, wasm-tools, or
+  "I'll just winget it"). That upsets the balance we just achieved
+  and it upsets the user. Large = D: or ask.
+- Invent a JS web client because "the playbook says talk in JS" when
+  the jam **forbade web games** and required an EXE. The frame is
+  what chooses the front-foot. See §The peristaltic loop.
+
+### Fail-soft glue (tool vision — do not regress)
+
+`polyitch_glue.js` MUST:
+
+- load each module in its own `try/catch`
+- use **dynamic** `import()` for rust / cpp / csharp / python JS
+- load TinyGo `wasm_exec.js` as a **classic script**, not an ES import
+- always set `window.polyitch` (empty `{ modules: {} }` on total failure)
+- keep `console.log('[polyitch] loading modules:', [ ... ])` valid JS
+  (an array, not a broken string)
+- resolve raw `.wasm` fetches with `new URL(url, import.meta.url)` so an
+  itch zip (`index.html` at the archive root) finds `polyitch/pkg-*/`.
+  A page-relative `fetch('pkg-clang/…')` 404s on itch.
+
+Python loader paths are relative to the loader file (`import.meta.url`),
+not the page. C# `dotnet publish` gets **stripped** `\\?\` paths. C++
+emcc passes `EXPORT_ALL=1`. Go builds from `go/` when `go/main.go` exists.
+Rust also looks in `rust/target/`.
+
+### Itch HTML zip just works (every future DPS game)
+
+A "go polyglot" that cannot be uploaded as the usual itch HTML zip is not
+done. This is independent of which languages you added.
+
+| Check | Pass looks like |
+|---|---|
+| Kind | HTML. Player clicks Play. No download, no Pixel Streaming. |
+| Layout | `index.html` at zip root. Paths lowercase, forward slashes. |
+| Glue fetches | `new URL(url, import.meta.url)` so `polyitch/pkg-*/` resolves when the page is `/index.html`, not `/polyitch/`. |
+| Fail-soft | One 404 / one failed `dotnet` / a missing Pyodide CDN cannot blank the canvas. |
+| Version | Same title-screen coordinate as before the graft. `0.01 × magnitude`. First go-polyglot is a **large** bump (+0.08–0.15), not a timid +0.01. |
+| Zips | `*-itch.zip` **and** `*_FULL.zip`, keep-forever. `*_ARCHIVE_FULL.zip` only when the complete tree exceeds ~1000 files. The project's `package_zips.py` (or equivalent) is the ship step, not `Compress-Archive`. |
+| Itch upload | **`-itch.zip` and `_FULL.zip` are Kind=HTML.** Lean playable vs source-included presentation (≤ ~1000 files). **`_ARCHIVE_FULL.zip` is the full blossoming** — not Kind=HTML, **not bound by the 1000-file cap**. If FULL already *is* that blossoming (complete tree ≤ 1000), ship only the two HTML zips. |
+
+`polyitch serve` is for checking Wasm MIME locally. Itch is the real host.
+
+### Versioning a go-polyglot
+
+Same formula as every other DPS bump: **`0.01 × magnitude`**. The
+difference is what you count as magnitude.
+
+| Kind of change | Typical increment | Sounds like |
+|---|---|---|
+| UE5-only or one-language tweak | +0.01 – +0.03 | a note |
+| Isolated feature, still one trunk language | +0.02 – +0.05 | a step |
+| **First go-polyglot** (several extra languages grafted, JS twins, itch zip still Plays) | **+0.08 – +0.15** | a real version — modestly impressive |
+| Full showcase + remaining vision in the same sitting | toward the top of that band (Rider: 1.40 → **1.50**) | the zip changed character |
+| Later polyglot polish (glue path, one more language, playbook note) | +0.01 – +0.03 | ordinary |
+| **Peristaltic sweep** (JS feature already plays; distillates into extra langs) | +0.01 – +0.03 | ordinary, unless the distillates are large |
+
+Do **not** under-count the first graft because "the JS client is still the
+game." That is the point of additive work, not a reason to hide it in
++0.01. The title `v` should move enough that a jam runner notices. It
+should not jump an era (+0.20+) unless the design really did.
+
+**Say so, do not only do it.** The bump is incomplete until the living MD
+states, in the same interaction:
+
+- the new `VERSION`
+- the arithmetic (`+0.10 = 0.01 × 10`)
+- that this increment *is* the go-polyglot (first graft / full showcase)
+- the line-count block refreshed in the same spot
+
+A silent `VERSION = '1.50'` with no ROADMAP sentence is a missed step.
+
+### Line count (every DPS game)
+
+This is house convention, not a Rider-only flourish. **Every** future
+DPS game — polyglot or not — keeps the same block, in the same spot, at
+the start of its main living MD (`ROADMAP.md` after the title /
+philosophy blurb, before the design canon). After a go-polyglot, every
+extra language is a row. A zip without a fresh block is not shipped.
+
+**Directly beneath it: the polyasset brag-board.** If the game has had a
+go-polyasset, a second generated block sits immediately under
+`<!-- LINECOUNT:END -->`, between `<!-- POLYASSET:START -->` and
+`<!-- POLYASSET:END -->`. It lists the **unusual formats** in the zip by
+extension (`.doa`, `.tld`, `.ndc`, …) with counts and a sentence on why
+each was worth making, plus what polyasset **derived** rather than
+converted, plus what was **dropped as brag**. Regenerated the same way
+this block is — `polyasset inventory --path <game> --write`, never
+hand-edited, never moved.
+
+**Code first, then the formats.** The ordering is deliberate and the
+ordering is the joke: the line count brags about what we wrote, and the
+board underneath brags about what shape we wrote it into. Do not put the
+board above the line count, and do not merge them. A game with no
+polyasset pass simply has no second block — an empty one brags about
+nothing. Full doctrine: `POLYASSET_PLAYBOOK` §The brag-board.
+
+```
+<!-- LINECOUNT:START -->
+## Line count — vX.YY
+| Language | Lines | Files | What it is |
+| HAND-WRITTEN CODE | **N** | **F** | every language above |
+| Generated / Documentation / Data | … | |
+**GRAND TOTAL: …**
+<!-- LINECOUNT:END -->
+```
+
+`tools/linecount.py` (copy from Rider, or the game's own) rewrites that
+span. `package_zips.py` runs it last and refuses a stale block. Count
+authored code; exclude `vendor/`, `_playbooks/`, generated `polyitch/`
+outputs; do not double-count a kernel copied into `ue5/`. When you add
+Zig/Go/Rust/AS/C#, add the extension to `LANGS` so the row appears.
+
+This is the same rule `REMASTERING_PLAYBOOK` already states as a
+delivery note. Going polyglot does not invent a new ledger — it fills
+more rows.
+
+### Two tools, one file budget
+
+polyitch is not the only thing grafting into the runnable build.
+**polyasset** grafts extra *file formats* into the same zip, and it is the
+expensive one: a naive convert writes four files per still and three per
+sound. A 200-still game is +800 files by itself.
+
+The itch Kind=HTML ceilings polyitch already checks:
+
+| Ceiling | Warn | Cap |
+|---|---|---|
+| File count | 800 | **~1000** |
+| Total size | 400 MB | **500 MB** |
+| Single file | — | 150 MB |
+
+`_ARCHIVE_FULL.zip` is **not** Kind=HTML and may blossom past all of them.
+
+**The shared ledger.** Both tools write a row into `.polybudget.json`
+beside `index.html` — `{ "tools": { "polyitch": {...}, "polyasset": {...} } }`.
+Writing your row never drops the other's. A missing or corrupt ledger is
+ignored, never fatal: it is advisory, and neither tool owns the build.
+`polyitch` writes its row and prints the combined headroom after every
+package (`src/budget.rs`); `polyasset budget --path <game>` prints the
+same view (`polyasset/budget.py`). Both sides have tests asserting they
+can read what the other writes.
+
+**Run polyitch first** when both are going to run. Languages are cheap
+and the count is stable, so polyasset can then size its mode against real
+headroom:
+
+- **> 400 files spare** → polyasset can convert loose.
+- **100–400 spare** → `polyasset convert --pack` or `--best`.
+- **< 100 spare** → `--pack --best --why better`, and expect overflow to
+  `polyasset_archive\` (project root, outside the web root) → ARCHIVE_FULL.
+
+**Nag early on both ceilings**, not at the wall — 800 files and 400 MB
+are the lines, and the message should say how much is left.
+
+**The archive cannot hurt the other two zips** — `_ARCHIVE_FULL.zip` is
+built from a different file set, so growing it adds nothing to
+`-itch.zip` or `_FULL.zip`. Say so *only after checking* that the
+overflow really is outside the shipped web root; if it is not, it is
+counting against both caps and that is the thing to report instead.
+polyitch verifies this before printing either message.
+
+Full doctrine: `POLYASSET_PLAYBOOK` §Two tools, one file budget.
+
+### Prior versions (and how to date a tool you find)
+
+**The counterweight to recursive improvement.** §The playbook and the
+tool grow together says polyitch changes on *every* game it touches. That
+is the point — and it is exactly how you get *"these tools used to work
+great, now there's a runaway worsening."* Eager self-improvement,
+compounded over a dozen games, with nothing to diff against.
+
+So the tools keep `prior versions\` the same way the games do.
+
+```powershell
+python "D:\DPS Polyglot UE5 Tool\tools\snapshot.py"  "why-i-froze-it"
+python "D:\DPS Polyasset UE5 Tool\tools\snapshot.py" "why-i-froze-it"
+```
+
+- **Snapshot AFTER `cargo test` passes**, never before you start. The
+  shelf is for *verified-good* states.
+- **Never overwrite, never delete one to tidy up.** KEEP-FOREVER applies
+  to the tool's own history, not only to a game's zips.
+- Source only — `target\` is build output and is gigabytes.
+
+**Paleontology.** `polyitch/CHANGELOG.md` is the stratigraphic column,
+newest layer on top. Every entry must say what changed **and what was
+wrong before it**; that second half is what lets an agent date a polyitch
+it did not build. Diagnostics:
+
+| If you observe… | You are at or after |
+|---|---|
+| A missing JS file parse-fails the whole loader | **before 0.1.1** |
+| `window.polyitch` unset when Wasm dies | **before 0.1.1** |
+| Limits checked with no idea polyasset also grafted | **before 0.1.2** |
+| `src/budget.rs` present · `.polybudget.json` written | **0.1.2+** |
+| `polyitch --version` | authoritative — trust it over the rows above |
+
+**When you suspect a runaway:** find the nearest `prior versions\` zip,
+unzip it *beside* the live tree (not over it), run `cargo test` against
+both, diff the module the CHANGELOG blames for that layer, and write down
+what regressed and how you spotted it. Do not "simplify" by deleting a
+language, a backend, or a fail-soft path.
+
+**Comparison, not just the shelf (2026-10-01).** `prior versions\` already
+kept every sealed tree. Nothing read them. `python "D:\dps phaser projects\tools\drift_guard.py"`
+parses `Commands` in `polyitch/src/cli.rs` from the newest snapshot and from
+the live tree, and fails if a subcommand disappeared. The same pass covers
+polyasset. On that date the shelf ran 7 → 8 → 9 → 10 commands and the live
+tree still had all 10 (Build through the later verbs). Polyasset ran 13 → 39
+with the same result. The optimal blend is the live source: every historical
+command is still there, and the later commands are the ones the old zips
+lack. Do not merge an old snapshot back over the live tree to "be safe."
+Diff first. A missing command is the only reason to open an old zip for code.
+
+Polyasset keeps the identical discipline — `POLYASSET_PLAYBOOK`
+§Prior versions, with its column in `ROADMAP.md` §1.
+
+### Console over GUI
+
+Douglas P. Stoothoff, for **both** polyitch and polyasset. The rule that
+reads "do not open Mixcraft, Unity, or the UE editor" is not about those
+three programs. It is the general rule:
+
+> **If a job has a command-line version, run that.** Heavy desktop UIs
+> eat RAM to open, are clunky and slow to drive, and push a lot of
+> pixels through the agent for very little information. The CLI is
+> sleek, quiet, low-bandwidth, scriptable, and it leaves a log.
+
+This is a **host-health** rule as much as a taste one. See
+`AGENTIC_SESSION_HYGIENE_PLAYBOOK` — free RAM in single digits is an
+early-warning sign, and a GUI opened "just to check something" is the
+cheapest thing to not do. Never wait on a Unity robocopy or a Mixcraft
+hydrate to run a graft; polyitch does not need them.
+
+| Instead of opening… | Run |
+|---|---|
+| Mixcraft / any DAW | `ffmpeg`, `sox` on `D:\toolchains` |
+| Unity / Godot editor | the engine's own CLI / batch mode, or `MULTI_ENGINE_REMASTER_PLAYBOOK` |
+| The Unreal Editor | UBT / commandlets, or `polyasset bridge` for asset staging |
+| Photoshop / GIMP | `polyasset encode` / `decode`, Pillow, `cwebp`, `oxipng` |
+| Visual Studio (to build one thing) | `clang` / `wasm-ld` / `cargo` from `D:\toolchains` |
+| A zip GUI | the project's packager script — never a bare `Compress-Archive` for itch |
+| A browser devtools session | a headless check that leaves a log |
+
+**When a GUI is genuinely the only way** — a visual judgement call, a
+one-off manual art pass, licensing with no CLI — say so plainly, do the
+smallest possible thing, and close it. Do not leave it open across a
+package or a build.
+
+Identical doctrine: `POLYASSET_PLAYBOOK` §Console over GUI.
+
+### The playbook and the tool grow together
+
+**This is the point of the tool, not a footnote to it.**
+
+This playbook is not finished. Neither is `D:\DPS Polyglot UE5 Tool`.
+Douglas's standing order: **each time we stumble using polyitch — now
+or on a future DPS game — improve both, in the same sitting.**
+
+And not only on a stumble. **Every game polyitch is used on is one of
+these recursive-improvement cycles — the first time and every subsequent
+time.** A game is not merely a consumer of polyitch; each real game is
+the occasion on which polyitch gets better, because a live rules kernel
+and a real `index.html` are the only things that find the gaps a
+synthetic fixture never will. **Expect to ship a tool improvement on
+every go-polyglot.** A sitting that grafted a game and changed nothing in
+`D:\DPS Polyglot UE5 Tool` is the suspicious one.
+
+Its sibling `POLYASSET_PLAYBOOK` §The playbook and the tool grow together
+carries the identical doctrine for asset formats. **The vision is the
+same for both tools.**
+
+| We hit… | Also do… |
+|---|---|
+| Glue 404 / parse-fail / one language killing the page | Fix `polyitch/src/glue.rs` (or the backend). Append a dated field note **here**. |
+| A language compiled, packaged, and never asked (the twin answers) | Fix glue/backends **and** `doctor` honesty debt. Rider v5.55 / polyitch 0.1.12: WASI + `odin_env` in generated glue; adopt sibling Grain `.wasm` and committed `c/*.wasm`; a `.wasm` in `pkg-*` the glue never fetches is a named debt. Do not treat a green compile as a live graft. |
+| A compiler flag, path, or `\\?\` gotcha | Fix the backend. Add one line to §Fail-soft glue or `TOOLCHAIN_REGISTRY`. |
+| An itch zip that does not Play | Fix the packager/glue. Update §Itch HTML zip just works. |
+| A language with no honest job | Do not ship `add(1,1)`. Update §Default language → job map if you found a better default. |
+| A sister playbook that still says the opposite | One pointer there. Do not fork a second polyglot doctrine. |
+| "We need a new compiler / workload / SDK" | Probe `TOOLCHAIN_REGISTRY.md`. If missing, unpack on **`D:\toolchains`**, never C:. If it is tens of GB, it is *certainly* D: — or you stop and ask. Then note the path in the registry *and* here. |
+
+**How (so any LLM does it the same way):**
+
+1. Fix the tool until *its* vision works (graft, fail-soft, Kind=HTML).
+2. Append a dated field note to **this** playbook. Do not weaken MUST/NEVER.
+3. Sync the three landing pads (`D:\DPS Polyglot UE5 Tool`,
+   `D:\DPS Phaser Projects`, `D:\DPS Unreal Engine Projects`) and the
+   game's `_playbooks/` copy. `tools\update_playbook_refs.py` is the belt.
+4. One field-note bullet on the sister playbooks that already point here.
+   Do not rewrite their jobs.
+5. **Any install that sitting needs goes on D:** (`D:\toolchains\<name>`).
+   This applies to polyitch *and* to any other tool the stumble required.
+   C: is not the overflow disk. A brand-new ~50 GB install on C: is a
+   failure of this step, not a judgement call.
+
+A game-only workaround that leaves polyitch and this file stale is a
+missed step, not a ship.
+
+### Default language → job map
+
+Use this unless the game's ROADMAP names a better fit. The job must be
+something the **player can notice** (or a number the game already needed).
+
+| Language | Detects | Default job |
+|---|---|---|
+| **clang** (existing `*_kernel.c`) | `tools/wasm/*_kernel.c` | Leave it. Rebuild only. Do not change ABI. |
+| **clang** (new `*_poly_kernel.c`) | same glob | New integers: feeling, chances, ranks, contract values |
+| **zig** | `zig/main.zig` | Hash, slots, feeling, "does this seed have an X" |
+| **rust** | `Cargo.toml` (not polyitch's) | Deterministic geometry / name parts / affixes |
+| **go** (TinyGo) | `go/main.go` | Sentences: death lines, inscriptions, dispatches |
+| **as** | `assembly/index.ts` | HUD rows, formation, small typed math |
+| **cpp** (emcc) | `cpp/` — **not** `Source/` | The same *kind* of math the UE5 C++ module does |
+| **csharp** | browser-wasm `.csproj`, never `*.Build.cs` | Catalog / schema / Register numbers |
+| **python** | `webpy/` only (never `tools/*.py`) | Reader / Library glosses. CDN optional. Never block boot. |
+
+C# browser Wasm is **large** (megabytes). Still ship it if asked to
+showcase C#; the JS twin is what the game actually needs. Do not vendor
+full Pyodide unless the user asked for an offline Python interpreter.
+
+### Two intensities of the ask
+
+| User said… | You do… |
+|---|---|
+| **"go polyglot on this game"** (toggle) | `doctor` → `build --graft --zip`. Compile what is already there. If doctor finds nothing: smallest impressive add (existing clang kernel, else a *real* 20-line Zig job, not `add`). |
+| **"fully showcase" / "all the languages" / "remaining vision" / "each used for what it does best"** | Read ROADMAP + AGENTS + playbooks. Add a module per backend. Wire through a JS twin. Expand toward remaining vision **additively**. Fix the tool if the graft breaks the page. Run the **original** harness. Bump `VERSION` (`0.01 × magnitude`, same title-screen spot). Ship itch **and** FULL zips. |
+| **"impress the jam" / "more languages"** in the **same** session | You may go proactive (still additive). Same as the toggle unless they also said "all" / "showcase" / "remaining vision". |
+| **"polyglot sweep" / "targets of opportunity" / "distill this" / "flashy languages"** | The game is already polyglot (or just became so). Do **§The peristaltic loop**: JS already plays; walk it for honest jobs; write those distillates in the extra languages; JS twin; bump; ship. |
+
+If they already typed a toggle phrase, do not ask a second time.
+
+### The peristaltic loop (JS front-foot, then a sweep)
+
+Douglas P. Stoothoff. This is how an *already-polyglot* DPS game keeps
+growing. It is not the first graft. It is the beat after the graft.
+
+**Why JS.** Agents talk to the user in JS because **the frame is a web
+game.** The itch zip is a browser page. The shipping client is
+`live/` / `ItchWeb/`. Casual chat (Grok in the PowerShell app, Claude,
+Aura, Codex, Cursor, whoever is in the seat) writes the next feature
+in that client, in tandem. That is not a language preference. It is
+the trunk.
+
+**The exception.** If the jam says **no, do not make a web game, it
+has to be an EXE** — desktop-only, no Kind=HTML, no browser Play
+button — then the front-foot is the **native trunk** (UE5 C++/C#,
+sokol, a shipped `.exe`). Do not invent a JS client just to keep
+this loop. Extra languages still do real jobs (native modules, not
+Wasm-in-a-zip, unless a web sidecar is also allowed). Sweep still
+happens; the distillates land beside the EXE, not instead of it.
+
+**Yes — this is the system** (web frame, the default). The user writes
+new game features in **JS** as the front-foot. The agent writes them
+**in tandem**, in casual chat. That JS ships and plays. Then the agent
+— Grok or any other — does a **fresh polyglot sweep** looking for
+**targets of opportunity**. Those **distillates** are written in the
+flashy languages (Rust, Zig, Go, AssemblyScript, C, C++, C#, Python)
+on the **new version**. The JS twin remains. The JS feature is not
+deleted.
+
+```
+  chat (JS feature)  →  the trunk plays  →  sweep  →  distill into
+  the extra languages  →  new VERSION  →  repeat
+```
+
+That squeeze — front-foot, then a wave of distillates — is the
+**peristaltic** loop. Agents do not invent a different order. They
+also do not talk C++ as the chat language of a web jam.
+
+| Phase | Who | What |
+|---|---|---|
+| **Front-foot** | User + agent in chat | Web frame: new behaviour in `live/src/*.js`. EXE-only jam: the native trunk. Plays now. |
+| **Beat** | Same sitting or the next | The feature is in. `VERSION` may already have moved for the JS work. |
+| **Sweep** | Any agent | Walk the new JS for jobs that match §Default language → job map. Honest targets only. |
+| **Distill** | Same or next version | Write those jobs in the extra languages. JS twin. Fail-soft. Do not replace `live/`. |
+| **Ship** | packager | `0.01 × magnitude`. A sweep-only pass is later polyglot polish (+0.01 – +0.03) unless the distillates are large. Itch + FULL. Keep-forever. |
+
+**When the sweep fires**
+
+- The user said **"polyglot sweep" / "targets of opportunity" / "distill this" / "flashy languages"** — do it now.
+- A feature wave just landed on an already-polyglot game (Rider after kit / fodder / look; any title after a JS arc) and they did not say "JS only" — offer the sweep, or do it in the same sitting if they already blessed this loop.
+- A first **"go polyglot" / "fully showcase"** is still the first graft (§Two intensities). This loop is what happens *after*.
+
+**When it does not fire**
+
+- Mid-sentence in a front-foot feature. Finish it. The page (or the EXE) must play.
+- The only "target" is `add(1, 1)`. Skip it.
+- You would *replace* the front-foot feature instead of twinning it. Stop.
+- The game has no extra-language modules yet — that is the toggle, not a sweep.
+- You would force a JS web client onto a jam that **forbade web games**.
+  That is the EXE exception. Use the native trunk.
+
+**What a target looks like**
+
+A new JS table, rank, hash, sentence mill, catalog, gloss, or HUD row
+that the job map already names. Example shape (Rider): appetite grades
+and the Eight Points of the Saddle landed in JS first; a later sweep
+may give ranks to Zig, catalog lines to C#, glosses to Python,
+name-parts to Rust. The JS remains the answer if Wasm is late.
+
+**Do it and say so.** The ROADMAP log names the sweep ("peristaltic
+distillate: …") the same way a first go-polyglot names itself. A silent
+extra-language file with no ledger line is a missed step.
+
+This loop is **methodology**. It lives in this playbook and in `docs/`.
+It does **not** go on title, story, Library, or HUD. HOW THIS WAS MADE
+(last in the deck) may name the extra languages **by job** after a
+sweep, still not the loop itself.
+
+### Making-of glass (the one exception)
+
+`SPLASH_AND_CREDITS_PLAYBOOK` still owns title, story, Library, HUD, win/lose.
+
+**Exception, standing:** if the game already has **HOW THIS WAS MADE** /
+dev-notes pages (last in the attract deck, for jam runners), those pages
+MAY name the extra languages **by job** and MAY say what polyitch is
+(packager, not a UE5 HTML5 export; graft; JS twin; Kind=HTML).
+
+- Dry. A number beats a paragraph. No methodology lecture.
+- Title, story, Library, HUD stay in-fiction.
+- The language **table** lives in `docs/POLYGLOT.md` (or this game's docs),
+  not on those pages.
+- If the game has no making-of pages, **do not invent a lecture on the
+  title screen.** Offer to add HOW THIS WAS MADE at the **end** of the deck,
+  or put the prose in `docs/`. Do not sneak it onto story pages.
+
+## Why this exists
+
+Jam pages reward unusual stacks. The honest DPS architecture is already
+dual-path: a static web client that always boots, and a UE5 module that
+compiles the same kernel natively. That web client is JavaScript. Pixel
+Streaming is a video feed, not a zip.
+
+What *is* impressive, and still legal on itch:
+
+| Instead of… | Do this |
+|---|---|
+| "UE5 in the browser" | Keep the JS / Phaser / Three client. Add a Rust / Zig / Go Wasm module next to it. |
+| Replacing `live/` with a Bevy page | `--graft` — inject `polyitch_glue.js`, leave the game alone |
+| Compiling `Source/*.cpp` with emcc | Leave those to UBT. Compile `tools/wasm/*_kernel.c` with clang wasm32 |
+| A Pixel Streaming itch upload | Forbidden for a jam. Scaffold only, desktop showcase only |
+| C# gameplay in the zip | .NET browser Wasm if you have a *real* Wasm `.csproj`. UE5 `*.Build.cs` is not that |
+
+The zip Kind is still **HTML**. `index.html` still sits at the archive root.
+Paths are still forward slashes. The player still clicks Play in a browser.
+
+## When to reach for polyitch
+
+- A jam asks for a language that is not C / C++ / C#, or rewards "unusual tech"
+- You already have `tools/wasm/<game>_kernel.c` and want one command to
+  rebuild it the same way `tools/build_wasm.ps1` does
+- You want a Rust (Bevy / macroquad / custom), Zig, TinyGo, AssemblyScript,
+  or Pyodide module *beside* the Phaser / UE5-web client
+- UBT is unavailable and you need the GCC/MinGW fallback for C pieces
+- You need a local server that sends `Content-Type: application/wasm`
+
+Do **not** use it to delete the JS client, to "replace Phaser with Bevy" on
+a dual-path title, or to zip `Content/*.uasset`.
+
+## Commands
+
+```powershell
+cd "D:\DPS Polyglot UE5 Tool"
+.\tools\polyitch.ps1 doctor -p "D:\DPS Phaser Projects\<game>"
+.\tools\polyitch.ps1 build --path "D:\DPS Phaser Projects\<game>" --graft --zip
+.\tools\polyitch.ps1 serve --dir "D:\DPS Phaser Projects\<game>\live" --open
+```
+
+| Command | Job |
+|---|---|
+| `build` | Detect backends, compile Wasm, generate glue, optional graft + zip |
+| `build --graft` | Inject into existing `live/index.html` or `ItchWeb/index.html` |
+| `build --zip` | Deterministic forward-slash zip; **will not overwrite** an existing zip |
+| `build --languages rust,clang,zig` | Force backends |
+| `build --cpp-gcc` | Force MinGW even if emcc exists (the UBT-down path) |
+| `serve --coi` | Correct Wasm MIME + optional SharedArrayBuffer headers |
+| `check` / `doctor` | Tools + layout + detected backends, no compile |
+| `init --graft` | Write a starter `polyitch.toml` |
+| `clean` | Remove `dist/` and `*/polyitch/` grafts. Never deletes `ItchWeb/` or `live/` |
+| `backends` | List registered languages |
+
+## How it sits on a DPS project
+
+```
+<game>/
+├── live/  or  ItchWeb/           # THE itch client. Do not replace.
+│   ├── index.html                # polyitch grafts one <script type=module>
+│   ├── *.js                      # Phaser / Three / rosebud — still the game
+│   ├── src/polyglot.js           # JS twins. The game calls this, not Wasm.
+│   └── polyitch/                 # generated modules (safe to regenerate)
+│       ├── polyitch_glue.js
+│       └── pkg-clang/*.wasm      # or pkg-rust / pkg-zig / …
+├── tools/wasm/<game>_kernel.c    # clang backend (same file UE compiles)
+├── tools/wasm/<game>_poly_kernel.c  # optional NEW integers (do not break ABI)
+├── Cargo.toml                    # optional Rust extra
+├── rust/src/lib.rs               # keep [lib] path here if you want a clean root
+├── zig/main.zig                  # optional
+├── go/main.go                    # optional (TinyGo)
+├── assembly/index.ts             # optional (AssemblyScript)
+├── cpp/main.cpp                  # optional emcc — NOT ue5/Source/
+├── csharp/*.csproj               # optional browser-wasm — NOT *.Build.cs
+├── webpy/main.py                 # optional (Pyodide; NOT tools/*.py)
+├── docs/POLYGLOT.md              # language table (not on title/story)
+└── polyitch.toml                 # optional config
+```
+
+`window.polyitch.modules.<name>` and `window.polyitch.call(name, fn, ...)`
+are the interop. The existing JS twin remains the fallback, exactly as
+`NATIVE_WASM_3D_PLAYBOOK` and `REMASTERING_PLAYBOOK` already require.
+
+## Language backends (v0.1)
+
+| Name | Detects | Produces |
+|---|---|---|
+| **clang** | `tools/wasm/*_kernel.c` | Freestanding `.wasm` via resident LLVM |
+| **rust** | `Cargo.toml` (not the tool itself) | wasm-bindgen `pkg-rust/` |
+| **cpp** | `CMakeLists.txt`, `cpp/`, `native/`, `build-wasm.*` — **not** `Source/` | emcc ES module, or GCC `.o` + README |
+| **zig** | `build.zig` / `main.zig` | `wasm32-freestanding` |
+| **go** | `go.mod` / `go/main.go` | TinyGo `-target wasm` |
+| **as** | `asconfig.json` / `assembly/index.ts` | `npx asc` |
+| **python** | `webpy/` or `[python]` in config | sources + Pyodide loader (vendor Pyodide for offline) |
+| **csharp** | a *browser Wasm* `.csproj` | `dotnet publish` — ignores `*.Build.cs` |
+
+Adding a language is one file under `src/backend/` plus a line in
+`all_backends()`. That is the flashy part.
+
+## Itch upload rules (unchanged)
+
+1. Kind = HTML
+2. `index.html` at the zip root
+3. Forward-slash entry names (`polyitch` uses the zip crate, not `Compress-Archive`)
+4. Never overwrite a previously shipped `*_itch_html.zip` (keep-forever)
+5. File-count / 500 MB warnings print before you upload.
+   Itch HTML playables choke past **~1000 files**. `-itch.zip` and
+   `_FULL.zip` are Kind=HTML (`index.html` at root). FULL is the
+   playable **plus authored source**, capped. Compiler dumps go in
+   `_ARCHIVE_FULL.zip` (the full blossoming, **no 1000-file cap**) only
+   when they would blow that cap. If the complete tree still fits, FULL
+   *is* the blossoming — no third zip. A FULL that cannot Play on itch
+   is not a FULL. ARCHIVE_FULL is not an itch HTML upload.
+6. Splash / credits stay short and dry — `SPLASH_AND_CREDITS_PLAYBOOK`.
+   Title / story / Library / HUD do **not** explain the toolchain.
+   HOW THIS WAS MADE pages (last in the deck) may name languages **by job**
+   — see §Standing rules · Making-of glass. The table lives in `docs/`.
+
+## Where the compilers live (2026-08-12)
+
+C: is tight. Extra-language compilers are on **D:**. Do not clone them back onto C:.
+
+| Tool | Path |
+|---|---|
+| polyitch | `D:\DPS Polyglot UE5 Tool\polyitch` · `tools\polyitch.ps1` |
+| Zig 0.16 | `D:\toolchains\zig` |
+| Go 1.26 + TinyGo 0.41 | `D:\toolchains\go` · `D:\toolchains\tinygo` (`TINYGOROOT`) |
+| Emscripten 6.0.5 | `D:\toolchains\emsdk` |
+| Binaryen / WABT | `D:\toolchains\binaryen\…` · `D:\toolchains\wabt\…` |
+| Rust / rustup | stays on C: (`%USERPROFILE%\.cargo`) — rustup rejects a copied toolchain |
+| LLVM clang wasm32 | stays on C: (`C:\Program Files\LLVM`) — every `build_wasm.ps1` hardcodes it |
+
+Full table: `TOOLCHAIN_REGISTRY.md`.
+
+## The "go polyglot" toggle
+
+This is a **fire-and-forget offer**, not a rewrite of the game — unless they
+also said **fully showcase / all languages / remaining vision** (§Standing
+rules · Two intensities).
+
+**What the user is saying yes to (toggle):**
+
+```powershell
+cd "D:\DPS Polyglot UE5 Tool"
+.\tools\polyitch.ps1 build --path "<game>" --graft --zip
+```
+
+That compiles whatever extra-language modules the project already has (or a tiny clang kernel if `tools/wasm/*_kernel.c` exists), injects `polyitch_glue.js` into the existing `index.html`, and writes a new zip **beside** the last one. The JS / Phaser / Three client stays the game.
+
+**What they are not saying yes to:** replacing `live/`, opening Mixcraft, Pixel Streaming, compiling UE `Source/*.cpp` with emcc, or deleting a shipped zip.
+
+**How to offer it (one sentence, then wait):**
+
+> This jam would read better with an extra-language Wasm module beside the JS client. Say **"go polyglot on this game"** and I’ll graft it without touching the playable page.
+
+If they already typed that phrase, treat it as the toggle: run the command above. Do not ask a second time.
+
+## Agent hooks — Aura, Grok Build, Claude, Codex, Cursor, others
+
+Same doctrine. None of you invent a new architecture. You **offer**, **graft**,
+or — when they asked for a full showcase — **add real jobs and fix the tool**.
+
+### Aura (editor-resident, file-amnesiac)
+
+You open the repo cold. The Session Log **Next:** line is the work order.

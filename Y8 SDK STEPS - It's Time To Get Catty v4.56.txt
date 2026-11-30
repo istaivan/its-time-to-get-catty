@@ -1,0 +1,107 @@
+Y8 SDK STEPS
+It's Time To Get Catty! v4.56
+Douglas P. Stoothoff — 2026-10-31
+
+This is the local release. Nothing has been uploaded to Y8 by this session.
+Use the existing game's entry. Do not follow the unverified admin URL or the
+incorrect controls and automatic-ad claims in the historical v4.40 draft.
+
+1. Open the portal
+   Sign in at https://developer.y8.com/ and select your studio and the existing
+   It's Time To Get Catty! game. Use its SDK Initialization tab to confirm the
+   issued IDs against live/catty-y8-ids.js:
+     appId: 6ae41e8d10ebf5837d800a2f
+     gameId: 290301
+   Keep that source file in every build. Do not replace it with an HTML-only
+   setting or clear it for itch. The portal's current UI is authoritative.
+
+2. Upload the NP ZIP
+   Choose catblaster-v4_56-NP-itch.zip, with index.html at its archive root.
+   Do not upload the normal -itch.zip or either source/archive ZIP to Y8.
+   NP has noPromo:true and noTestControls:true in catty-build.js; the source
+   live/ and normal ZIP have both false. Only NP's index includes:
+     https://cdn.y8.com/minimal-sdk/2-0/y8.min.js
+   NP hides and disables the Spotify, SoundCloud, Apple and Tidal URL buttons.
+   The in-fiction song title and musical notes remain. There are no external
+   store buttons, competitor badges or third-party advertisements.
+   Runtime layout: index.html, main.js, catty-*.js, CatTheater.js,
+   vendor/rosebud/phaser.min.js, vendor/fonts/, assets/.
+
+3. Existing SDK records
+   Leaderboard table names: arcade and boss-attack (higher score wins).
+   A signed-in player submits one positive score at the end of a run, and a
+   small catty-run cloud record. A zero score is not sent to the leaderboard.
+   Guests play without an account, CDN access, ads, purchases or payment.
+   Achievement titles: First Clear, Catty Mastery, Eighth Sector.
+   Their achievementKey fields are intentionally empty until Y8 issues real
+   keys. Copy those keys into live/catty-y8-ids.js, then build a NEW version
+   before uploading a changed ZIP. Empty keys are never sent. Already-awarded
+   or not-yet-live achievement responses do not invalidate the local score.
+
+4. Advertising behavior
+   Single-player interstitial requests come from the player's Play or Next
+   Sector choice. Never add an automatic five-second ad, death-triggered ad,
+   automatic level-clear ad or preroll. Gameplay/audio pause only in beforeAd;
+   afterAd or a failed/settled request releases that hold. A skipped or capped
+   ad continues play. Between sectors NP waits safely for Next Sector.
+   There is no banner placement and no ad required to finish. If the optional
+   extra-life reward is offered, it is explicitly optional and granted only
+   in adViewed. Declining leaves the ordinary result screen available.
+
+5. Description and controls
+   Suggested description:
+   Fly a cat through fields, rivers, canyon country and strange later skies.
+   Break enemy formations, hunt ground and river targets, collect bells and
+   power-ups, and defeat the shielded strong one. Arcade and a three-minute
+   Boss Attack mode, with original music by Douglas P. Stoothoff.
+   Suggested instructions:
+   Arrows move. Space fires. X launches homing missiles at ground targets.
+   Shift gives precision movement and shows your collision core. P pauses;
+   V mutes; M changes the music. ? opens help; Esc closes help or ends a run.
+   Touch: drag to steer, hold to fire, use a second finger for missiles.
+   Collect W/H/S/F power-ups, bells and milk tins. Hits wear down the hull;
+   a milk tin repairs it. Destroy repair works to limit the boss's shields.
+   Enter or tap starts; the attract screen selects Arcade or Boss Attack.
+   Canvas: 800 x 600, responsive FIT scaling. Target: 60 Hz logic.
+   Do not claim WASD, G shop, B repair, Shift missiles or M mute: those are
+   not this version's controls. Debug W/S/H/F/B/L/R/I/F7/F9/F10 are disabled
+   in NP; weapon upgrades are collected normally.
+   Complete the AI Declaration accurately. Ownership of original game assets
+   and music is Douglas's; aerial plate licenses are in assets/plates/PROVENANCE.json.
+
+6. Fresh media (v4.56)
+   Gameplay video: Catty_Gameplay v4.56 - Y8 1280 x 720.mp4
+   Companion: Catty_Gameplay v4.56 - Y8 960 x 720.mp4
+   One continuous 2:42 take, gameplay from frame one, H.264 + AAC. Use the
+   1280 x 720 version for Y8's video slot. Check the release receipt for its
+   measured duration, dimensions and byte size; maximum is 50 MB.
+   Use fresh Catty_v4.56_* images listed in the receipt. Standard screenshot
+   slots require exactly 760 x 570, widescreen 1280 x 720. Promo slots require
+   1920 x 1080, 1080 x 1920 and 760 x 570 respectively. Keep actual gameplay
+   in screenshot slots: no title, loading, menu, URL bar or fake composite.
+   Promo images also use this game's own art. The two video aspect variants
+   and any image crops do not alter the gameplay itself.
+   Preserve the old v2.99 and earlier media; do not upload them for v4.56.
+
+7. Test the uploaded draft before requesting review
+   Play as guest, then signed in. Check both desktop and a touch device.
+   Confirm no streaming URL buttons and no working debug keys.
+   Switch tabs and click outside: gameplay and both audio systems pause.
+   Return: respect the player's previous mute and pause choices.
+   Press P twice; V twice; open and close ? help. Check mobile layout.
+   Block the SDK: the game still boots and plays as guest.
+   Test Play and Next with an available ad, then skipped/capped/unfilled and
+   error cases. There must be no frozen screen or double sector advance.
+   Confirm score submission and cloud data for a signed-in completed run.
+   Confirm real achievements after supplying the portal-issued keys.
+   Verify image previews and the first twenty seconds of the new video.
+   Follow any actual Y8 validation feedback before submitting the update.
+
+8. Official pages checked 2026-10-31
+   https://docs.y8.com/studio/game-requirements/
+   https://docs.y8.com/sdk/intro/
+   https://docs.y8.com/sdk/advertising/
+   https://docs.y8.com/sdk/ad-placement-guidelines/
+   https://docs.y8.com/studio/media/
+   These pages govern current requirements. Passing local checks is not a
+   guarantee of Y8 editorial approval or live ad inventory.

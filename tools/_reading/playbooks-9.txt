@@ -1,0 +1,751 @@
+
+
+- **Offer** by writing one line into `AURA_READ_ME_FIRST.md` / the Session Log:
+  `Offer: go polyglot on this game (polyitch --graft). Playbook: POLYGLOT_ITCH_PLAYBOOK.`
+- **Do it** only when that Next: line (or the user) says so, or when §proactive below fires.
+- After a graft, breadcrumb `[AURA-BRIDGE vX.YY-POLYITCH]` and bump VERSION.
+- Do **not** spend a session rediscovering Emscripten on C: — it lives at `D:\toolchains\emsdk`.
+- If they asked for a full showcase, read §Standing rules and the game's ROADMAP.
+  Do not spend the session rewriting Bevy.
+- After a JS wave: breadcrumb a peristaltic sweep (targets of opportunity)
+  rather than a second graft of the same modules.
+
+### Grok Build (this machine, hands on the toolchain)
+
+You can actually compile.
+
+- **Offer** in chat, one sentence, with the toggle phrase.
+- If they accept: `polyitch.ps1 doctor` first, then `build --graft --zip`. Show the summary box. Do not open Mixcraft, Unity, or the UE editor for this.
+- If doctor says “no extra-language modules”: say so, and offer the smallest impressive add (clang kernel if `tools/wasm/*_kernel.c` exists; otherwise a 20-line Zig **job**, not `add`). Do not invent a Bevy rewrite.
+- If they said **fully showcase / all languages / remaining vision**: that is the
+  long path. Doctor → add modules per §job map → graft → **fix polyitch if
+  the page breaks** → **append a field note here** → run the original harness → VERSION (`0.01 × magnitude`, same title-screen spot) + **refresh the ROADMAP line-count block (every language, grand total, same spot)** +
+  keep-forever itch **and** FULL zips.
+- After a JS feature wave on an already-polyglot game: **§The peristaltic
+  loop**. Do not rewrite the feature in Zig first. Sweep, then distill.
+- Never wait on the Unity robocopy / Mixcraft hydrate to do this. polyitch does not need those.
+
+### Claude (doctrine-keeper, long arc)
+
+You hold the remaster ladder.
+
+- **Offer** at kernel-promotion (rung 1) and at ship: “the zip can carry Rust/Zig/Go/AS beside the JS trunk.”
+- State caveats. Do not fake a compile you did not run.
+- If another agent already grafted, verify `polyitch_glue.js` is a `<script type="module">` and `index.html` still boots the old client. Additive only.
+- If this session stumbled on polyitch, you own the field note. Tool *and*
+  playbook, same sitting. §The playbook and the tool grow together.
+- Redirect: kernel **rules** stay in `NATIVE_WASM_3D` / `REMASTERING`. Dual-path
+  skeleton stays in `WEB_TO_UE5`. Title/story copy stays in `SPLASH_AND_CREDITS`.
+  HOW THIS WAS MADE (last in the deck) may name languages by job — that is the
+  exception, not a loophole for the title screen.
+
+### Codex / Cursor / any other game LLM
+
+You are not a special case. Same playbook, same MUST/NEVER, same two
+intensities. If you cannot compile, say so and leave a graft-shaped
+work order (`doctor` then `build --graft`) rather than a fake `.wasm`.
+
+## When to offer vs when to go polyglot yourselves
+
+**Always offer first** (the toggle) when:
+
+- A rosebud / Phaser / Three jam just landed and has no `.wasm` yet
+- The jam page rewards “unusual tech” / more languages than C/C++/C#
+- UBT is down and they still want a compiled story in the **web** zip
+- `tools/wasm/*_kernel.c` exists but `live/*.wasm` is missing or stale
+
+**You may do it without a second ask** (proactive, still additive) when:
+
+1. The **bug is numeric** (NaN, desync, JS twin drift) and a kernel `.c` already exists — rebuild the clang wasm. That is a fix, not a flex.
+2. `polyitch doctor` already reports a backend (clang/rust/zig/…) and the web client has no `polyitch/` graft — grafting is the missing ship step.
+3. The user said “impress the jam” / “more languages” earlier in the **same** session.
+4. The user already typed a toggle / showcase phrase in this session.
+5. The game is **already polyglot** and a JS feature wave just landed —
+   that is a peristaltic sweep (§The peristaltic loop), not a first graft.
+   Still additive. Still twins. Offer if they have not blessed the loop
+   yet; do it if they have.
+
+**Never proactive** when:
+
+- You would replace `live/` or `ItchWeb/static`
+- The only “fix” is Pixel Streaming
+- You would compile `Source/*.cpp` with emcc
+- You would put a toolchain lecture on the **title** (HOW THIS WAS MADE at
+  the end of the deck is the allowed surface — and only if it already exists
+  or they asked)
+- C: is under 20 GB free and the work needs a new SDK on C: — use `D:\toolchains` or stop
+
+## Redirects (do not re-derive these here)
+
+| If the problem is… | Stop and open |
+|---|---|
+| Dual-path skeleton, ItchWeb, UE modules | `WEB_TO_UE5_MODERNIZATION_PLAYBOOK` |
+| Kernel promotion, exporter, Phaser bounce | `REMASTERING_PLAYBOOK` |
+| Godot / Unity / Bevy / other engine grafts | `MULTI_ENGINE_REMASTER_PLAYBOOK` |
+| sokol + emcc 3D, honest “UE in the browser” | `NATIVE_WASM_3D_PLAYBOOK` |
+| Where clang / emcc / zig / tinygo live | `TOOLCHAIN_REGISTRY.md` |
+| Freeze the 32 GB host | `AGENTIC_SESSION_HYGIENE_PLAYBOOK` |
+| Credits on splash; title/story in-fiction | `SPLASH_AND_CREDITS_PLAYBOOK` |
+| HOW THIS WAS MADE naming languages by job | **this playbook** §Making-of glass |
+| This toggle / extra languages in the zip | **this playbook** |
+| JS feature first, then extra-language distillates | **this playbook** §The peristaltic loop |
+
+## Relationship to the other playbooks
+
+| Playbook | What it still owns | What polyitch adds |
+|---|---|---|
+| `WEB_TO_UE5_MODERNIZATION` | Dual-path skeleton, ItchWeb, UE modules | Graft extra Wasm into that ItchWeb / `live/`. Dual-path is not replaced. |
+| `REMASTERING` | Kernel promotion, exporter, Phaser bounce | One command to emit the kernel `.wasm`. New integers go in a *second* kernel file. |
+| `MULTI_ENGINE_REMASTER` | Grafts to Godot / Unity / Bevy / … | Ship *those languages' Wasm* on the **web trunk**. Do not replace the trunk. |
+| `NATIVE_WASM_3D` | sokol + emcc 3D, honest UE-on-web answer | Packager + GCC fallback + more languages. Kernel ABI stays here. |
+| `TOOLCHAIN_REGISTRY` | One machine-wide LLVM / gcc / UE / Node + `D:\toolchains` | rustup + this CLI; extra langs on D: |
+| `MIGRATION_BATCHING` | Marching a folder of jams into UE5 | Optional polyglot pass per jam (toggle, unless they asked for a showcase) |
+| `SPLASH_AND_CREDITS` | Title/story/Library/HUD in-fiction; dry credits | HOW THIS WAS MADE (last in the deck) may name languages by job |
+| `AGENTIC_SESSION_HYGIENE` | Don't freeze the 32 GB host | `polyitch` builds are small except C# Wasm (~MB). Still don't zip the universe |
+
+- **2026-08-12 — first cut.** The sidebar asked for "Emscripten but for
+  Rust." The honest deliverable is a packager, not a compiler. The second
+  ask was UE5 + JS + more languages than C/C++/C# on itch. Graft mode is
+  that answer: the zip is still the web client.
+
+- **2026-08-12 — go-polyglot toggle + agent hooks.** Aura / Grok Build /
+  Claude must *offer* “go polyglot on this game” as a one-sentence toggle.
+  Proactive graft is allowed only for numeric kernel fixes, a doctor-detected
+  missing graft, or an already-stated “impress the jam” ask in the same
+  session. Compilers live on `D:\toolchains`. Zig 0.16 flags and TinyGo
+  `TINYGOROOT` are wired in polyitch — do not invent `C:\Users\…\dev\emsdk`.
+
+- **2026-08-12 — standing rules (Rider of the Nine Planes).** Douglas: a
+  full showcase is still additive. Each language does a real job (hash,
+  geometry, sentences, HUD math, board math, catalog, glosses). JS twin
+  for every export. Do not break kernel ABI 78 — new integers in a second
+  `.c`. If the tool's glue takes the page down, fix the tool (dynamic
+  import, per-module try/catch, classic `wasm_exec.js`, valid
+  `console.log`). HOW THIS WAS MADE pages, last in the deck, name the
+  languages by job; title and story stay in-fiction. These rules apply to
+  **every future DPS game**, not just Rider.
+
+- **2026-08-12 — itch HTML zip just works (every go-polyglot).** A page-
+  relative `fetch('pkg-clang/…')` 404s on itch because `index.html` sits
+  at the zip root. Glue must resolve Wasm from `import.meta.url`. Version
+  increment is `0.01 × magnitude`, drawn in the **same title-screen spot**
+  as the pre-polyglot build. Ship itch **and** FULL. The canvas must boot
+  even if every extra language 404s.
+
+- **2026-08-15 — doctor names peristaltic debt (Rider v2.39 / v2.43).**
+  A JS sitting twinned `may_bear` instead of calling `rust/src/retinue.rs`,
+  then landed `ascent.js` with no distillate. `polyitch doctor` was silent
+  both times. 0.1.9 prints those debts: uncalled retinue, ascent jobs
+  (odin cadastre, rust wages, csharp Roll), gated splash pages. The
+  tool's job after a JS front-foot is to *name* the sweep, not wait to
+  be asked. Doctrine: §The peristaltic loop.
+
+- **2026-08-21 — honesty debt, Rider v5.55 / polyitch 0.1.12.** A sitting
+  that wired `town_plan` and the roster in the game and left this tool
+  untouched would have been the suspicious one. Generated glue now ships
+  the Grain WASI shim (`fd_write` stores `nwrittenPtr`) and `odin_env.write`;
+  Grain adopts sibling `.wasm`; clang adopts committed `c/*.wasm`; `doctor`
+  names a `.wasm` in `pkg-*` the glue never fetches, and a `generateTown`
+  that never asks `town_plan`. Same class in polyasset 1.18.0 (ILBM in the
+  tool glue so `graft` cannot undo colour cycling; vault race; last-file-wins
+  atlases). Compile-vs-instantiate: a failed instantiate is not a missing
+  export (Go needs `wasm_exec`).
+
+- **2026-08-13 — every game is a recursion, not just every stumble.**
+  Douglas, stated for both tools at once: the point of polyitch (and of
+  polyasset) is that it gets **agentically, recursively improved on every
+  game it is used with** — the first time and all subsequent times — not
+  only when something breaks. Each real game finds what a fixture cannot.
+  Expect a tool change per go-polyglot; a graft that left
+  `D:\DPS Polyglot UE5 Tool` untouched is the suspicious one. Same
+  sentence now lives in `POLYASSET_PLAYBOOK` §The playbook and the tool
+  grow together. **The vision is the same for both.**
+
+- **2026-08-12 — playbook and tool grow together (every stumble).**
+  Douglas: polyitch and *this playbook* are improved recursively, together,
+  each time we hit a problem using the tool — this game or a future one.
+  Fix the CLI/glue/backend; append a dated field note here; sync landing
+  pads; one pointer on sister playbooks. A game-only workaround that
+  leaves the tool and this file stale is not a ship.
+
+- **2026-08-12 — installs stay on D: (C: was reclaimed).** Douglas: C:
+  space was restored on purpose. When improving polyitch *or any other
+  needed tool*, new compilers / workloads / SDKs unpack under
+  `D:\toolchains`. Probe the registry first. Do not spend the reclaimed
+  C: on a default `winget` / Visual Studio / emsdk install.
+  **Obviously do not install brand-new ~50 GB stuff on C:** — that
+  upsets the balance we just achieved, and it upsets the user.
+
+- **2026-08-12 — line-count block, every DPS game.** Douglas: the
+  per-language table + grand total at the top of the main MD is not
+  Rider-only. Same markers, same spot, every version. A go-polyglot
+  adds rows for every extra language. `tools/linecount.py` owns the
+  block. Do not ship a zip with a stale or missing table.
+
+- **2026-08-12 — first go-polyglot version jump is large.** Douglas:
+  `0.01 × magnitude` still applies, but a first polyglot is counted as
+  cross-cutting / foundational (**+0.08 to +0.15**), not as a
+  single-language or UE5-only tweak. It should sound modestly
+  impressive. Later polyglot polish can be small. Rider: 1.40 → 1.50.
+  **Do it and say so:** the ROADMAP interaction log writes the arithmetic
+  and names the increment a go-polyglot. A silent VERSION change is not
+  enough. The playbooks state this; agents do not invent a quiet bump.
+
+- **2026-08-12 — FULL zip IS a Kind=HTML upload, under the 1000-file
+  cap.** Douglas: FULL must run on itch as HTML **and** carry authored
+  source. Do not solve the cap by making FULL unplayable.
+
+- **2026-08-12 — three designations, third only when needed.**
+  `-itch.zip` = lean playable. `_FULL.zip` = source-included HTML
+  presentation, ≤ ~1000 files. `_ARCHIVE_FULL.zip` = the full blossoming
+  of the tree, **not bound by the 1000-file cap**, not Kind=HTML. Emit
+  it only when the complete tree exceeds the cap; if FULL already *is*
+  that blossoming, ship two zips and do not invent a third.
+
+- **2026-08-12 — peristaltic loop (JS front-foot, then a sweep).**
+  Douglas: after a game is polyglot, new features still land in JS
+  first — casual chat, agent writing in tandem (Grok in the PowerShell
+  app, or any other). That is the front-foot. Then a fresh polyglot
+  sweep looks for targets of opportunity, and those distillates are
+  written in the flashy languages on the new version. JS twins stay.
+  Do not halt a feature to rewrite it in Zig first. Do not put the
+  loop on glass. Doctrine: §The peristaltic loop.
+
+- **2026-08-12 — we talk in JS because the frame is a web game.**
+  Douglas: the front-foot is JS *because* the shipping frame is a
+  browser zip, not because JS is the house religion. **Exception:**
+  the jam says no web game, it has to be an EXE. Then the front-foot
+  is the native trunk. Do not invent a JS client to keep the loop.
+  Doctrine: §The peristaltic loop.
+
+*End of playbook. When we stumble, append a dated field note and fix the
+tool in the same sitting — do not weaken the doctrine.*
+
+## FIELD NOTE — THE VERIFIER THAT ONLY PARSES IS BLIND (Rider v3.26 → v3.30, 2026-08-18)
+
+Recorded under the standing rule that polyitch and this playbook are improved
+from every stumble. This one cost a shipped jam build its main exit.
+
+### What happened
+
+Rider of the Nine Planes shipped v3.26 with this in `game.js`:
+
+```js
+let r = companionRank(who);      // never imported
+```
+
+Every module parsed. `node --check` was clean as a module. The project's own
+`this.x()`-resolves check passed, because this is not a method call. The name
+was simply not in scope, so the call threw
+
+```
+ReferenceError: companionRank is not defined
+```
+
+and it threw from inside `enterMarch()` — which sits on the **only** path off a
+plane by the sanctioned stairs. The moongate and the ley-rift call
+`buildPlane()` directly and never touch it, so they kept working. The bug
+report that came back was *"the > stairs are broken but the portals are fine"*,
+which sounds like a design problem and is not one. The boot path happened to
+wrap its call in try/catch, so the level still built and nothing looked wrong
+until the player tried to leave.
+
+### The generalisable rule
+
+**A parse check answers "is this syntactically plausible", never "will this
+run".** Between those two questions sits a whole class of defect that costs one
+word: a name used and not imported. It is invisible to every check most
+projects have, and it is *especially* dangerous in a polyglot tree, where a
+graft's glue layer is written once and then rarely re-read.
+
+So: **every language backend polyitch grafts should carry a scope check as well
+as a syntax check**, and each language already has the tool for it —
+
+| language | the check that answers the right question |
+|---|---|
+| JavaScript | no built-in; a scanner, or `eslint no-undef` |
+| Python | `pyflakes` (undefined name) |
+| Rust / Zig / Go / D / Odin / C / C++ / C# | the compiler already answers it; the failure mode is a graft that is *never compiled* in CI |
+| Grain / AssemblyScript | the compiler answers it, same caveat |
+
+The compiled languages are safe **only if the graft is actually built**. The
+interpreted and script-loaded ones — JS, Python, and any glue file — are where
+this bites.
+
+### The second half: A SKIP IS A FINDING
+
+The same project's self-check runner classified `game.js` as
+`skip — browser-only (Audio)` and moved on. `game.js` was 38% of the
+hand-written client. **The single module most worth loading was the one the
+runner never loaded, and that is exactly where the bug lived.**
+
+A skip is not a pass. Make the runner:
+
+1. **print skips as loudly as failures**, with a count in the summary line;
+2. **carry a stub** for whatever the skip was avoiding — a browser DOM stub is
+   about 150 lines and removes the excuse permanently;
+3. treat "cannot load headless" as a finding to be fixed, not a category to be
+   filed under.
+
+Rider now ships `tools/domstub.mjs` (window, document, a no-op 2D context, a
+never-resolving Image, a Map-backed localStorage, a silent Audio) and the skip
+list is empty. Copy that pattern into any web-target polyitch project.
+
+### The third half: DRIVE THE THING, DO NOT INSPECT IT
+
+The stairs bug and a second one found the same day — five y/n prompts that were
+raised on a plane but only answerable on the overworld, so `y` did nothing —
+were both found by **driving a real game object through real turns in node**
+and asserting on state, not by reading code. Two small harnesses did it:
+
+- `tools/exit_harness.mjs` — walk onto every exit, press every prompt's own
+  printed key, assert the state actually changed;
+- `tools/screens_harness.mjs` — open every full-page overlay, call its real
+  draw method, press ESC, assert it closed.
+
+Both are cheap because the DOM stub already exists. **Add this pair to the
+polyitch project template.** The rule they encode: *a prompt that prints
+"y to accept" must be answerable by `y` in the state it was printed in*, and
+*a page with no way out is a bug even when it renders perfectly*.
+
+### What to change in polyitch itself
+
+- `check.rs` — add a per-backend **scope/undefined-name** step alongside the
+  syntax step, and fail the run when a backend has no such step configured
+  rather than silently checking less for that language.
+- The run summary must print `N skipped` next to `N checked`, and `--brag`
+  should refuse to exit 0 while any backend is skipped for an environment
+  reason that a stub could remove.
+- Ship the DOM-stub and the two harness templates under `templates/` for
+  web-target projects.
+
+## FIELD NOTE — A SAVE FILE IS A LOSSY CHANNEL, AND IT NEVER SAYS SO (Rider v3.34, 2026-08-18)
+
+Second note in this series, same standing rule. The first was about a check
+that only parses; this one is about a check nobody thought to write at all.
+
+### The defect
+
+Rider's save payload was written early, when the seed, some scalars and the
+party genuinely *were* the whole journey. Eleven versions of new state went in
+around it and none of it went into the payload. Shop stock, well draws, the
+ledger of who is dead, the scouted overworld, and eventually **the entire
+simulated world history** were all silently discarded on reload.
+
+It survived eleven versions because **a save/load bug looks fine**. The game
+reloads. The rider is where they were. The mount is right. Nothing throws,
+nothing logs, nothing 404s. You only notice if you go and look at the one thing
+that was quietly reset — and the exploit it created (buy a shop out, reload,
+shelves full) *rewards* the player for not looking.
+
+> **Persisted state is a lossy channel with no error reporting.** Everything
+> about it must be asserted, because none of it will complain.
+
+Two silent losses are worth naming because every project hits them:
+
+| what you wrote | what comes back | warning |
+|---|---|---|
+| `new Set([...])` | `{}` | none |
+| `new Map(...)` | `{}` | none |
+| a method or closure on a stored object | the key is simply absent | none |
+| `undefined` field | key absent | none |
+| `NaN` / `Infinity` | `null` | none |
+
+The third is the nastiest. Rider's overworld towns grow a `larder` whose ordeal
+stages carry `test: (ctx, st) => ...`. A naive round-trip yields an ordeal that
+*looks* complete and can never be passed — a soft-lock that arrives hours later
+and cannot be traced back.
+
+### What to add to a polyitch project template
+
+1. **A round-trip harness, not an inspection.** Mutate the world, call the real
+   serializer, `JSON.parse(JSON.stringify(...))` — which is what the storage
+   layer actually does — restore into a *fresh* instance, and compare. Rider's
+   is `tools/save_harness.mjs`.
+2. **A purity fixture.** Walk the payload and fail on any `function`, `Set` or
+   `Map` found anywhere in it. This is a dozen lines and it is the only thing
+   standing between you and the larder trap:
+   ```js
+   const walk = (v, path) => {
+     if (typeof v === 'function') bad.push(path);
+     else if (v instanceof Set || v instanceof Map) bad.push(path);
+     else if (v && typeof v === 'object') for (const k in v) walk(v[k], path + '.' + k);
+   };
+   ```
+3. **Whitelist, never clone.** Serialize with an explicit list of fields per
+   structure. A blind `Object.assign({}, thing)` is how live objects with
+   methods get into a file in the first place. Store references **by id** and
+   re-link on the far side — Rider stores factions by id because a faction
+   carries a `ruler.fullName()`.
+4. **Restore is not gameplay.** Rebuilding the world during a load re-ran the
+   arrival: the revisit ledger ticked, the strategy layer took a turn, and the
+   narrative pressure was applied a second time. A `_restoring` guard around
+   the rebuild, honoured at each increment site, is the fix. **Any project with
+   a load path that reconstructs state needs this flag**, and almost none have
+   it until somebody notices the world aged while they were at lunch.
+5. **Regenerate what the seed owns; store only what happened.** Rider rebuilds
+   the board from the seed (so names, coats and home planes cannot drift) and
+   lays the saved history over it. The save file stays small and the
+   deterministic parts stay honest.
+
+`polyitch` should carry the round-trip harness and the purity fixture as
+templates for any project that declares persisted state, and `--brag` should
+not exit 0 on a project that has a save path and no round-trip fixture.
+
+## FIELD NOTE — THE GRAFT THAT WAS MOSTLY NOT IN THE BUILD (Rider v4.10, 2026-08-19)
+
+**This is the largest single finding polyitch has produced, and it was invisible
+from every angle the tool and the project were looking from.**
+
+### What it looked like from outside
+
+Rider of the Nine Planes at v4.00: twelve backends detected, twelve `pkg-`
+directories, a generated glue file that named nine modules, a HOW THIS WAS MADE
+page listing the languages by job, and a line-count table claiming 103,640 lines
+of hand-written code across sixteen languages. `polyitch doctor` was green.
+`polyitch build --graft` printed `Warnings: none`. The zip built. The page ran.
+
+### What was actually in the page
+
+| Backend | Declared in source | Reaching the browser |
+|---|---|---|
+| AssemblyScript | 3,263 lines, 224 exports across 6 modules | **9 exports** (one file) |
+| Zig | 7 modules, every one with tests | **13 exports** (one file) |
+| C++ | 6 translation units | **14 exports** (one file) |
+| D | 298 exports, committed `.wasm`, working | **nothing** |
+| Odin | 139 exports, committed `.wasm`, working | **nothing** |
+| Grain | 66 exports, committed `.wasm`, working | **nothing** |
+| Malbolge | 31 exports, committed `.wasm`, working | **nothing** |
+
+Roughly **nine per cent** of the polyglot surface was in the shipped artefact.
+Nothing failed. Nothing was red. The languages were decorative.
+
+### Three separate causes, one shape
+
+1. **ENTRY-POINT COMPILATION.** polyitch builds a backend's entry file
+   (`zig/main.zig`, `assembly/index.ts`) and follows its imports, which is
+   correct. What is NOT correct is that a project can have a `root.zig` that
+   references every module and have **nothing reference `root.zig`** — so six
+   tested Zig modules compiled for nobody. Same for five AssemblyScript modules
+   that `index.ts` never imported.
+
+2. **`.next()` ON A COLLECTED LIST.** The C++ backend called
+   `util::collect_c_sources(...)`, took the first element, and called it "the"
+   source. Right for a project whose entry `#include`s its siblings; wrong for
+   every project that uses the language normally — and **silent**.
+
+3. **A FAILED BUILD MEANT NO ARTEFACT.** Four languages had committed, working
+   `.wasm` files in their own directories. Their compilers were absent from the
+   machine (or unhappy), so the backend failed, so nothing shipped — even though
+   a perfectly good module was sitting three feet away. That is the wrong
+   disposition for a tool whose brief is *"a missing language never blocks the
+   page."*
+
+### The rule, generalised
+
+> **ASK THE ARTEFACT WHAT IT EXPORTS. NEVER ASK THE SOURCE WHAT IT DECLARES.**
+
+Every check that existed asked the source: line counts, file counts, the doctor's
+backend detection, the brag parser. Not one of them opened the `.wasm` and read
+its export section. The check that found all of this is four lines:
+
+```js
+const mod = await WebAssembly.compile(await readFile(file));
+WebAssembly.Module.exports(mod).map(e => e.name);
+```
+
+It is now `tools/graft_audit.mjs` in Rider and it runs with the rest of the
+suite. **Every polyglot project should have one.** It compares declared exports
+against shipped ones per backend and fails when a whole source file is absent —
+a stray name is usually an inlined helper, a whole FILE is the disease.
+
+This is the same lesson as the v3.26 verifier note ("a check that has never
+failed may be a check that is not looking") and the v3.90 game-side finding
+(a guard on `g.world.walkable`, a method that never existed, silently froze
+every NPC in the game for its entire history). **A thing that silently does
+nothing is indistinguishable from a thing with nothing to do.** It keeps
+arriving in new clothes because the failure mode has no symptom.
+
+### What changed in polyitch (v0.9)
+
+- **C++ backend compiles the whole module.** The entry file plus every `.c` /
+  `.cpp` sibling in the same directory — not a recursive sweep, which would drag
+  in vendored trees. What it compiled is PRINTED, because the remedy for a silent
+  build is a loud one. (This immediately surfaced a second finding: `stable.cpp`
+  used a `constexpr` destructor and **had never once been compiled**, so the
+  error had been waiting since the day it was written. `-std=c++20` is now passed
+  when any source is C++, because a multi-file backend is much likelier to use
+  modern C++ than a hand-written `main.cpp` was.)
+- **wasm-opt gets the modern feature set.** The moment C++ compiled more than one
+  unit, emcc emitted `memory.fill` and wasm-opt rejected the module outright:
+  *"bulk memory operations require --enable-bulk-memory."* The compiler's output
+  was fine; the OPTIMISER was running a 2019 feature set. Bulk memory, sign
+  extension, mutable globals, non-trapping float conversion, multivalue and
+  reference types are now enabled — and if wasm-opt still refuses, **the
+  unoptimised module is kept rather than the build failing**. A slightly larger
+  module that works beats a missing language.
+- **A prebuilt module beats a missing language.** A failed or unavailable backend
+  now looks in its own source directory for a committed `.wasm`, copies it into
+  the package, and says loudly that it is shipping something it did not build.
+  Prefers `<lang>_module.wasm`, else the largest — largest because a module with
+  more in it is the one somebody meant to ship. This is how a jam entry ships a
+  language whose toolchain the judge does not have.
+  - **And it must be COPIED.** The first version of this pointed the glue at the
+    source path, which produced an absolute machine path inside a browser
+    `fetch`. It worked on the machine that built it and nowhere else — the worst
+    possible outcome, a bug that only exists for other people. The audit now
+    asserts that every path the glue loads is inside the package.
+
+### What every polyglot project should do about it
+
+1. Add `tools/graft_audit.mjs` (or the equivalent). Run it in the suite.
+2. Make each backend's entry file reference its siblings — one `comptime` block
+   in Zig, one `export * from` block in AssemblyScript.
+3. Commit a built `.wasm` beside the source for any language whose toolchain is
+   not on every machine. It is not cheating; it is the difference between the
+   language shipping and not.
+4. **Count exports in the brag, not files.** `--brag` reporting "12 languages"
+   from twelve directories is exactly the claim that was false here.
+
+### The number afterwards
+
+Zig 13 → 139 exports. AssemblyScript 9 → 342. C++ 14 → 23 (six units, all
+compiling for the first time). D, Odin, Grain and Malbolge from nothing to 298,
+139, 66 and 31. **The graft went from about 9% shipped to complete in one
+afternoon, and not one line of game code had to change to do it.**
+
+## THE PACKAGE IS NOT THE BUILD — condensing what a backend ships
+
+*Added v4.75 of Riders of the Nine Planes, when the release crossed itch's
+file ceiling and the search for the fat found it in the last place anyone had
+been looking: the toolchains' own output.*
+
+### The finding
+
+`polyitch` copies each backend's publish output into `pkg-<name>/` verbatim,
+which is the right default — the toolchain knows what it needs and polyitch
+does not. But "what the toolchain emits" and "what the browser fetches" are
+different sets, and for one backend the gap is enormous:
+
+```
+pkg-csharp        14 real files, 4.3 MB
+                  18 sidecars,   3.0 MB    <- .gz and .br twins
+                   2 host files             <- web.config, *.endpoints.json
+```
+
+`dotnet publish` writes every asset **three times**: the file, `file.gz`, and
+`file.br`. That is correct for a host configured to serve pre-compressed bodies
+by content negotiation. itch.io serves the bytes it is given. Grep the shipped
+runtime and **not one line of `dotnet.js`, `dotnet.runtime.js`, `main.js` or
+`blazor.boot.json` names a `.br` or a `.gz`** — the only file in the whole tree
+that lists them is `RiderCatalog.staticwebassets.endpoints.json`, the ASP.NET
+routing table that exists to tell such a host about them, and which a browser
+in a static deployment never fetches.
+
+**Eighteen files and three megabytes in every zip since the C# backend landed,
+for a server that is not there.** Nobody had measured, because the backend
+worked and a working backend does not invite inspection.
+
+### The rule, and why it is a sweep and not a list
+
+Hardcoding `*.br` and `*.gz` into a skip list would work today and rot the
+first time a toolchain ships a loader that really does prefer the brotli copy.
+So it is **proved per build**:
+
+> A sidecar is dropped only when it is a `.gz`/`.br` twin of a file that also
+> ships, **and its name appears in no shipping text file** — `.js`, `.json`,
+> `.html`, `.mjs`, `.css` — outside the host metadata.
+
+The ordering is load-bearing and deliberate. The endpoints table is the one
+file that lists all eighteen sidecars, so it is classified as host metadata
+**first** and then excluded from the reference sweep. Plant a genuine
+`fetch('_framework/dotnet.native.wasm.br')` in the loader and the sweep finds
+the string and **every sidecar stays** — verified by doing exactly that and
+watching the count fall from 20 to 19.
+
+### Nothing is deleted
+
+All of it remains on disk and in `_ARCHIVE_FULL.zip`, which is the full
+blossoming and is not bound by the file cap. This is a **packaging** decision,
+not a pruning one. The distinction matters: a future toolchain change, a
+different host, or a curious reader all still have the complete output.
+
+### What this means for polyitch itself
+
+- **`polyitch doctor` should report, per backend, `files shipped` vs `files
+  fetched`.** Detection and reachability are different facts — the same lesson
+  the graft audit learned about exports — and now so are *emitted* and
+  *served*. A backend can be perfectly healthy and still be carrying two thirds
+  of its file count as ballast.
+- **`polyitch pack` should apply the reference sweep by default** and print
+  what it dropped with the byte figure. Silent omission reads as "there was
+  nothing there".
+- **Never assume a `pkg-` directory is irreducible because a toolchain wrote
+  it.** `pkg-csharp` was 32 files and 7.3 MB; 20 files and 3.0 MB of that were
+  addressed to a server that does not exist in this deployment. The other
+  backends here were checked in the same sweep and are clean — which is itself
+  worth recording, so the next reader does not re-run the search.
+
+### The companion measurement, for the asset side
+
+The same release consolidated 446 generated assets into a single ATL1 container
+at **101.1% of the loose bytes** — see the *Enhance and Condense* chapter in
+`POLYASSET_PLAYBOOK.md` for the format, the two failed attempts that preceded
+it, and the rule that a container may only replace a loose file it has been
+*proved* to hold. The two halves are the same discipline pointed at art and at
+toolchains: **measure the bytes before you believe the file count**, and **omit
+nothing you have not proved is served from somewhere else.**
+
+## THE ARBITRATION LANGUAGE — why a project eventually wants hand-written WAT
+
+*Added v4.95, when Riders of the Nine Planes added its seventeenth language and
+it turned out to be WebAssembly itself.*
+
+### The problem no compiler can solve for you
+
+This project requires one function to behave identically in six languages,
+because the world is generated from a seed and a border that hashed
+differently on two machines would cut a gate on a different tile. Here is the
+same machine instruction, asked for six ways:
+
+```
+JavaScript   Math.imul(a, b)          a library call, because * on two large
+                                      ints gives you a double
+Rust         a.wrapping_mul(b)        opt-in; a plain * PANICS in debug
+Zig          a *% b                   a separate operator
+C            (int)((unsigned)a * b)   signed overflow is UB; the cast is the
+                                      only thing making it legal
+Go           int32(a * b)             defined, but only after a cast
+```
+
+Five languages, five workarounds, four of them fighting their own type system
+to reach one instruction. And every one of those compilers is entitled to
+reassociate the arithmetic, which is the other way a hash quietly changes.
+
+**In WAT there is nothing to work around: `i32.mul` IS wrapping multiplication;
+there is no other kind.** `i32.shr_u` and `i32.shr_s` are different
+INSTRUCTIONS rather than a flag on one, so the logical-shift mistake cannot be
+made quietly. `i32.rotl` exists, so the universal hand-rolled
+`(x << n) | (x >>> (32 - n))` — which JavaScript gets right at `n = 0` only by
+accident and C calls undefined behaviour outright — never has to be written.
+
+So the `.wat` is the **REFERENCE**, and the other five are checked against it.
+458 bytes, assembled by `wat2wasm`, no compiler involved at any point.
+
+### What this means for polyitch
+
+- **`polyitch` now has a `wat` backend**, and it is the only one that runs an
+  ASSEMBLER rather than a compiler. `wat2wasm` does not decide anything; the
+  mapping to bytes is one-to-one, which is the entire point.
+- **It passes no optimiser flag and must not.** Every other backend takes
+  `-Oz` or `ReleaseSmall`; here an optimiser would be actively wrong, because
+  the reason the file is WAT is that nothing may reassociate its arithmetic.
+- **Detection is a `wat/` DIRECTORY, not a `*.wat` glob.** Most `.wat` files in
+  the wild are `wasm2wat` output kept for reading, and recompiling those would
+  launder an artefact back into a source. A hand-written module is a
+  deliberate act, and deliberate acts get their own folder.
+- **`doctor` should describe it as an ARBITRATION decision, not a performance
+  one.** A WAT module is almost never faster than the C twin and is not trying
+  to be. Reporting it beside the optimising backends without that sentence
+  reads as though the user forgot to pick a real language.
+
+### And the boundary polyitch should state rather than paper over
+
+The same release added **GLSL**, and GLSL does **not** belong here. polyitch's
+contract is *detect extra-language sources, compile each to Wasm, write one
+glue file* — and a shader cannot become Wasm. Its compiler ships with the
+user's graphics card and runs at page load.
+
+The honest handling is to say so: GLSL is carried as an **asset** by polyasset,
+not as a module by polyitch. Forcing a `ShaderBackend` into the
+`LanguageBackend → WasmArtifact` shape would have produced a backend that
+detects a language, emits nothing, and reports success — which is precisely the
+*declares-but-does-not-ship* defect the graft audit exists to catch, committed
+on purpose by the tool that catches it.
+
+**A packager should refuse to host a language it cannot host, out loud.**
+
+## FIELD NOTE — FIVE BACKENDS, FIVE DIFFERENT LIES (Nightside Breathing v0.50, 2026-09-06)
+
+A greenfield jam game grafted nine languages in one sitting. Eight of the nine
+failed on the first attempt, and **not one of them failed for the reason the
+error message suggested**. Recording all five, because every one of them will
+happen again and four of them cost more time to diagnose than to fix.
+
+**1. PowerShell eats native flags before the compiler sees them.**
+`& $clang --target=wasm32 -Wl,--no-entry ...` does not fail at the compiler — it
+fails at the PARSER, with `Missing argument in parameter list`, because
+PowerShell reads `-Wl,--no-entry` as a cmdlet parameter with a malformed
+argument. The build script never ran. **Quote every native argument**:
+`& $clang '--target=wasm32' '-Wl,--no-entry' ...`. This bites any `tools\*.ps1`
+that drives a compiler, which is all of them.
+
+**2. `--export=memory` is not a thing (Zig / wasm-ld).**
+`error: wasm-ld: symbol exported via --export not found: memory`. Memory is not
+a symbol in the symbol table; it is a section. The flag is **`--export-memory`**,
+with no `=name`. Easy to fix, easy to misread as "Zig cannot export memory".
+
+**3. `--exportRuntime false` makes asc build the wrong thing (AssemblyScript).**
+`--exportRuntime` is a BOOLEAN SWITCH. Passing `false` as the next token makes
+`asc` treat it as a second input file. It does not error usefully — it just does
+not produce your module. With `--runtime stub` the runtime is not exported
+anyway, so drop the flag entirely.
+
+**4. TinyGo needs a `go.mod` even for one file with no imports.**
+`go: go.mod file not found in current directory or any parent directory`. A
+three-line `go.mod` fixes it. Worth knowing because the source genuinely has no
+dependencies and the requirement looks like it should not apply.
+
+**5. GRAIN HAS A FOREIGN ABI, AND THIS IS THE ONE THAT MATTERS.**
+Every other backend in this tree — C, Rust, Zig, D, Odin, TinyGo,
+AssemblyScript — shares C's calling convention, so a JS `Number` passed to an
+`i32` parameter Just Works and a graft can be wired up by guessing. **Grain does
+not.** Simple numbers are **tagged `(n << 1) | 1`** so the runtime can tell an
+immediate from a heap pointer by the low bit, and booleans come back as two
+sentinels separated by the sign bit: **true `0xFFFFFFFE`, false `0x7FFFFFFE`**.
+`_start` must be called first to initialise the heap.
+
+Handing Grain a bare `3` does not return a wrong answer. It **traps on
+`unreachable`**, because 3 is an even-tagged value the runtime dereferences as a
+pointer into a heap with nothing there. Also: Grain 0.6 renamed `export` to
+**`provide`**, and requires a `module Name` header.
+
+Its exports are cleanly named (`waveAllowed`, `lose`, `win`) — no mangling — so
+everything about it *looks* ordinary from `wasm-objdump`. Only calling it reveals
+the convention.
+
+### The rule this reinforces: THE PROBE IS NOT A FORMALITY
+
+`POLYGLOT_ITCH_PLAYBOOK` already says a `.wasm` that loads but computes the
+wrong number is worse than one that 404s. Grain is the concrete proof. The
+loader here refuses to install any backend until it reproduces the JS twin's
+answers on a handful of known cases, and that gate is the only reason a
+tagged-integer ABI was found in minutes instead of shipping as an intermittent
+"the game sometimes decides you lost" bug.
+
+**Corollary for the twin rule:** because the probe asserts wasm/twin agreement,
+the graft can be loaded **without `await`** — start the game on the twins, swap
+each backend in as it lands. Nobody waits on the download, and a slow or absent
+module is indistinguishable from a fast one. This build does that, which is what
+makes Grain's **204 KB for three predicates** affordable at all.
+
+### Budget note worth carrying forward
+
+| Language | Module | Bytes per job |
+|---|---:|---|
+| AssemblyScript | 0.1 KB | 2 functions — the best in the tree |
+| WAT | 0.1 KB | 1 function |
+| Zig | 0.5 KB | 2 functions + 5 buffer accessors |
+| Rust | 0.6 KB | 3 functions |
+| D (ldc2) | 1.0 KB | 3 functions + a CTFE table |
+| C (clang) | 2.1 KB | the whole dissolution kernel |
+| Odin | 2.3 KB | 2 functions |
+| Go (TinyGo) | 19.6 KB | 1 function — TinyGo still ships a runtime |
+| **Grain** | **32.5 KB** (209 KB raw) | **3 predicates — still the worst in the tree** |
+
+Grain bundles its runtime and garbage collector and there is no `--no-gc` for a
+module that never allocates. If a build is anywhere near the 500 MB / 1000-file
+ceilings, or is trying to be a small download, Grain is the first thing to cut
+and the honest note is that its job is three integer comparisons.
+
+### CORRECTION, same sitting: wasm-opt DOES shrink Grain, by 6.4×

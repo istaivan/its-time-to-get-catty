@@ -1,0 +1,7 @@
+v5.42 first ship attempt, 2026-11-01 10:28-10:40. All four zips packaged and verified, the itch zip
+carried no ad code and the NP zip carried catty-y8-ads.js, but SHIP FAIL came from the ship's own
+assert_exe_has_no_ads: it byte-scanned app.asar for the bare name "catty-y8-ads.js", which comments in
+main.js and catty-y8.js mention. The EXE held no ad file and no ad API (checked from the asar file table).
+The check now reads the asar file table, the ad-API markers and the packed index.html. These zips are set
+aside because their FULL/ARCHIVE copies of tools/ship_release.py still carry the over-strict check;
+--resume repackages with the corrected tool. Not shipped.

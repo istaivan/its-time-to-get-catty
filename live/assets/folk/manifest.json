@@ -1,0 +1,246 @@
+[
+  {
+    "file": "assets/folk/folk-00.png",
+    "key": "folk00",
+    "id": "wave",
+    "where": [
+      "grass",
+      "plains",
+      "prairie",
+      "savanna",
+      "forest"
+    ]
+  },
+  {
+    "file": "assets/folk/folk-01.png",
+    "key": "folk01",
+    "id": "stride",
+    "where": [
+      "grass",
+      "plains",
+      "prairie",
+      "road",
+      "savanna"
+    ]
+  },
+  {
+    "file": "assets/folk/folk-02.png",
+    "key": "folk02",
+    "id": "stride-b",
+    "where": [
+      "grass",
+      "plains",
+      "road",
+      "prairie"
+    ]
+  },
+  {
+    "file": "assets/folk/folk-03.png",
+    "key": "folk03",
+    "id": "pail",
+    "where": [
+      "grass",
+      "road",
+      "plains",
+      "prairie"
+    ]
+  },
+  {
+    "file": "assets/folk/folk-04.png",
+    "key": "folk04",
+    "id": "picnic",
+    "where": [
+      "grass",
+      "plains",
+      "prairie",
+      "savanna"
+    ]
+  },
+  {
+    "file": "assets/folk/folk-05.png",
+    "key": "folk05",
+    "id": "laundry",
+    "where": [
+      "grass",
+      "plains",
+      "prairie"
+    ]
+  },
+  {
+    "file": "assets/folk/folk-06.png",
+    "key": "folk06",
+    "id": "kittens",
+    "where": [
+      "grass",
+      "plains",
+      "prairie",
+      "savanna"
+    ]
+  },
+  {
+    "file": "assets/folk/folk-07.png",
+    "key": "folk07",
+    "id": "umbrella",
+    "where": [
+      "grass",
+      "plains",
+      "prairie",
+      "hills"
+    ]
+  },
+  {
+    "file": "assets/folk/folk-08.png",
+    "key": "folk08",
+    "id": "flowers",
+    "where": [
+      "grass",
+      "plains",
+      "grove",
+      "prairie"
+    ]
+  },
+  {
+    "file": "assets/folk/folk-09.png",
+    "key": "folk09",
+    "id": "sleep",
+    "where": [
+      "grass",
+      "forest",
+      "plains",
+      "prairie"
+    ]
+  },
+  {
+    "file": "assets/folk/folk-10.png",
+    "key": "folk10",
+    "id": "kite",
+    "where": [
+      "grass",
+      "plains",
+      "hills",
+      "prairie"
+    ]
+  },
+  {
+    "file": "assets/folk/folk-11.png",
+    "key": "folk11",
+    "id": "painter",
+    "where": [
+      "grass",
+      "plains",
+      "grove"
+    ]
+  },
+  {
+    "file": "assets/folk/folk-12.png",
+    "key": "folk12",
+    "id": "rowboat",
+    "where": [
+      "lake",
+      "river",
+      "coast"
+    ]
+  },
+  {
+    "file": "assets/folk/folk-13.png",
+    "key": "folk13",
+    "id": "sailboat",
+    "where": [
+      "lake",
+      "coast"
+    ]
+  },
+  {
+    "file": "assets/folk/folk-14.png",
+    "key": "folk14",
+    "id": "canoe",
+    "where": [
+      "lake",
+      "river"
+    ]
+  },
+  {
+    "file": "assets/folk/folk-15.png",
+    "key": "folk15",
+    "id": "swan",
+    "where": [
+      "lake",
+      "river",
+      "coast"
+    ]
+  },
+  {
+    "file": "assets/folk/folk-16.png",
+    "key": "folk16",
+    "id": "duck",
+    "where": [
+      "lake",
+      "river",
+      "marsh"
+    ]
+  },
+  {
+    "file": "assets/folk/folk-17.png",
+    "key": "folk17",
+    "id": "fisher",
+    "where": [
+      "lake",
+      "river",
+      "coast"
+    ]
+  },
+  {
+    "file": "assets/folk/folk-18.png",
+    "key": "folk18",
+    "id": "skiff",
+    "where": [
+      "lake",
+      "river"
+    ]
+  },
+  {
+    "file": "assets/folk/folk-19.png",
+    "key": "folk19",
+    "id": "bicycle",
+    "where": [
+      "road"
+    ]
+  },
+  {
+    "file": "assets/folk/folk-20.png",
+    "key": "folk20",
+    "id": "bottle-cart",
+    "where": [
+      "road"
+    ]
+  },
+  {
+    "file": "assets/folk/folk-21.png",
+    "key": "folk21",
+    "id": "raft",
+    "where": [
+      "lake",
+      "river",
+      "coast"
+    ]
+  },
+  {
+    "file": "assets/folk/folk-22.png",
+    "key": "folk22",
+    "id": "horse-cart",
+    "where": [
+      "road",
+      "plains"
+    ]
+  },
+  {
+    "file": "assets/folk/folk-23.png",
+    "key": "folk23",
+    "id": "swimmer",
+    "where": [
+      "lake",
+      "river",
+      "coast"
+    ]
+  }
+]

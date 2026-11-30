@@ -1,0 +1,216 @@
+{
+  "game": "It's Time To Get Catty!",
+  "use": "Scrolling ground plates. Each sector atlas bands one of these overhead photographs (two crops, serpentine-flipped at their joins so the scrolling ground has no cut line) under painted rivers and roads. Provenance stays in this file and the batch note. Plates 11-21 added in v4.40, licenses checked from Wikimedia Commons extmetadata at fetch time (Public domain or CC0 only); a labelled globe, an oblique city aerial, and a grocery storefront offered by the same search were looked at and refused.",
+  "plates": [
+    {
+      "title": "Fields between Bangkok and Khao Yai, seen from Bangkok-Japan airliner.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Fields_between_Bangkok_and_Khao_Yai%2C_seen_from_Bangkok-Japan_airliner.jpg",
+      "license": "CC0",
+      "credit": "Syced",
+      "creditLine": "Own work",
+      "description": "Fields between Bangkok and Khao Yai, seen from Bangkok-Japan airliner",
+      "file": "plate01.jpg",
+      "bytes": 173443
+    },
+    {
+      "title": "Fields between Bangkok and Khao Yai, seen from Bangkok-Japan airliner 5.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Fields_between_Bangkok_and_Khao_Yai%2C_seen_from_Bangkok-Japan_airliner_5.jpg",
+      "license": "CC0",
+      "credit": "Syced",
+      "creditLine": "Own work",
+      "description": "Fields between Bangkok and Khao Yai, seen from Bangkok-Japan airliner",
+      "file": "plate02.jpg",
+      "bytes": 134751
+    },
+    {
+      "title": "Ocean waves drone view of Palm Coast beach.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Ocean_waves_drone_view_of_Palm_Coast_beach.jpg",
+      "license": "CC0",
+      "credit": "Lance Asper lance_asper",
+      "creditLine": "https://unsplash.com/photos/O79h8KzusIc Image at the Wayback Machine Gallery at the Wayback Machine",
+      "description": "Palm Coast, United States",
+      "file": "plate03.jpg",
+      "bytes": 102794
+    },
+    {
+      "title": "Grand Canyon National Park - Mountain cirque from above (Unsplash).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_National_Park_-_Mountain_cirque_from_above_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "credit": "Matt Nelson mnelson",
+      "creditLine": "https://unsplash.com/photos/xndHhTH2Ejc archive copy at the Wayback Machine",
+      "description": "Grand Canyon National Park - Matt Nelson 2017-02-06",
+      "file": "plate04.jpg",
+      "bytes": 140894
+    },
+    {
+      "title": "Snow in a forest from above (Unsplash).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Snow_in_a_forest_from_above_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "credit": "Nathan Anderson nathananderson",
+      "creditLine": "https://unsplash.com/photos/UEzo86enGbk Image at the Wayback Machine Gallery at the Wayback Machine",
+      "description": "Silverthorne, United States",
+      "file": "plate05.jpg",
+      "bytes": 219211
+    },
+    {
+      "title": "A Delta Oasis in Southeastern Kazakhstan.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_Delta_Oasis_in_Southeastern_Kazakhstan.jpg",
+      "license": "Public domain",
+      "credit": "NASA Earth Observatory images by Joshua Stevens, using Landsat data from the U.S. Geological Survey. Story by Adam Voiland.",
+      "creditLine": "https://earthobservatory.nasa.gov/images/146552/a-delta-oasis-in-southeastern-kazakhstan",
+      "description": "Seen from space, the Ili River Delta contrasts sharply with the beige deserts of southeastern Kazakhstan. When the Operational Land Imager (OLI) on Landsat 8 acquired this natural-color image on March 7, 2020, the delta was just starting to",
+      "file": "plate06.jpg",
+      "bytes": 352607
+    },
+    {
+      "title": "A \u201cNew Delta\u201d in the Desert (153752 - 20181128 lrg).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_%E2%80%9CNew_Delta%E2%80%9D_in_the_Desert_%28153752_-_20181128_lrg%29.jpg",
+      "license": "Public domain",
+      "credit": "NASA Earth Observatory images by Lauren Dauphin, using Landsat data from the U.S. Geological Survey. Story by Adam Voiland.",
+      "creditLine": "This image or video was catalogued by Goddard Space Flight Center of the United States National Aeronautics and Space Administration (NASA) under Photo ID: 153752 .",
+      "description": "Part of a major push to green Egypt\u2019s deserts, the New Delta project aims to transform 2.2 million feddans (9,240 square kilometers, or 3,500 square miles) of mostly barren desert west of the Nile Delta into productive farmland. The OLI (Op",
+      "file": "plate07.jpg",
+      "bytes": 149996
+    },
+    {
+      "title": "Alluvial fan, Taklimakan Desert, XinJiang Province, China, NASA, ASTER.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Alluvial_fan%2C_Taklimakan_Desert%2C_XinJiang_Province%2C_China%2C_NASA%2C_ASTER.jpg",
+      "license": "Public domain",
+      "credit": "NASA/GSFC/METI/ERSDAC/JAROS, and U.S./Japan ASTER Science Team",
+      "creditLine": "http://asterweb.jpl.nasa.gov/gallery-detail.asp?name=fan",
+      "description": "A vast alluvial fan blossoms across the desolate landscape between the Kunlun and Altun mountain ranges that form the southern border of the Taklimakan Desert in China\u2019s XinJiang Province. The left side is the active part of the fan, and ap",
+      "file": "plate08.jpg",
+      "bytes": 293321
+    },
+    {
+      "title": "Palm Desert and Bermuda Dunes California from air.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Palm_Desert_and_Bermuda_Dunes_California_from_air.jpg",
+      "license": "CC0",
+      "credit": "Northwalker",
+      "creditLine": "Own work",
+      "description": "Aerial view of Palm Desert, California, and Bermuda Dunes, California, from the Air",
+      "file": "plate09.jpg",
+      "bytes": 204138
+    },
+    {
+      "title": "Lena River Delta - Landsat 2000.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Lena_River_Delta_-_Landsat_2000.jpg",
+      "license": "Public domain",
+      "credit": "none (Landsat)",
+      "creditLine": "http://visibleearth.nasa.gov/view_detail.php?id=3451 Visible Earth v1 ID: 18024 Credit: Image provided by the USGS EROS Data Center Satellite Systems Branch. This image is part of the ongoing Landsat Earth as Art series. This image was acqu",
+      "description": "Lena River Delta. False-color composite image made using shortwave infrared, infrared, and red wavelengths.",
+      "file": "plate10.jpg",
+      "bytes": 362677
+    },
+    {
+      "title": "Mississippi delta from space.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Mississippi_delta_from_space.jpg",
+      "license": "Public domain",
+      "credit": "NASA",
+      "creditLine": "http://photojournal.jpl.nasa.gov/catalog/PIA03497  en wiki, uploaded by Darwinek",
+      "description": "Mississippi River Delta from space. This image was acquired on May 24, 2001 by the Advanced Spaceborne Thermal Emission and Reflection Radiometer (ASTER) on NASA's Terra satellite. Hurricanes Katrina and Rita destroyed m",
+      "file": "plate11.jpg",
+      "bytes": 365917
+    },
+    {
+      "file": "plate12.jpg",
+      "title": "Namibia Dunes (ASTER).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Namibia_Dunes_(ASTER).jpg",
+      "license": "Public domain",
+      "credit": "NASA/METI/AIST/Japan Space Systems, and U.S./Japan ASTER Science Team",
+      "creditLine": "This image or video was catalogued by Jet Propulsion Laboratory of the United States National Aeronautics and Space Administration (NASA)\u00a0under Photo\u00a0ID: dunesnamib.",
+      "description": "In central Namibia are long straight dunes along the western edge of the Kalahari Desert. Farmers and ranchers wage a constant losing battle with the sand dunes that cover once fertile lands. The imag",
+      "bytes": 418342
+    },
+    {
+      "file": "plate13.jpg",
+      "title": "Grand Canyon from Landsat 8.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_from_Landsat_8.jpg",
+      "license": "CC0",
+      "credit": "U.S. Geological Survey",
+      "creditLine": "https://www.flickr.com/photos/27784370@N05/11188773133/",
+      "description": "This image of the Grand Canyon in the southwestern U.S. is a mosaic of two Landsat 8 scenes from Oct 31 and Nov 9, 2013. Designated as a national park in 1919, the Grand Canyon has breathtaking views ",
+      "bytes": 239764
+    },
+    {
+      "file": "plate14.jpg",
+      "title": "Aerial view of a forest 1 (Unsplash).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_a_forest_1_(Unsplash).jpg",
+      "license": "CC0",
+      "credit": "Maria Mekht maria_mekht",
+      "creditLine": "https://unsplash.com/photos/qoIHdN6b8kU Image at the Wayback Machine  Gallery at the Wayback Machine",
+      "description": "Maria Mekht 2016",
+      "bytes": 327382
+    },
+    {
+      "file": "plate15.jpg",
+      "title": "Elephant Island by Landsat 8.jpeg",
+      "page": "https://commons.wikimedia.org/wiki/File:Elephant_Island_by_Landsat_8.jpeg",
+      "license": "Public domain",
+      "credit": "NASA Earth Observatory image by Joshua Stevens, using Landsat data from the U.S. Geological Survey. Story by Kasha Patel.",
+      "creditLine": "https://earthobservatory.nasa.gov/images/147696/elephant-island",
+      "description": "When explorer Ernest Shackleton and the crew of Endurance lost their ship to crushing pack ice in the Weddell Sea in 1915, their chances of survival seemed dim. The 28 men spent months drifting on ice",
+      "bytes": 75587
+    },
+    {
+      "file": "plate16.jpg",
+      "title": "Karymsky Volcano, Kamchatka (ASTER).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Karymsky_Volcano,_Kamchatka_(ASTER).jpg",
+      "license": "Public domain",
+      "credit": "NASA/METI/AIST/Japan Space Systems, and U.S./Japan ASTER Science Team",
+      "creditLine": "This image or video was catalogued by Jet Propulsion Laboratory of the United States National Aeronautics and Space Administration (NASA)\u00a0under Photo\u00a0ID: karymsky.",
+      "description": "On December 19, 2006 ASTER captured this image of Karymsky volcano erupting in the Russian Far East. Karymsky is one of numerous active volcanoes on the Kamchatka peninsula in Russian Siberia. The hot",
+      "bytes": 236262
+    },
+    {
+      "file": "plate17.jpg",
+      "title": "Using Satellites to Study Svalbard\u2019s Growing Season.jpeg",
+      "page": "https://commons.wikimedia.org/wiki/File:Using_Satellites_to_Study_Svalbard%E2%80%99s_Growing_Season.jpeg",
+      "license": "Public domain",
+      "credit": "NASA Earth Observatory images by Joshua Stevens, using Landsat data from the U.S. Geological Survey and NDVI data from Karlsen et al. (2014). Caption ",
+      "creditLine": "https://earthobservatory.nasa.gov/images/86468/using-satellites-to-study-svalbards-growing-season",
+      "description": "Based on its northerly location\u2014above the Arctic Circle and just 1,300 kilometers (800 miles) from the North Pole\u2014the remote Norwegian archipelago of Svalbard seems like it should be a barren land of ",
+      "bytes": 361471
+    },
+    {
+      "file": "plate18.jpg",
+      "title": "Barotse Floodplain (MODIS 2018-05-09).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Barotse_Floodplain_(MODIS_2018-05-09).jpg",
+      "license": "Public domain",
+      "credit": "Jeff Schmaltz, MODIS Land Rapid Response Team, NASA GSFC",
+      "creditLine": "This image or video was catalogued by Goddard Space Flight Center of the United States National Aeronautics and Space Administration (NASA)\u00a0under Photo\u00a0ID: 2018-05-09.",
+      "description": "The Barotse Floodplain spans more than 2,123 square miles (5,500 sq. km) along the upper Zambezi River near the border with Angola. During the rainy season (October to May), the river overflows so str",
+      "bytes": 186898
+    },
+    {
+      "file": "plate19.jpg",
+      "title": "Pontic Range, Turkey (ASTER).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Pontic_Range,_Turkey_(ASTER).jpg",
+      "license": "Public domain",
+      "credit": "NASA/METI/AIST/Japan Space Systems, and U.S./Japan ASTER Science Team",
+      "creditLine": "This image or video was catalogued by Jet Propulsion Laboratory of the United States National Aeronautics and Space Administration (NASA)\u00a0under Photo\u00a0ID: pontic.",
+      "description": "More than 70% of the world\u2019s hazelnuts come from Turkey, and about 60% come from the Eastern Black Sea region on the slopes of the Pontic mountain range, around the ancient coastal city of Giresun. Th",
+      "bytes": 348703
+    },
+    {
+      "file": "plate20.jpg",
+      "title": "Lake Balkhash by Landsat 8.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Lake_Balkhash_by_Landsat_8.jpg",
+      "license": "Public domain",
+      "credit": "NASA Earth Observatory images by Joshua Stevens, using Landsat data from the U.S. Geological Survey. Story by Kathryn Hansen.",
+      "creditLine": "https://earthobservatory.nasa.gov/images/91230/lake-balkhash",
+      "description": "The Aral Sea and Lake Balkhash have a lot in common. Both lakes are located in an arid part of Central Asia; both are somewhat saline; and neither has an outlet. But after the desiccation of the Aral ",
+      "bytes": 277795
+    },
+    {
+      "title": "Yukon Delta, Alaska.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Yukon_Delta,_Alaska.jpg",
+      "license": "Public domain",
+      "credit": "Jesse Allen and Robert Simmon",
+      "creditLine": "NASA Earth Observatory",
+      "description": "Natural-colour image of the Yukon Delta. Looking a little like branching and overlapping blood vessels, the rivers and streams flow through circuitous channels toward the sea, passing and feeding a multitude of coastal p",
+      "file": "plate21.jpg",
+      "bytes": 337579
+    }
+  ]
+}

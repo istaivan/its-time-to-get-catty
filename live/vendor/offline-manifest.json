@@ -1,0 +1,383 @@
+{
+ "assets": {
+  "https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js": {
+   "bytes": 13188,
+   "path": "vendor/webfont.js",
+   "sha256": "81016ac6be850b72df5d4faa0c3cec8e2c1b0ba0045712144a6766adfad40bee"
+  },
+  "https://play.rosebud.ai/assets/Shot5.png.png?V0Xq": {
+   "bytes": 194,
+   "path": "assets/cdn/Shot5.png.png",
+   "sha256": "1b6d95a32475aa46cbfdfc5c82533706e892f4da2c369d51a988eee7ba080b92"
+  },
+  "https://play.rosebud.ai/assets/Shot6.png.png?Xpby": {
+   "bytes": 161,
+   "path": "assets/cdn/Shot6.png.png",
+   "sha256": "85d8c2f7a6d2fb987259d4921bf8fabada4596242fe730df60721449e473a7c6"
+  },
+  "https://play.rosebud.ai/assets/Starfield_01-1024x1024.png.png?CxIK": {
+   "bytes": 78800,
+   "path": "assets/cdn/Starfield_01-1024x1024.png.png",
+   "sha256": "f62431066a5853af3d53804805d17b942bb77d82f01b0a557eb684eaae207248"
+  },
+  "https://play.rosebud.ai/assets/air01.jpg?9bA3": {
+   "bytes": 16663,
+   "path": "assets/cdn/air01.jpg",
+   "sha256": "cbfd43d25798a315f55dc244db6f00b89dcd803f14d4117ed7db180ef78fce02"
+  },
+  "https://play.rosebud.ai/assets/air02.jpg?IwF4": {
+   "bytes": 13077,
+   "path": "assets/cdn/air02.jpg",
+   "sha256": "97acfeddcea160c6cf79dfba3167b6a7258daea2b04d2746fb1ad5529c99ad81"
+  },
+  "https://play.rosebud.ai/assets/air03.jpg?OUuW": {
+   "bytes": 17960,
+   "path": "assets/cdn/air03.jpg",
+   "sha256": "b29582a6686ddfbb98f807c901f1bb2841518658e88e3439cd6a24bf51edd0b4"
+  },
+  "https://play.rosebud.ai/assets/air04.jpg?7kpZ": {
+   "bytes": 13221,
+   "path": "assets/cdn/air04.jpg",
+   "sha256": "3f83f3df53a339a325ff6c4affa621b05dd7f9509c4c58ac41b403a66d7bf833"
+  },
+  "https://play.rosebud.ai/assets/air05.jpg?9m4c": {
+   "bytes": 15139,
+   "path": "assets/cdn/air05.jpg",
+   "sha256": "314cd8fdd5451864b613fb4df7fe8d265cadd8391ebe454b06dea690cce486ce"
+  },
+  "https://play.rosebud.ai/assets/air06.jpg?ALYZ": {
+   "bytes": 18216,
+   "path": "assets/cdn/air06.jpg",
+   "sha256": "d52439e887e01a550f3b483f7938e27902a907198b0ea950b9c27cb1578c2bfd"
+  },
+  "https://play.rosebud.ai/assets/air07.jpg?4O8T": {
+   "bytes": 11209,
+   "path": "assets/cdn/air07.jpg",
+   "sha256": "066f3be45ae122ba53d1d62420cee938db2a292032923f398cf57f2b4c3e82b5"
+  },
+  "https://play.rosebud.ai/assets/bird01.png?HoE5": {
+   "bytes": 34858,
+   "path": "assets/cdn/bird01.png",
+   "sha256": "c49fa53a78c4b9a219c975777de1242e64d4066a4449a3a034c75d0ca97f29ef"
+  },
+  "https://play.rosebud.ai/assets/bird02.png?NdfY": {
+   "bytes": 56717,
+   "path": "assets/cdn/bird02.png",
+   "sha256": "066dceffa9147266ef120198eb12152e2f72ce3f3bbe7447b928909d5db58479"
+  },
+  "https://play.rosebud.ai/assets/bird03.png?DELo": {
+   "bytes": 41180,
+   "path": "assets/cdn/bird03.png",
+   "sha256": "270286589ce118bc232b4476fc17d4bbad256d5fd62f3400d51eaed86c9895be"
+  },
+  "https://play.rosebud.ai/assets/bird04.png?O1kg": {
+   "bytes": 65806,
+   "path": "assets/cdn/bird04.png",
+   "sha256": "f0675af735a777cb730031496a1caf4a61e9cad41ab7efa447ffb56a29352188"
+  },
+  "https://play.rosebud.ai/assets/bird05.png?mwW8": {
+   "bytes": 37026,
+   "path": "assets/cdn/bird05.png",
+   "sha256": "9bef8c9cb7f2e5d3984a9c3d4508d2735c2d0004b2ba16b066d125b628a3ad81"
+  },
+  "https://play.rosebud.ai/assets/boss.png.png?vkSN": {
+   "bytes": 2447,
+   "path": "assets/cdn/boss.png.png",
+   "sha256": "623a5196fc6da95c391fcf8fd205fa749f0ee0a4bd3426085668f07404e1761f"
+  },
+  "https://play.rosebud.ai/assets/bossspawn.wav.wav?tIvy": {
+   "bytes": 493028,
+   "path": "assets/cdn/bossspawn.wav.wav",
+   "sha256": "324c7ff74e0c3315546491a20b530c89beb51f769d1e9c9be514db69ff3325e3"
+  },
+  "https://play.rosebud.ai/assets/castle01.jpg?4zMo": {
+   "bytes": 66024,
+   "path": "assets/cdn/castle01.jpg",
+   "sha256": "6a27dea5b610e381804d36ea96fbf46b7c91805bc0ef6c4a1a3e28b8f1628181"
+  },
+  "https://play.rosebud.ai/assets/castle02.jpg?54ru": {
+   "bytes": 20573,
+   "path": "assets/cdn/castle02.jpg",
+   "sha256": "1b04b63ba4191abf4fd9d62f27504a7961fe7bd28d5938e1f7ad9c512eeec312"
+  },
+  "https://play.rosebud.ai/assets/castle03.jpg?b9kI": {
+   "bytes": 21496,
+   "path": "assets/cdn/castle03.jpg",
+   "sha256": "e01ee29cb151293dc545194545617067abe71a57ee485ebdff514d4b05cfa6d4"
+  },
+  "https://play.rosebud.ai/assets/castle04.jpg?G0Q2": {
+   "bytes": 27783,
+   "path": "assets/cdn/castle04.jpg",
+   "sha256": "72837b9ac1b500aedf2e49c6061b8d44b9db8a474383faec96f878a6132a3612"
+  },
+  "https://play.rosebud.ai/assets/cat_sheet JPG.jpg?YmtH": {
+   "bytes": 4216,
+   "path": "assets/cdn/cat_sheet_JPG.jpg",
+   "sha256": "e49a7a5cb9dd279937d5a951d18fbdb6d26a458e42ff133f574c2c6c0b756458"
+  },
+  "https://play.rosebud.ai/assets/dogship.png?lC5f": {
+   "bytes": 138019,
+   "path": "assets/cdn/dogship.png",
+   "sha256": "03b0fa0e39c83b1823cc8cd669a5066a5173a7ae4b8c3959fbe67847a581678d"
+  },
+  "https://play.rosebud.ai/assets/enemies2.jpg?arte": {
+   "bytes": 894754,
+   "path": "assets/cdn/enemies2.jpg",
+   "sha256": "faca283a555515c82c4173061ea6ffb5317d464edb7fbcc7c744157ba5bd3c81"
+  },
+  "https://play.rosebud.ai/assets/enemies3.jpg?WdUd": {
+   "bytes": 900227,
+   "path": "assets/cdn/enemies3.jpg",
+   "sha256": "3efb57076e42b909338927105a1805f1a30609987fe72de52d064bd1b50a8e82"
+  },
+  "https://play.rosebud.ai/assets/enemies4.jpg?Vhg1": {
+   "bytes": 881182,
+   "path": "assets/cdn/enemies4.jpg",
+   "sha256": "b089249578bb75b5a8c16b73f974486a83671281acce848a96de825306083fdf"
+  },
+  "https://play.rosebud.ai/assets/enemyexplosion.wav.wav?7Lz5": {
+   "bytes": 92234,
+   "path": "assets/cdn/enemyexplosion.wav.wav",
+   "sha256": "68ed50af376570875807c86c3abd8e8e8c44e1437434f205995cc9e945e3e6b3"
+  },
+  "https://play.rosebud.ai/assets/fortress01.jpg?Y3kV": {
+   "bytes": 8454,
+   "path": "assets/cdn/fortress01.jpg",
+   "sha256": "64d142f09501dd21e3b129fe916536bed17c7d843bbf8da2b9e1088e78b91a66"
+  },
+  "https://play.rosebud.ai/assets/fortress02.jpg?sr4h": {
+   "bytes": 11544,
+   "path": "assets/cdn/fortress02.jpg",
+   "sha256": "7b58c6e2d417f61b1a77b97d065b759f9d1ac251617db216fc5daeb026f6da51"
+  },
+  "https://play.rosebud.ai/assets/fortress03.jpg?iuY9": {
+   "bytes": 18035,
+   "path": "assets/cdn/fortress03.jpg",
+   "sha256": "84a8176ee1bd2af96020a88eafaa8bba3a114bae68d8b5b9b4f7cc373ce0943d"
+  },
+  "https://play.rosebud.ai/assets/fortress04.jpg?nLKQ": {
+   "bytes": 4743,
+   "path": "assets/cdn/fortress04.jpg",
+   "sha256": "1efaafccd424ef5dedb147e37ccbb726bf0822924f7c8b4fb156564de6c02243"
+  },
+  "https://play.rosebud.ai/assets/fortress05.jpg?bnLw": {
+   "bytes": 9221,
+   "path": "assets/cdn/fortress05.jpg",
+   "sha256": "114e05571aa4440bd465734ca2db63da10b6563f9de644d4599e01a8d906f54c"
+  },
+  "https://play.rosebud.ai/assets/gameover.wav.wav?FaYq": {
+   "bytes": 192968,
+   "path": "assets/cdn/gameover.wav.wav",
+   "sha256": "24c38b693edf129159ec64432d62d306e7dac293c003bfa9adfdca45101e8838"
+  },
+  "https://play.rosebud.ai/assets/ground01.jpg?EjyQ": {
+   "bytes": 5794,
+   "path": "assets/cdn/ground01.jpg",
+   "sha256": "25b19668ac069913fd6d4917d806e64dc9514e79a30f2da84ec808502a1e16b8"
+  },
+  "https://play.rosebud.ai/assets/ground02.jpg?n44E": {
+   "bytes": 5930,
+   "path": "assets/cdn/ground02.jpg",
+   "sha256": "4eb75867e74e9bfe67d16b12a718d4cb0b6e035b51d57fe1d5c5dc8c05dce79e"
+  },
+  "https://play.rosebud.ai/assets/ground03.jpg?Dnhm": {
+   "bytes": 5930,
+   "path": "assets/cdn/ground03.jpg",
+   "sha256": "4eb75867e74e9bfe67d16b12a718d4cb0b6e035b51d57fe1d5c5dc8c05dce79e"
+  },
+  "https://play.rosebud.ai/assets/ground04.jpg?SWx5": {
+   "bytes": 6829,
+   "path": "assets/cdn/ground04.jpg",
+   "sha256": "0f9a6ed1fa21e16bd39c5ba6d51f6985bba2a93f1f84099290a91ad95f8c9f97"
+  },
+  "https://play.rosebud.ai/assets/ground05.jpg?VIx5": {
+   "bytes": 2568,
+   "path": "assets/cdn/ground05.jpg",
+   "sha256": "a76706ca9b5e802e6780da8a5e16af79d58e0e888b07990e2833c52203b743e0"
+  },
+  "https://play.rosebud.ai/assets/klipartz.com.png.png?wYCW": {
+   "bytes": 1874697,
+   "path": "assets/cdn/klipartz.com.png.png",
+   "sha256": "dece3f5de7856da15808a62536102e435b997dae1be8ce9350f90789858f927c"
+  },
+  "https://play.rosebud.ai/assets/mouse01.png?3w11": {
+   "bytes": 79235,
+   "path": "assets/cdn/mouse01.png",
+   "sha256": "091b5d7a3dc7570b4f5b9bd317204cb36ee7abc90650697bb5273ccf396350af"
+  },
+  "https://play.rosebud.ai/assets/mouse02.png?IFXf": {
+   "bytes": 73745,
+   "path": "assets/cdn/mouse02.png",
+   "sha256": "95faceff3f7a60815ca1b2d89cd7a2e323e8ec98d6d34d98f866aed8d94c7df4"
+  },
+  "https://play.rosebud.ai/assets/mouse03.png?6zl8": {
+   "bytes": 76341,
+   "path": "assets/cdn/mouse03.png",
+   "sha256": "0ebbaed3362ff7683fd7d8937d208359c7510656da09c6a2b3df0a5ab10b7a54"
+  },
+  "https://play.rosebud.ai/assets/mouse04.png?igOQ": {
+   "bytes": 76006,
+   "path": "assets/cdn/mouse04.png",
+   "sha256": "cbaa5bd60d117517562c519c03e32f141b29177e209f0162ba7d2d7ee11122d8"
+  },
+  "https://play.rosebud.ai/assets/mouse05.png?iIx8": {
+   "bytes": 75118,
+   "path": "assets/cdn/mouse05.png",
+   "sha256": "c75eea3f3974933904a8b1687137cd4b72412c6e5257ae61da8387443556378a"
+  },
+  "https://play.rosebud.ai/assets/pcat01.jpg?kpT6": {
+   "bytes": 9108,
+   "path": "assets/cdn/pcat01.jpg",
+   "sha256": "fc1a6c450a324ce7a9b06680ed0dd14d370c0732e386f432d591804aeabff2b9"
+  },
+  "https://play.rosebud.ai/assets/pcat02.jpg?ckGO": {
+   "bytes": 9377,
+   "path": "assets/cdn/pcat02.jpg",
+   "sha256": "cee258cc5a6eef389599ab8d0e58cdb26fbd578dc90ed498f886ee6d56cfd7e1"
+  },
+  "https://play.rosebud.ai/assets/pcat03.jpg?1Fy9": {
+   "bytes": 9730,
+   "path": "assets/cdn/pcat03.jpg",
+   "sha256": "3075f679245a007e3ec598d211cff3fb54c8292928b485fbb664e97e9c177055"
+  },
+  "https://play.rosebud.ai/assets/pcat04.jpg?umkm": {
+   "bytes": 8755,
+   "path": "assets/cdn/pcat04.jpg",
+   "sha256": "893cfb2e6fe236c79df64316499e7dc03d2b3e17661d18b7ac00c33dda68f7ec"
+  },
+  "https://play.rosebud.ai/assets/pcat05.jpg?zLSx": {
+   "bytes": 8477,
+   "path": "assets/cdn/pcat05.jpg",
+   "sha256": "ea25cdc026ca5738d099f56c9780003225dd9c55082bf56e12c77c218a562d8a"
+  },
+  "https://play.rosebud.ai/assets/pcat06.jpg?mZt7": {
+   "bytes": 9275,
+   "path": "assets/cdn/pcat06.jpg",
+   "sha256": "128a7d983bc45b7c4e7924f8754d9fed60a17d0c79fc7327074b5436828795fb"
+  },
+  "https://play.rosebud.ai/assets/pcat07.jpg?yYwT": {
+   "bytes": 9050,
+   "path": "assets/cdn/pcat07.jpg",
+   "sha256": "f1c85b921ce2db8d2fc1fdc83ff86348285593c1aad02cd3d21e0f0b144996b8"
+  },
+  "https://play.rosebud.ai/assets/pcat08.jpg?awag": {
+   "bytes": 9912,
+   "path": "assets/cdn/pcat08.jpg",
+   "sha256": "8209ad94b068d1fdbb6f7029608fa408ff1536d51d95853378c25e8a1f5b7937"
+  },
+  "https://play.rosebud.ai/assets/pcat09.jpg?lpHc": {
+   "bytes": 9652,
+   "path": "assets/cdn/pcat09.jpg",
+   "sha256": "21463abc9a2eebf1d445be0e769fbe91307123da91e3a012466cc04186597192"
+  },
+  "https://play.rosebud.ai/assets/pcat10.jpg?2ns5": {
+   "bytes": 8841,
+   "path": "assets/cdn/pcat10.jpg",
+   "sha256": "b1457c829e6403ff1fec33ecd598902dc103e758189e13322871ef978ee970b6"
+  },
+  "https://play.rosebud.ai/assets/playerhit.wav.wav?zNIf": {
+   "bytes": 247748,
+   "path": "assets/cdn/playerhit.wav.wav",
+   "sha256": "8ad3c1d6b15d4f5a7972e234a1e36deaac1c8b24e394d2eaccb32191b1e0af24"
+  },
+  "https://play.rosebud.ai/assets/ship_1.png.png?RB43": {
+   "bytes": 1043,
+   "path": "assets/cdn/ship_1.png.png",
+   "sha256": "c630a0ea263900a3b286cf10d42bdd12de6ced355205a2edb30041605033321c"
+  },
+  "https://play.rosebud.ai/assets/ships1.jpg?NrqY": {
+   "bytes": 564105,
+   "path": "assets/cdn/ships1.jpg",
+   "sha256": "374a3a9994b23efcb5093822ab2331984f5ea9de04367a4a98e74c65cd3b5fb4"
+  },
+  "https://play.rosebud.ai/assets/ships2.jpg?nqYU": {
+   "bytes": 644947,
+   "path": "assets/cdn/ships2.jpg",
+   "sha256": "f64aa11aed461c3e201eeccff0a13c03bcd79723534b84a92491c1dfc65f4fbc"
+  },
+  "https://play.rosebud.ai/assets/shotgreen.png.png?lCSE": {
+   "bytes": 2497,
+   "path": "assets/cdn/shotgreen.png.png",
+   "sha256": "131571eaa9292a2cd6f6718ae1643e5ecb98d808c02eb1c36377b448127a8bc9"
+  },
+  "https://play.rosebud.ai/assets/shotsound.wav.wav?aTTF": {
+   "bytes": 163898,
+   "path": "assets/cdn/shotsound.wav.wav",
+   "sha256": "bd8bd6de1ce6e72242ad601af1f59cc2d43df639d58f71f4d742c803aedee7a3"
+  },
+  "https://play.rosebud.ai/assets/terraintarget1.jpg?a0nt": {
+   "bytes": 873818,
+   "path": "assets/cdn/terraintarget1.jpg",
+   "sha256": "64449f15bc2fc166baeb0758fc1d10f7634e51125868a97cc5665bb7287477fa"
+  },
+  "https://play.rosebud.ai/assets/vehicle-12.png.png?lZoN": {
+   "bytes": 2656,
+   "path": "assets/cdn/vehicle-12.png.png",
+   "sha256": "693ee88aa4fd7d299861e9a77d58ac93a1623bf8e6fdd7d4be2cc42c88d67dac"
+  },
+  "npm:phaser@4.2.1/dist/phaser.min.js": {
+   "bytes": 1375976,
+   "path": "vendor/rosebud/phaser.min.js",
+   "sha256": "66348b1b5141e49b7d5ebbe688cddcb502eab1cb00f21c538686a5b2c5abe4de"
+  }
+ },
+ "fonts": {
+  "css": "https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Russo+One&family=UnifrakturCook:wght@700&family=Noto+Music&display=swap",
+  "families": [
+   "Press Start 2P",
+   "Russo One",
+   "UnifrakturCook:wght@700",
+   "Noto Music"
+  ],
+  "files": {
+   "1d8e55a773fd.woff2": {
+    "sha256": "3c7df3a15e173b8fa04ec9191171e72c314ddbac1b395e2b2e2092bb4f47cc8c",
+    "url": "https://fonts.gstatic.com/s/pressstart2p/v16/e3t4euO8T-267oIAQAu6jDQyK3nbivN04w.woff2"
+   },
+   "371ce778881c.woff2": {
+    "sha256": "8a6b754cd3bc5ad2bf0d0308bbd9c1b7f6b4ecdd915982ffedf50ed18fed4a46",
+    "url": "https://fonts.gstatic.com/s/russoone/v18/Z9XUDmZRWg6M1LvRYsHOz8mJ.woff2"
+   },
+   "651a2980aa80.woff2": {
+    "sha256": "cc914a262ebde2a89764abe858b98aede88f4aac986df3c2d8fb3e42ea2b4a05",
+    "url": "https://fonts.gstatic.com/s/notomusic/v22/pe0rMIiSN5pO63htf1sxEtCaBg.woff2"
+   },
+   "71d5763dd20c.woff2": {
+    "sha256": "bf9682cd8c9667700244a03199ea537a19290359c2a1c6ca05349c5fbebc6ee1",
+    "url": "https://fonts.gstatic.com/s/notomusic/v22/pe0rMIiSN5pO63htf1sxEt6aBuZr.woff2"
+   },
+   "7a443241a287.woff2": {
+    "sha256": "afec86997fdaf54af1f59358fa2c1e2a0f1d04146edad18e5cd141d0384a7548",
+    "url": "https://fonts.gstatic.com/s/pressstart2p/v16/e3t4euO8T-267oIAQAu6jDQyK3nVivM.woff2"
+   },
+   "a8e952eb33f5.woff2": {
+    "sha256": "c2a20dcb95ec8f4d1e8db6bd01dfedb669913f5e691e7baa3981b2d88a3b9ae3",
+    "url": "https://fonts.gstatic.com/s/pressstart2p/v16/e3t4euO8T-267oIAQAu6jDQyK3nRivN04w.woff2"
+   },
+   "ab89965d76ef.woff2": {
+    "sha256": "de16bb1d4eded3c541fd42f5ca251e71799d388745ecb0c388c227a504d6e64f",
+    "url": "https://fonts.gstatic.com/s/russoone/v18/Z9XUDmZRWg6M1LvRYsHOwcmJrrg.woff2"
+   },
+   "bfab120d3dd1.woff2": {
+    "sha256": "ae0eadf1b084ac50848e104486c8e929b4b702d8103a1ee064aa3d223dca7ed5",
+    "url": "https://fonts.gstatic.com/s/russoone/v18/Z9XUDmZRWg6M1LvRYsHOy8mJrrg.woff2"
+   },
+   "c8f83281e85a.woff2": {
+    "sha256": "3304757748716ececd1b87999cb92d61ff5332aefbe8331d5155bbb68218e588",
+    "url": "https://fonts.gstatic.com/s/unifrakturcook/v25/IurA6Yli8YOdcoky-0PTTdkm56n05Xwy1oM.woff2"
+   },
+   "ccdb57612c51.woff2": {
+    "sha256": "954380ff6f96dcb0cde857bb1cb906401908729cfbdd98140174bb1965f025c7",
+    "url": "https://fonts.gstatic.com/s/pressstart2p/v16/e3t4euO8T-267oIAQAu6jDQyK3nYivN04w.woff2"
+   },
+   "dffff041ca6e.woff2": {
+    "sha256": "fb54a8f8c24cd5c532c5d52ece3d82b9a08ed83bad076446b938f8f50353753f",
+    "url": "https://fonts.gstatic.com/s/pressstart2p/v16/e3t4euO8T-267oIAQAu6jDQyK3nWivN04w.woff2"
+   },
+   "ec9b7dad5f41.woff2": {
+    "sha256": "f8c88320ea52293ea42bafcbced9cc7f45589941388730ca412527ce4a2909f6",
+    "url": "https://fonts.gstatic.com/s/notomusic/v22/pe0rMIiSN5pO63htf1sxEkW7I9tScg.woff2"
+   }
+  }
+ }
+}

@@ -1,0 +1,744 @@
+
+
+- **2026-08-12 — FULL zip is not the itch HTML upload.**
+  Douglas: itch HTML playables choke past ~1000 files. After a
+  go-polyglot the FULL zip often exceeds that. Upload only `-itch.zip`
+  as Kind=HTML. FULL is the archive. Doctrine:
+  `POLYGLOT_ITCH_PLAYBOOK` §Itch HTML zip just works.
+
+## FIELD NOTE — THE WRAP IS A PHOTOGRAPH (Hidden Warmth v0.38–v0.42, 2026-09-09)
+
+**Build it last, and prove it.** `electron-builder` exiting 0 means a wrap was
+produced, not that it contains the change you just made. A stale wrap has the
+same name, the same icon and nearly the same byte count as a current one.
+
+After every `npm run dist`, grep the packaged asar before copying anything:
+
+```
+python tools/verify_exe.py 0.38 beasts.js edgeOpen ROSTER "Career bank"
+```
+
+It reads `dist-desktop/win-unpacked/resources/app.asar` for
+`export const VERSION = '<v>'` plus a marker or two from the sitting's actual
+work, and asserts the portable and the KEEP-FOREVER copy both exist. Run it
+**before** the copy — an exe that is wrong is easier to not-copy than to
+un-copy.
+
+**The wrap is downstream of the other tools.** Anything that edits
+`live/index.html` — notably `polyitch build --graft` — changes what the exe
+contains. Sequence a mixed sitting as **polyitch → polyasset → zips → dist**,
+each alone, so the photograph is taken after the subject has stopped moving.
+
+**And the wrap is upstream of them, too.** Once `dist-desktop/` exists, any
+tool that walks the game tree will see it. polyasset's `detect` counted the
+wrap's 58 Chromium `*.pak` locale files as id-era Quake PAKs until the tool
+was taught to skip packaging output and sniff the extension. If you add a
+tool to this pipeline, give it that skip list on day one.
+`POLYASSET_PLAYBOOK` §A build product is never authored art.
+
+**A browser pair is not optional overhead.** The exe cannot be imported,
+diffed, or stepped through headlessly. The paired `live/` can: Hidden Warmth's
+navigation bug — the rider could not physically cross a chamber mouth, through
+nine shipped versions — was found by importing `live/src/game.js` into Node
+against a stub canvas, and confirmed as pre-existing by unzipping the last
+shipped itch build and running the same trace. Neither move exists in an
+Electron-only project. `TANDEM_WINDOWS_BUILD_UE5_PLAYBOOK` v1.2 §The paired
+web testbed · §Why the twin is worth its weight.
+
+## 2026-09-19 -- two Electron lessons from Faithful or Fickle 12.20
+
+* **Never let a disk wait land on the main thread.** `ipcMain.handle` callers
+  that do `openSync/writeSync/fsyncSync/renameSync` are fine at one write
+  per event and catastrophic in a burst; the main process is also the
+  window's compositor host on Windows, so a blocked main thread is a frozen
+  frame in the renderer. Use `fs.promises` with a per-file chain
+  (open -> writeFile -> sync -> close -> rm .bak -> rename -> rename) and
+  coalesce on the renderer side (trailing debounce per key, skip unchanged,
+  flush on `pagehide` and on the host's flush request, then acknowledge so
+  quit is immediate).
+* **`protocol.handle` + `net.fetch(file:)` reads asar-packed files through
+  JavaScript.** Loose files are zero-copy in the network service; packed
+  ones are pumped by the main process. Anything re-fetched during play must
+  be either cached in the page or `asarUnpack`ed -- and a per-frame
+  `createPattern`/canvas allocation is the kind of thing that hides a
+  re-fetch pattern behind a raster cost.
+
+## 2026-09-19 — Riders v7.80: soak from SOURCE before you build the exe
+
+- `perf_soak.mjs --exe <any electron.exe> --app <project dir>` runs the
+  unpackaged tree under another project's Electron binary (Glacier's
+  `node_modules/electron/dist/electron.exe`). Forty seconds: mean frame,
+  long-frame count, heap sawtooth, persistence writes, a screenshot, and a
+  `Runtime.evaluate` of `window.__steamExtra` to prove the heavy tier
+  manifest really loaded (planes 27 / mounts 74 / beasts 12 / beds 26) and
+  that `planeBackdropImg().src` is the plate. Do this BEFORE `electron-builder`,
+  which is a RAM event and takes minutes; a bad manifest is a ten-second fix
+  from source.
+- **Absence is a normal answer, so test presence explicitly.** A heavy tier
+  that fails to load looks exactly like the lean build. The probe must ask
+  for the count, not for "no errors".
+
+- **2026-09-22 — the fourth zip.** Every Windows EXE build also writes
+  `<slug>-vX_YY-win-unpacked.zip` (root folder `win-unpacked/`) to the game
+  root: the Steam depot, ready for a clean upload. Full rule:
+  `CONFORMING_TO_VALVE_PLAYBOOK` §The fourth zip.
+
+Gemini: read [GEMINI_PLAYBOOK.md](GEMINI_PLAYBOOK.md) before continuing this workflow.
+Verify the actual packaged EXE, its version and runtime asset/backend loading; retain every required artifact tier.
+Discover this host's actual tools and permissions; a chat payload is not a local execution receipt.
+Follow this playbook's specific gates and current project instructions; the relay adds no waiver.
+
+## 2026-10-13 — Riders v8.72: the cut-off exe, and how to know a portable build is whole
+
+**What happened.** The first v8.72 `npm run dist` died inside electron-builder's
+portable step: a child process exited with an error (the stack's tail survived;
+its message did not). The portable exe it left was **448 MB** where every other
+release is **530 MB**. The command was
+`npm run dist 2>&1 | tail -2 && verify_asar && copy && package_steam_depot` —
+and **a pipeline's exit status is the LAST command's**, so `tail` returned 0,
+the `&&` chain ran on, the asar check passed (it reads `win-unpacked`, which
+was fine), and the depot script copied the cut-off exe to the root under the
+release name. Nobody would have known until a player's download failed to run.
+
+**What it was NOT.** The agent's first guess was the antivirus (commands were
+hanging, files were huge). Douglas asked whether that was real. Checked,
+read-only: `Get-MpThreatDetection` / `Get-MpThreat` — nothing; the
+`Microsoft-Windows-Windows Defender/Operational` log since the build — only the
+routine 1150/1151 status events, no 1116/1117 detection, no 1123/1124
+controlled-folder block. **It was not Defender.** The rebuild, with the log
+written whole to a file, came out at 530.4 MB and exit 0. The first death's
+cause is unknown. Say *unknown*; do not promote a guess to a cause.
+
+**How to know a portable exe is whole** (`tools/check_portable.py`, Riders):
+an electron-builder portable exe is an NSIS stub carrying the app as ONE 7z
+archive; the 7z start header is CRC-signed and records where the archive's end
+header lies. Whole = that header found, its CRC good, the end INSIDE the file,
+the end header's own CRC good. Measured: v8.70/71/72 whole; the cut-off file's
+archive ends **82 MB past** the end of the file. **Do not** check against
+`dist-desktop/*.nsis.7z`: electron-builder deletes that payload after a
+SUCCESSFUL build — it is only lying around when the build failed.
+
+**The rules, from now on.**
+1. **Never pipe a build into `tail`/`head`/`grep` in a `&&` chain.** Write the
+   whole log to a file (`npm run dist > _out/dist-<ver>.log 2>&1`) and test the
+   exit code (`echo EXIT $?`), or `set -o pipefail`. A build's failure message
+   is the one line you will want and the one `tail -2` throws away.
+2. **Check the exe itself before it gets a release name**:
+   `python tools/check_portable.py dist-desktop/<exe>`. Riders'
+   `package_steam_depot.py` now refuses to copy an exe that fails it.
+3. **The probe of the PORTABLE exe prints nothing — that is normal.** The NSIS
+   wrapper does not forward the app's stdout (v8.71's known-good portable is
+   silent too). Probe `dist-desktop/win-unpacked/<app>.exe` for the version;
+   check the portable with rule 2.
+4. **Build alone.** Don't run heavy reads, harness batteries or other builds
+   against the same disk while electron-builder wraps 500 MB; it is the one
+   step that has died, and contention is the cheapest suspect to remove.
+5. **A failed build is renamed, never deleted, never shipped**:
+   `<exe>.partial-FAILED` (KEEP-FOREVER still holds — the bytes are evidence).
+   The rebuild then takes the release name.
+
+<!-- DPS:AGENT-USERDATA:2026-10-20 -->
+## Agent runs get a throwaway userData (2026-10-20, Riders of the Nine Planes v11.33)
+
+A screenshot run, a smoke probe or any agent-driven launch of the desktop app is
+**not a player**. In Riders, `tools/plate_shots.mjs` launched Electron against
+the real `app.getPath('userData')`, so a scripted fall wrote test rows into the
+author's real Hall of Fame and rewrote two other saves. Rewriting the author's
+save files back is the author's call, not an agent's, so the damage outlived the
+session. Rule: in `desktop/main.js`, before anything derives a path from
+`userData` (the saves dir, the `persist:` partition), do:
+
+```js
+if (PROBE || SHOTS || SHOTS_SCRIPT) {
+  app.setPath('userData', path.join(require('os').tmpdir(), `<game>-agent-userdata-${process.pid}`));
+}
+```
+
+Prove it the way Riders did: note the mtime of a real save, run a full shot
+session, and confirm nothing in the real saves folder changed. For a game
+without this guard, add it before the first agent screenshot session.
+
+<!-- DPS:GENTLE-POINTER:2026-10-29 -->
+## Heavy work goes through gentle.py (pointer) — 2026-10-29
+
+On 2026-10-29 two pip installs of the 2.5 GB CUDA torch wheel ran into one venv at once. The
+Windows Audio service hung every nine minutes, and the laptop needed its power button. Since then
+every heavy step runs through `python "D:/dps phaser projects/tools/gentle.py"`:
+installs (`pip`, `wheel`), big downloads (`fetch`), packaging, electron-builder, UBT, `polyitch
+-opus`, smokes and probes, music and art generation, and GPU separation (`run --preset ...`).
+It keeps one heavy job at a time machine-wide, puts a memory cap and kill-on-close round the
+whole tree, gives it low I/O and memory priority, and stops at once if free RAM, the audio service
+or the GPU falter. Its ledger records each job's measured peak. Before a ship, run
+`gentle.py preflight`. After a freeze, run `gentle.py postmortem`. A venv made from the Store
+Python needs gentle's redirect, or its interpreter escapes any cap. Full doctrine:
+AGENTIC_SESSION_HYGIENE_PLAYBOOK.md §One heavy install at a time and §gentle.py.
+
+## A 2025 Rosebud export's first exe — It's Time To Get Catty! v2.55–v2.64 (`Rosebud Cat Blaster 2025-06-27`), 2026-10-29
+
+<!-- DPS:CATTY-V264:2026-10-29 -->
+What was wrong before: the game had never had an exe, and it loaded Phaser 3.55 from Google's CDN,
+fonts from Google Fonts, and every sprite and sound from play.rosebud.ai — an offline wrap would paint
+black.
+
+- **Vendor first, with the sequel's tool.** Cat Blaster II's `tools/vendor_offline.py` fitted with three
+  edits (sources = `index.html` + `main.js`; Phaser 3.55's classic `phaser.min.js`, no ESM shim; the
+  music backend's hosted-mp3 fallback deliberately not a source). 64 assets, byte-identical, SHA-256
+  manifest, `--check` → OFFLINE OK. A URL built in a template string (`${hosted}`) is invisible to the
+  tool — spell runtime URLs as literals.
+- **Wrap = Cat Blaster II's, pared down:** privileged `catty://` scheme (Phaser's loader uses XHR, which
+  Chromium refuses between `file://` URLs), `.opus` served as `audio/ogg` and unpacked from the asar,
+  single instance, F11, probe mode (muted, offscreen, network refused, throwaway ASCII userData). The
+  page learns it is on desktop from `window.dpsDesktop` and asks for `.opus`.
+- **First paint is a progress bar** (`#boot-overlay` driven by Phaser's loader `progress`), shared with
+  the web build.
+- **The first build OOM'd in electron-builder's icon tool** ("JavaScript heap out of memory" in
+  `icon-tool.js`, PNG→ICO) because the job tree had already reached gentle's 8 GB ship cap while
+  downloading and extracting the Electron runtime. Fix: ship a ready multi-size `desktop/icon.ico`
+  (16–256 px, Pillow) and point `win.icon` at it; the rebuild peaked at 1.49 GB.
+- **electron-builder's dependency step runs `npm install`** against the game's `package.json`, so the
+  first build leaves a per-project `node_modules` (969 MB here). Allowed (shared or per-project both
+  work); every zip excludes it.
+- **Probe output and gentle:** an Electron main process's `stdout` did not reach gentle's console; run
+  the probe with `--log <file>` and grep `PROBE` there. Probe the packaged `win-unpacked` exe, not just
+  the dev wrap — `packaged: true` and the version string prove the asar is current.
+
+## Vendoring fonts: Google drops what it does not have — It's Time To Get Catty! v2.66 (`Rosebud Cat Blaster 2025-06-27`), 2026-10-30
+
+<!-- DPS:CATTY-V266:2026-10-30 -->
+What was wrong before: the offline vendoring of a 2025 game requested four families and got two.
+Google Fonts' CSS API **silently omits** a family it cannot serve: `UnifrakturCook` exists only at
+weight **700** (ask for `UnifrakturCook:wght@700`), and the "Noto Sans Music" the code named is published
+as `Noto Music`. The exe and itch build both rendered Extend! in a fallback serif, and the WebFont loader
+sat out its timeout (~3 s) before the HUD. `vendor_offline.py` now asks for the real names and weights,
+aliases to the names the code uses, and **fails if any family comes back without a face**. The exe stays
+the normal flavour (Copy-URL buttons shown); the NP zip is for portals.
+
+FILE FAST_FAULT_ISOLATION_PLAYBOOK.md (unique paragraphs; exact duplicate paragraphs already read in earlier files)
+# Fast Fault Isolation Playbook
+
+## Windows launcher fault classification
+
+`ENOENT` naming a Bash executable means the host could not spawn its configured shell; it is not evidence that the user denied permission. First preserve cwd and invoke the sibling tool through its supported entry point. Polyasset requires package context and UTF-8 (`PYTHONPATH=D:\DPS Polyasset UE5 Tool`, `python -X utf8 -m polyasset`). Polyitch requires its compiled Rust binary or documented PowerShell launcher. Only after these probes fail should the tool itself be marked blocked.
+ — get the indication sooner
+
+**Portfolio law for every DPS game.** How to go from *"something is broken"* to
+*"this line, in this file"* in minutes instead of a session.
+
+**Forged on:** Glacier Aid Call v6.56 → v6.58, 2026-08-06. One reported fault —
+`THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN` — cost
+most of a session and produced **four wrong theories and one retracted
+conclusion** before the actual cause was found. The cause was eleven characters
+of a comparison operator. Everything below is the difference between how that
+went and how it should have gone.
+
+Related: `AGENTIC_SESSION_HYGIENE_PLAYBOOK` (keep the host alive while you do
+this) · `NATIVE_WASM_3D_PLAYBOOK` (the kernel/geometry contracts being tested)
+· `ADDITIVE_IDENTITY_PLAYBOOK` (the sentinel class of bug)
+· `POLYGLOT_ITCH_PLAYBOOK` (polyitch — extra languages in the itch HTML zip)
+· `POLYASSET_PLAYBOOK` (polyasset — extra file formats in the itch HTML zip)
+
+**Landing pads — keep in sync:**
+`D:\DPS Phaser Projects\FAST_FAULT_ISOLATION_PLAYBOOK.md`
+`D:\DPS Unreal Engine Projects\FAST_FAULT_ISOLATION_PLAYBOOK.md`
+
+## Vite fault-isolation checkpoint
+
+For Vite-based browser games, isolate failures in this order: source syntax/type checks, `vite build`, offline loading of the generated `dist/` tree, then optional polyitch/polyasset grafts. A failed optional graft must not obscure a healthy Vite web trunk. Check archive root layout and relative asset URLs before investigating native or UE5 paths.
+
+> **Instrument first, theorise second: spend the first ten minutes making the
+> program tell you where the fault is, not making yourself smarter about where
+> it might be — and never compare two builds that were not driven identically.**
+
+## The case that forged this, measured
+
+| Step | What it cost | What it yielded |
+|---|---|---|
+| Reading code and reasoning about likely causes | ~half the session | 4 wrong theories (`propBase`, `baseStation`, `centreAt` clamping, corridor array lengths) |
+| Building a Node driver for the game logic | ~20 min | Ruled out the whole simulation. Real progress, wrong half of the system |
+| Building a browser probe that reproduced it | ~20 min | Confirmed the fault is real and renderer-side |
+| Bisecting by reverting files | ~4 browser runs | **Inconclusive**, because the runs were not controlled |
+| An uncontrolled 6.56 vs 6.57 comparison | 2 runs | **A confident WRONG answer** — "v6.57 introduced it" — later retracted |
+| **Tagging every geometry with its creation stack** | **~10 min, 1 run** | **`Beams.geometry (bridges.js:498)`. Done.** |
+
+The last row is the whole playbook. It was done last. It should have been done
+first, and it is now one command: `node tools/probe_browser.mjs`.
+
+## 1. INSTRUMENT BEFORE YOU THEORISE
+
+A NaN, a crash or a wrong number is **evidence that the program can be made to
+produce on demand**. Reasoning about which of forty call sites might be
+responsible is guesswork with a plausible-sounding narrator; wrapping the API
+that receives the bad value costs ten minutes and returns a filename.
+
+### The birth-tag pattern (the single most valuable trick here)
+
+When a value is discovered bad far from where it was created, **wrap the
+constructor / setter to record the creation stack on the object**, then print
+it at the point of discovery.
+
+```js
+var oSet = THREE.BufferGeometry.prototype.setAttribute;
+THREE.BufferGeometry.prototype.setAttribute = function (n, a) {
+  if (n === 'position' && !this.__birth) this.__birth = new Error().stack;
+  return oSet.apply(this, arguments);
+};
+```
+
+Now the NaN does not say *"a geometry somewhere is bad"*. It says
+`Beams.geometry (bridges.js:498) | rebuildCity | framePhase`.
+
+**Generalises to anything with a create-here / fail-there gap:** a track that
+loads wrong, a mission resolved against the wrong stage, a material that leaks,
+a cached geometry that is reused after being poisoned. If you find yourself
+asking *"but who built this one?"*, stop and tag births.
+
+### Corollary — the console is evidence, so make it a gate
+
+`node tools/probe_browser.mjs` fails the build on **any** console error,
+uncaught throw, or NaN geometry, with the birthplace printed. Warnings a player
+would scroll past are exactly the ones that turn out to be a truncated buffer.
+This project shipped ~210 `toNonIndexed()` warnings a session; behind them was
+a genuine merge that wrote past the end of a typed array.
+
+**Rule: a shipped build prints nothing to the console. Anything it does print
+is either a defect or belongs on an explicit ignore list with a reason.**
+
+## 2. DETERMINISM BEFORE COMPARISON — the expensive one
+
+**An uncontrolled A/B is worse than no A/B, because it answers confidently and
+wrongly.**
+
+This session compared v6.56 and v6.57 by "driving both the same way". The seed
+came from `Date.now()`, so each boot rolled a different mission, on a different
+stage, starting at a different milepost. v6.56 reported no fault — *because
+that run never drove past the bridge that was breaking*. The conclusion drawn
+("v6.57 introduced the NaN") was wrong and had to be retracted publicly. The
+guard had been wrong since bridges existed.
+
+Current browser-testing practice says the same thing in one line: **prefer
+determinism over retries — make time, RNG and input controllable so flake is
+removed at the source** rather than papered over with re-runs.
+
+### What that means concretely
+
+1. **Every game must be able to boot into a pinned run.** Glacier Aid Call now
+   takes `?seed=&stage=&era=&month=&diff=&hour=&mission=` and overrides
+   `sel` from the query string. No parameter present = no behaviour change, so
+   players and the itch page are untouched. **Add this to every DPS title.**
+   It is ~15 lines and it is the enabler for everything else in this file.
+
+   **AND THEN TEST THAT IT ACTUALLY PINS — this is not a formality.** The
+   first cut of the hook here set `sel` at boot and stopped. Two probe runs
+   with the *same seed* still landed on different stages, because the ATTRACT
+   LOOP rerolls month, era and seed every 30–50 s while the title screen demo
+   plays, and a probe sits on the splash for ~13 s. The reroll fired
+   underneath the pin.
+
+   **A determinism hook that is silently overwritten is worse than none**: it
+   makes an uncontrolled comparison *look* controlled. Any code path that
+   randomises a pinned field — attract loops, demo modes, "surprise me"
+   buttons — must consult the pin. Verify by running the probe twice and
+   diffing the reported stage and position; if they differ, the hook is a lie.
+
+   Note the ordering trap too: with `mission=-1` (dispatcher's choice) the
+   stage is rolled *from the seed*, so pinning the seed alone gives you a
+   reproducible run but not a **chosen** one. Pin the mission when a specific
+   road must be driven.
+2. **Pin the same values on both sides of any comparison.** Same seed, same
+   stage, same era, same month, same soak length.
+3. **State the control in the report.** "6.56 clean / 6.57 NaN" is not a result
+   unless the two ran the same road.
+4. If the fault is positional (it usually is — this one lived at a specific
+   bridge), **sweep** the pinned parameter rather than trusting one sample.
+
+## 3. BISECT THE ARTEFACT, NOT YOUR MEMORY
+
+This project keeps **300+ historical dual zips on disk**. That is not clutter,
+it is a **corpus of known-good and known-bad builds** — the most valuable
+debugging asset in the folder and it was never used as one.
+
+With a deterministic probe that exits non-zero on failure, "when did this
+break" is a **binary search over the zip corpus**: ~300 versions is **~8 runs**,
+about five minutes each, and it is unattended.
+
+```text
+[ ] pick a known-good and a known-bad version
+[ ] extract live/ from the midpoint zip to a scratch dir
+[ ] node tools/probe_browser.mjs --root <scratch>/live --stage X --seed Y
+[ ] exit 0 -> good half, exit 1 -> bad half. Repeat.
+```
+
+This is **delta debugging** (Zeller's `ddmin`) applied at version granularity:
+binary-search the change set, keep the subset that preserves the failure,
+increase granularity. The literature's guarantee is a 1-minimal failing subset;
+here the practical win is that a machine does it while you do something else,
+and it cannot talk itself into a wrong theory.
+
+**Then bisect WITHIN the version by file**, the same way — swap one module at a
+time from the known-good tree. Note the trap that bit this session: **each of
+those runs must also be controlled** (§2), or the bisect returns noise.
+
+## 4. VALIDATE AT THE BOUNDARY, NOT AT THE CRASH SITE
+
+The numerical-computing world has one standing rule for this class and it is
+worth importing wholesale: **do not wait until the crash to check — trap at the
+instruction that creates the bad value.** Native code does this with
+`feenableexcept(FE_INVALID | FE_DIVBYZERO | FE_OVERFLOW)`, which stops exactly
+where a NaN is born rather than hours later where it is finally noticed.
+
+JavaScript has no such trap, so the equivalent is **explicit `isFinite()` at
+API boundaries** — every function that writes into a shared buffer validates
+what it was handed.
+
+### Why this matters more than it sounds: NaN is contagious
+
+One NaN vertex poisons the **whole** geometry's bounding sphere. A NaN bounding
+sphere fails every frustum comparison. So one bad member out of thousands took
+an entire bridge out of the world and printed an error **every frame for the
+rest of the session**. The blast radius of one bad number is not one object.
+
+### THE GUARD THAT CANNOT SEE NaN — check every one of these
+
+```js
+if (L < 1e-4) return;     // NaN < 1e-4 is FALSE. NaN sails straight through.
+if (x > 0) { ... }        // same
+if (v >= lo && v <= hi)   // same
+```
+
+**Every comparison against NaN is false, including `!==`.** A guard written
+with `<` or `>` does not reject NaN, it *admits* it — and it looks completely
+correct in review. This is already a field note in `NATIVE_WASM_3D_PLAYBOOK`
+(the `Track.n` / `Track.count` incident, where `undefined - 2` disabled every
+bridge in the game for months). **It has now caused two separate multi-hour
+incidents in one project.** Promote it from anecdote to checklist:
+
+```text
+[ ] Every early-return guard on a COMPUTED value is written so NaN takes it:
+        if (!(L >= 1e-4)) return;      not   if (L < 1e-4) return;
+[ ] Every function writing to a shared vertex / physics buffer isFinite()s
+    its arguments and REFUSES rather than writing
+[ ] The refusal is counted, not silent (Beams.rejected), so it is visible
+[ ] A second fence at the buffer boundary refuses to emit a poisoned array
+```
+
+A refused member draws nothing. A poisoned one destroys the object and the
+frame budget.
+
+### Grep for it
+
+```bash
+grep -nE 'if \([A-Za-z_.]+ *[<>]=? *[0-9.e-]+\) *(return|continue)' live/js/*.js
+```
+
+Every hit is a candidate, but **expect a low hit rate and triage honestly** —
+run on this project it returned ~25 lines of which most were benign: era
+comparisons on integer years, carve amounts on literal constants, and
+`if (N < 3) return;` where `N` is an array `.length` and therefore cannot be
+NaN. The ones that matter operate on a value derived from **external data, DEM
+samples, track interpolation, arithmetic on another module's output, or user
+input** — anything that can arrive `undefined` and become `NaN` by subtraction.
+
+Sort the hits by "could this operand ever be `undefined`?" and ignore the rest.
+The grep is a cheap net, not a verdict.
+
+## 5. TEST THE ACT, NOT ONLY THE ARITHMETIC
+
+At the time of the v6.57 showstopper this project had **fourteen green
+harnesses** and none of them had anything to say about it, because every one
+tested *data* — geometry tables, placement, mileposts, kernel parity. **Nothing
+drove the vehicle, and nothing opened a browser.**
+
+Two whole categories of fault were therefore invisible:
+
+| Category | Why the data harnesses miss it | The gate that catches it |
+|---|---|---|
+| Only exists in a real renderer / real WebGL | no browser in the battery | `tools/probe_browser.mjs` |
+| Only exists while DRIVING (surface, control, per-frame feel) | no simulation loop in the battery | `tools/harness_control.mjs` |
+
+**Rule: for every player-facing verb the game has — drive, steer, brake, fork,
+arrive — there is a harness that performs it.** Testing the table the verb
+reads from is not testing the verb.
+
+## 6. MEASURE THE STATISTIC THE PLAYER FEELS
+
+Douglas: *"no left right arrow lateral control."*
+
+The first harness written for that measured **net lateral drift over 900
+frames** at full lock — and **passed on the known-bad build**. Corrugation is a
+zero-mean oscillation, so it averages out: the rig still drifted a metre and
+the number looked healthy while every individual frame was being fought.
+
+The statistic that matches the complaint is **per-frame authority**: the mean
+applied lock in the commanded direction, and the fraction of frames where the
+wheel went the *other* way. That distinguishes "rough road" from "lost road";
+the aggregate cannot.
+
+**Rule: when the report is about FEEL, do not aggregate. Aggregation is exactly
+the operation that destroys the evidence.** Ask what the player notices — a
+moment, a jolt, a frame — and measure at that resolution.
+
+## 7. RED-FIRST: A TEST YOU HAVE NEVER SEEN FAIL IS NOT A TEST
+
+**Every new regression test must be run against the known-bad build and
+observed to FAIL before it is trusted.** The corpus of old zips (§3) makes this
+nearly free.
+
+This session produced two false-green tests before it produced a real one:
+
+- the steering harness that measured the wrong statistic (§6) and passed on the
+  known-bad code;
+- a NaN sweep over every new model that **silently tested nothing**, because
+  the geometry helper falls back to a plain `BoxGeometry` when `AidGeo` is not
+  initialised — so the fixture was never real. It printed green over an
+  untested surface.
+
+Both were caught only because they were deliberately pointed at broken code.
+
+```text
+[ ] New harness written
+[ ] Pointed at the known-bad artefact -> observed to FAIL, for the right reason
+[ ] Pointed at the fixed build -> observed to PASS
+[ ] Fixture asserted: a SKIP is a FAILURE, never a silent pass
+```
+
+**A harness that skips is worse than a missing harness**, because it occupies
+the slot where a real one would go and reports a colour it has not earned.
+
+## 8. WHEN THE FIX AND THE THEORY DISAGREE, THE MEASUREMENT WINS
+
+The washboard was a compelling explanation for the lost steering: on Hannegan
+the corrugation term alone reaches ±0.83 of lock with rock spikes on top, and
+the sum was clamped to ±1. It reads like a saturated channel.
+
+**The measurement refuted it**: mean applied lock 0.81–0.93 in the commanded
+direction, wheel wrong-way on 0.6–2.0 % of frames, on the known-bad build.
+
+The bounding change was kept because it was independently right, **and the
+source comment now says the theory was disproved** rather than claiming a fix
+that was never demonstrated. Writing "this fixes X" into a codebase when X was
+never reproduced is how the next person loses a session.
+
+```text
+[ ] Reproduced?           if no, say NOT REPRODUCED — do not claim a fix
+[ ] Fix verified to remove the reproduction?
+[ ] The comment describes what was MEASURED, not what was suspected
+```
+
+## 9. THE LADDER — cheapest indication first
+
+Run **in this order**. Each rung is cheaper than the one below and rules out a
+large region.
+
+| # | Probe | Cost | Rules out |
+|---|---|---|---|
+| 1 | `node --check` on every changed file | 2 s | syntax |
+| 2 | Grep for the NaN-blind guard pattern (§4) | 10 s | the known repeat offender |
+| 3 | Node driver: run the game logic headless, watch published state for non-finite | 30 s | the entire simulation |
+| 4 | `tools/harness_control.mjs` — drive every stage, check authority + NaN | 90 s | control, surface, roadway width |
+| 5 | Full harness battery | 5 min | data, placement, parity |
+| 6 | **`tools/probe_browser.mjs`** — real Chrome, console as gate, birth-tagged NaN | 90 s | **everything renderer-side** |
+| 7 | Version bisect over the zip corpus (§3) | ~8 unattended runs | *when* it broke |
+
+**Rungs 1–4 and 6 together are under four minutes.** The session this playbook
+came from spent hours below rung 6 without ever climbing to it.
+
+## 10. AN UNEXPLAINED CONSTANT **IS** THE LEAD — do not walk past it
+
+The v6.58 "no lateral control" fault was visible in an early diagnostic dump
+and was walked past **twice**:
+
+```
+input layer while RIGHT held: {"steer":0.18670576810836792, ...}
+```
+
+Two things about that number should have stopped everything:
+
+1. **It is impossible.** The keyboard path writes `0`, `+1` or `-1` and
+   nothing else. `0.1867` cannot be produced by the code being investigated,
+   so some *other* code is writing it.
+2. **It was byte-identical across two separate runs.** Genuine noise varies.
+   A repeating irrational-looking constant is a *value being read from
+   somewhere*, not a computation going wrong.
+
+It was a **gamepad resting on a desk**. `sample()` wrote the keyboard's steer
+and then overwrote it with `-ax` from the left stick, because the analogue
+blocks were assignments rather than fallbacks and the dead zone (0.12) was
+smaller than an ordinary stick's resting drift. The arrows were read, written,
+and discarded one line later, every frame, on every stage.
+
+It was found only after the user supplied a precise repro. **It could have been
+found in the first ten minutes from that one line of output**, and the whole
+"the washboard is saturating the steering" theory — which cost real time and
+was disproved by measurement — would never have been written.
+
+```text
+[ ] Any number in a diagnostic dump you cannot explain gets chased FIRST
+[ ] "Impossible given this code path" means the value comes from another path —
+    find which, do not rationalise it
+[ ] A constant that repeats EXACTLY across runs is being read, not computed
+[ ] Do not file it as noise because the run "mostly worked"
+```
+
+### The general rule this instance teaches
+
+**When several input sources write one field, they must COMBINE by precedence,
+never by assignment order.** Last-writer-wins across devices means the *least
+recently touched* device — a controller nobody is holding, a stale touch
+pointer whose `touchend` never arrived — silently outranks the one the player
+is actually using. State the precedence explicitly:
+
+> **The active device wins, and a held key is active.** An analogue source may
+> only speak on an axis the keyboard is silent on.
+
+Grep any input layer for this shape:
+
+```bash
+grep -nE 's\.(steer|throttle|brake|yaw|cyclic) *= ' live/js/input.js
+```
+
+Every bare assignment after the first is a candidate overwrite.
+
+## 11. WHAT NOT TO DO
+
+| Anti-pattern | Why it costs a session |
+|---|---|
+| Reading code to form theories before instrumenting | Produces confident narratives; the program will simply tell you |
+| Comparing two builds without pinning seed + stage | Confident wrong answers (this is how "v6.57 introduced it" happened) |
+| Guards written `if (x < eps) return;` on computed values | NaN passes every one of them |
+| Trusting a new harness that has never been seen to fail | Two false greens in one session |
+| A test that skips when a fixture is missing | Occupies the slot a real test would fill |
+| Aggregating a per-frame complaint | Averaging destroys the evidence |
+| Claiming a fix for something never reproduced | The next person re-debugs it from a false premise |
+| Treating console warnings as cosmetic | ~210/session hid a real buffer truncation |
+| Ignoring the 300 zips on disk | That is a bisection corpus, not clutter |
+| Walking past a number you cannot explain | `0.1867` in a dump was the whole answer, twice ignored (§10) |
+| Input sources that assign rather than combine | A controller nobody is holding outranks the player |
+
+- **2026-08-06 (Glacier Aid Call v6.56–6.58) — this playbook's incident.**
+  Reported: NaN bounding sphere + lost steering, "starting 6.57", default
+  stage. Actual: `Beams.prototype.box` in `bridges.js` guarded degenerate
+  members with `if (L < 1e-4) return;`, and `NaN < 1e-4` is false, so one
+  non-finite coordinate wrote 36 NaN vertices and took a whole bridge with it.
+  **Pre-existing, not a v6.57 regression** — a v6.56 build reproduces it once
+  the comparison is controlled. The steering half was never reproduced and is
+  recorded as such. Delivered: `probe_browser.mjs`, `harness_control.mjs`, the
+  `?seed=&stage=` determinism hook, and this file.
+
+- **The meta-lesson, and it is the one worth keeping.** Every individual step
+  taken in that session was reasonable. The failure was ORDERING: the cheapest,
+  most informative probe was built last. Rung order is not a style preference,
+  it is the entire difference in cost.
+
+*Append a dated field note when an incident teaches something new. Do not
+rewrite history. Keep landing pads in sync when this file changes.*
+
+- **2026-08-13 — polyasset (extra file formats, still a browser zip).**
+  Sibling of polyitch. Niche / retro / house formats (DOI, DOA, TLD, GLD)
+  ride inside the Kind=HTML zip with a PNG/WAV twin. Tool:
+  `D:\DPS Polyasset UE5 Tool` (`tools\polyasset.ps1`). Doctrine:
+  `POLYASSET_PLAYBOOK.md`. Agents: run `suggest` and *ask* before a
+  convert. Do not replace the Music System. Installs on D:\toolchains.
+  Audio bytes are not that convert. `polyitch -opus` writes a Vorbis
+  `.ogg` of every played master (music and SFX) into the itch zips, and
+  a 96 kbps `.opus` of the same master into the Electron exe. Masters
+  stay. Opus is not an itch file. A missing sound is the twin the page
+  asked for, ogg in a browser and opus in the exe, before it is a
+  missing mp3. Doctrine: `MUSIC_CONVERSION_PLAYBOOK` §polyitch -opus and §What the first pass taught.
+
+## 12. A GREEN CHECK OVER A REPEATED REPORT IS THE LEAD (2026-09-09, Hidden Warmth v0.44)
+
+A player reported being stuck on the opening screen **three separate times**.
+A navigability verifier said the map was fully connected, on eighteen seeds,
+and it was telling the truth — about the door *graph*. Collision clamped the
+rider inside every room, so no door could ever be used; and later, the
+ladders in every vertical shaft were carved one column outside the shaft,
+embedded in rock, so no shaft had ever been climbable.
+
+> **When a report and a check disagree, the check is the thing under
+> suspicion — not the report.** A green test proves the property it models.
+> Its silence about everything else is not evidence.
+
+The isolation move that worked, and generalises:
+
+1. **Reproduce it as the player, not as the data.** Import the real code and
+   drive it with the real inputs. The bug was invisible in the room table and
+   obvious the moment a bot pressed "right" for four seconds.
+2. **Bisect against a shipped artefact.** Unzip the last released build and
+   run the identical trace. Same failure ⇒ pre-existing, and you have stopped
+   suspecting your own change. This took ninety seconds and removed the
+   largest source of doubt in the session.
+3. **Ask what the passing test does NOT model.** Write that sentence down. It
+   is usually one noun — here, "collision" and then "climbing" — and it names
+   the gate you are missing.
+
+Full pattern and the gate design: `TANDEM_WINDOWS_BUILD_UE5_PLAYBOOK` v1.3
+§The three levels of "can the player get there".
+
+- **2026-09-17 (Glacier Aid Call v7.78) — A ROBOT THAT CANNOT DRIVE MEASURES
+  THE ROBOT.** Twelve new I-5 interchange ramps passed 24 seam checks and the
+  31-suite battery; the real-browser ramp gate then failed one loop ramp at
+  station 924.26 m, deterministically, with `patient 0`. The headless
+  reproduction against the C kernel showed the cause in one run: the probe
+  drives every fixture at full throttle with `steer: 0`, so on a 27 m loop the
+  centrifugal push put the rig on the shoulder, where the kernel's gravel drag
+  took the speed and its insult term took the patient — exactly the physics the
+  design asks for, and exactly what a human never does. The ramp was fine.
+  Two rules: (1) when a body-walking gate fails, reproduce it headless with the
+  real kernel and print the state the failure is made of (lateral, road half,
+  curvature, speed) before touching geometry; (2) a driving robot in a gate
+  must be a *competent* driver — lane-hold plus curvature-safe braking (the
+  kernel's own "clean line") — with the raw robot kept behind a flag, or the
+  gate can only ever fail on the roads that most need it.
+
+## 2026-09-17 — the REVERSED-ROAD class (Glacier Aid Call 7.72 EXE playtest, I-5 northbound)
+
+Douglas drove `harborview_return` (I-5 north from Seattle on the track that
+is stored southbound) and reported three faults at once: the road announced
+as "I-5 SOUTH", a sudden mid-freeway drag "as if going off a 2-lane road",
+and bridge rails standing in the lanes. Three symptoms, ONE class: **a table
+written for the direction the track is stored in, consumed by a run driving
+it backwards.** Stage `name` (written southbound), `LANE_BANDS` (step down as
+mileposts rise — harmless southbound where the road only ever widens, a
+one-frame lane loss northbound at MP 180/200/232/258), and a bridge deck
+`HALF` constant sized for the two-lane case (wrong in both directions, but
+first *seen* on the six-lane Seattle miles the southbound missions never
+reach). Isolation that worked, in order:
+
+1. Reproduce at source, not in the browser: real `game.js` + kernel twin,
+   `AidTrack.load()` (the constructor alone has no `divided` flag or milepost
+   scale — the first run showed a 4.6 m roadway and MP 0.00 and was a
+   harness artefact), the renderer's `LANE_BANDS` lifted out of render3d.js
+   by string slice so `lanesAt()` is the real one, and a lane-hold robot so
+   the run survives the curves. Log every change of kernel half-width and
+   every HUD message with its milepost. The lane drop appeared as one line:
+   `mp=180.00 roadHalf 11.73 -> 9.9`.
+2. Fix the CLASS: a direction-aware `travelName(stage, dir)` with per-stage
+   `reverseName`; the width sync keeps the wider lane count for a taper
+   length past the band **by milepost travel direction** (posts on I-5 fall
+   with the stored track, so northbound they rise — compute the sign from
+   `milepostAt(distance + dir*100)`, never from `dir` alone) and calls the
+   merge a taper ahead; bridge decks take their half from the lane bands.
+3. Verify the same instrument shows the message at MP 179.6, the width
+   holding to 180.40 and zero off-roadway frames — then run the divided
+   roads in BOTH directions in the gate from now on.
+
+Generalisation for any DPS title: every per-road table (names, lane counts,
+widths, HOV bands, span lists) must be read through the travel direction,
+and the harness must drive each two-way road backwards at least once.
+
+## 2026-09-17 — the CORNER class, the GEOMETRY-IS-NOT-THE-LABEL class, and the SKY VIEW (Glacier Aid Call 7.84 -> 7.91)
+
+Three lessons from one evening, each general to every DPS road game.
+
+**1. A smoothed survey loses its corners.** `build_track.py` runs three
+binomial passes over curvature — right for a highway, wrong at a street
+intersection. The 90-degree turn from East Sunset onto Ellis Street survives
+in lat/lon as ONE 20 m sample and reaches the runtime as a 120 m sweep at
+R 50–115 m. Douglas's report was exact: "it declared us as turning onto Ellis
+... without a physical change in direction". The fix is not to re-survey but
+to gather: where the surveyed street NAME changes at a sample and the raw
+bearing turns >= 50 degrees, zero the smoothing tails and put the whole turn
+into two samples (R 20–30 m), preserving the window's heading integral so the
+road still lands where the survey says. 34 corners appeared across the network,
+every one a real intersection. Rule: any per-sample smoothing must be undone
+at features whose identity IS the sharpness (corners, hairpins, ramp gores).
